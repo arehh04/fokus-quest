@@ -10,9 +10,10 @@ import { playTone } from '../lib/sound';
 import QuickTap from './games/QuickTap';
 import MatchPair from './games/MatchPair';
 import SortGroups from './games/SortGroups';
-import { PendingBadge, Stars } from './Bits';
+import { PendingBadge } from './Bits';
 import { Guide, Icon } from './art/Art';
-import { BreakOfferScene, CelebrateBanner, RestScene } from './SceneScreens';
+import { BreakOfferScene, LevelCompleteScene, RestScene, sceneUrl } from './SceneScreens';
+import { celebrate, feelAnswer } from '../lib/feedback';
 import { rewordCoachLine, type CoachContext } from '../lib/coachLLM';
 
 type Stage = 'discover' | 'play' | 'understand' | 'review' | 'progress';
@@ -176,7 +177,9 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       setFirstTry((prev) => ({ ...prev, [conceptId]: correct }));
       if (correct) onSessionUpdate((s) => ({ ...s, firstTryCorrect: s.firstTryCorrect + 1 }));
     }
+    feelAnswer(correct);
     if (correct) {
+      celebrate('small');
       consecutive.current = 0;
       times.current.push(now - questionStart.current);
       questionStart.current = now;
@@ -242,6 +245,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     setOutcome(out);
     onCommit(out);
     playTone('done', soundOn);
+    celebrate('big');
     say('levelComplete', coachMessage('levelComplete', counter.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
@@ -251,6 +255,8 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
   const reviewUsesMatch = adapt.switchTo === 'match-pair' && missed.length >= 2;
   const quizStage = (stage === 'play' && level.playType === 'quick-tap') || (stage === 'review' && !reviewUsesMatch);
+  /** Full-screen picture scenes replace the level header, steps and goal. */
+  const fullScene = quizStage || stage === 'progress';
   const stageProps: StageProps = { onPause: openBreak, onExit: () => onExit('world'), xp: progress.xp, coach: quizStage ? shownCoach : undefined };
 
   const stageIndex = STAGES.findIndex((s) => s.id === stage);
@@ -267,10 +273,12 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
         ['--ground' as string]: world?.palette.ground,
         ['--sky' as string]: world?.palette.sky,
         ['--world-ink' as string]: world?.palette.ink,
+        ['--scene-bg' as string]: `url(${sceneUrl(level.worldId === 'faith-village' ? 'scenes/title.jpg' : 'scenes/journeys.jpg')})`,
       }}
     >
+      <div className="level-backdrop" aria-hidden="true" />
       <div className="level-hills" aria-hidden="true"><i /><i /><i /></div>
-      {!quizStage && (
+      {!fullScene && (
         <>
       <header className="level-head">
         <button type="button" className="round-button level-exit" onClick={() => onExit('world')} aria-label="Exit level">
@@ -395,56 +403,36 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
         />
       )}
 
-      {stage === 'progress' && (
-        <section className="game progress-view">
-          <CelebrateBanner />
-          <h2 className="prompt">Level complete!</h2>
-          {outcome ? (
-            <>
-              <Stars count={outcome.starsEarned} />
-              <p className="big">+{outcome.xpGained} XP</p>
-              {outcome.streakBonus > 0 && <p className="note">Includes a session bonus of {outcome.streakBonus} XP.</p>}
-              {!outcome.firstCompletion && (
-                <p className="note">You practised this level again. Your best stars are kept.</p>
-              )}
-              <p className="note">
-                Session streak: {session.levelsCompleted + 1} level{session.levelsCompleted + 1 === 1 ? '' : 's'}{' '}
-                completed this session.
-              </p>
-              {outcome.unlockedLevelId && (
-                <p className="unlocked">
-                  Level {nextLevel?.order} unlocked: {nextLevel?.title}
-                </p>
-              )}
-              {outcome.revealWorldId && (
-                <p className="unlocked">Something is stirring in the mist. Go back to the map to see.</p>
-              )}
-              {!nextLevel && !outcome.revealWorldId && (
-                <p className="note">That was the last level in this world for now.</p>
-              )}
-              <p className="coach">
-                {shownCoach}
-                {coachIsAi && <small className="ai-note">Friendly wording by AI</small>}
-              </p>
-              <div className="actions">
-                {nextLevel && (
-                  <button type="button" className="btn primary" onClick={() => onNext(nextLevel.id)}>
-                    Next level
-                  </button>
-                )}
-                <button type="button" className="btn" onClick={() => onExit('world')}>
-                  Back to world
-                </button>
-                <button type="button" className="btn" onClick={() => onExit('map')}>
-                  Back to map
-                </button>
-              </div>
-            </>
-          ) : (
+      {stage === 'progress' &&
+        (outcome ? (
+          <LevelCompleteScene
+            info={{
+              worldName: world?.name ?? '',
+              levelOrder: level.order,
+              starsEarned: outcome.starsEarned,
+              xpGained: outcome.xpGained,
+              streakBonus: outcome.streakBonus,
+              firstCompletion: outcome.firstCompletion,
+              sessionLevels: session.levelsCompleted + 1,
+              status: outcome.revealWorldId
+                ? 'Something is stirring in the mist. Go back to the map to see.'
+                : outcome.unlockedLevelId && nextLevel
+                  ? `Level ${nextLevel.order} unlocked: ${nextLevel.title}`
+                  : nextLevel
+                    ? `Next: Level ${nextLevel.order}, ${nextLevel.title}`
+                    : 'That was the last level in this world for now.',
+              coach: shownCoach,
+              coachIsAi,
+            }}
+            onNext={nextLevel ? () => onNext(nextLevel.id) : undefined}
+            onWorld={() => onExit('world')}
+            onMap={() => onExit('map')}
+          />
+        ) : (
+          <section className="game">
             <p>Saving your progress…</p>
-          )}
-        </section>
-      )}
+          </section>
+        ))}
       </div>
 
       {breakView === 'offer' && <BreakOfferScene onRest={openBreak} onKeepPlaying={keepPlaying} />}

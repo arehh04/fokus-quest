@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+// Fredoka (SIL Open Font License): rounded lettering that matches the illustrated scenes. Bundled, so it works offline.
+import '@fontsource-variable/fredoka';
 import './styles.css';
 
 createRoot(document.getElementById('root')!).render(

@@ -1823,3 +1823,242 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
     animation: none !important;
   }
 }
+
+/* =====================================================================
+   Game style pass: every screen in the same look as the illustrations
+   (wooden frames, parchment panels, gold and teal buttons, Fredoka).
+   ===================================================================== */
+:root {
+  --font-game: 'Fredoka Variable', 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  --wood: #c58f4e;
+  --wood-dark: #9a6a33;
+  --parchment: #fbf3e2;
+  --parchment-2: #f3e4c3;
+  --ink-brown: #6b3f1d;
+  --gold-1: #ffe58a;
+  --gold-2: #f7b928;
+  --gold-edge: #b9741a;
+  --teal-1: #8fe0dc;
+  --teal-2: #33a6a8;
+  --teal-edge: #1f6f72;
+  --panel-shadow: inset 0 0 0 4px #f3dfb3, 0 6px 0 var(--wood-dark), 0 16px 32px rgba(60, 40, 20, 0.22);
+}
+:root, body, .app, .quiz-stage, .photo-scene { font-family: var(--font-game); }
+.app button, .app input, .app select { font-family: inherit; }
+.app h1, .app h2, .app h3, .app .prompt, .app .screen-title { color: var(--ink-brown); font-weight: 700; letter-spacing: 0.005em; }
+
+/* Soft placeholder while a picture loads, so no screen ever flashes blank. */
+.photo-frame, .world-photo-map, .photo-map { background: linear-gradient(180deg, #cfeaf2 0%, #f6ecd0 58%, #cfe7b9 100%); }
+
+/* ---------- Buttons: gold primary, teal secondary, parchment ghost (like the drawn buttons) ---------- */
+.app .btn {
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 3px solid var(--teal-edge);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--teal-1), var(--teal-2));
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14), 0 4px 0 var(--teal-edge);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(20, 80, 82, 0.55);
+  transition: translate 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+.app .btn.primary {
+  border-color: var(--gold-edge);
+  background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+  box-shadow: inset 0 -4px 0 rgba(185, 116, 26, 0.35), 0 4px 0 var(--gold-edge);
+  text-shadow: 0 2px 0 var(--gold-edge), 1px 0 0 var(--gold-edge), -1px 0 0 var(--gold-edge);
+}
+.app .btn.ghost {
+  border-color: var(--wood);
+  background: linear-gradient(180deg, #fffaf0, var(--parchment-2));
+  box-shadow: 0 3px 0 var(--wood-dark);
+  color: var(--ink-brown);
+  text-shadow: none;
+}
+.app .btn.danger {
+  border-color: #b4523f;
+  background: linear-gradient(180deg, #ffb3a2, #ee7a63);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.12), 0 4px 0 #b4523f;
+}
+.app .btn:hover:not(:disabled) { filter: brightness(1.05); }
+.app .btn:active:not(:disabled) { translate: 0 3px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14), 0 1px 0 var(--teal-edge); }
+.app .btn.primary:active:not(:disabled) { box-shadow: inset 0 -2px 0 rgba(185, 116, 26, 0.35), 0 1px 0 var(--gold-edge); }
+.app .btn:disabled { filter: grayscale(0.7); opacity: 0.6; box-shadow: none; }
+.app .round-button {
+  border: 3px solid var(--wood);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #6fd2cf, var(--teal-2));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 3px 0 var(--wood-dark);
+  color: #fff;
+}
+
+/* ---------- Panels: parchment inside a wooden frame ---------- */
+.app .game,
+.app .modal,
+.app .world-sheet,
+.app .profile-card,
+.app .quest-panel,
+.app .coming-soon-panel,
+.app .sneak-peek {
+  border: 5px solid var(--wood);
+  background: linear-gradient(180deg, #fffaf0, #f8edd6);
+  box-shadow: var(--panel-shadow);
+  color: var(--ink-brown);
+}
+.app .game { border-radius: 28px; }
+.app .game::before { display: none; }
+.app .modal { border-radius: 28px; }
+.app .quest-panel { border-radius: 24px; }
+.app .level-head,
+.app .level-objective {
+  border: 4px solid var(--wood);
+  background: linear-gradient(180deg, #fffaf0, var(--parchment-2));
+  box-shadow: 0 4px 0 var(--wood-dark), 0 10px 20px rgba(60, 40, 20, 0.16);
+}
+.app .guide-row .coach { border: 3px solid var(--wood); background: #fffaf0; color: var(--ink-brown); }
+.app .toggle { border: 2px solid #ead7ad; background: #fff8e8; color: var(--ink-brown); }
+.app .bar, .app .item-progress { border: 2px solid var(--wood); background: #efe3c8; }
+.app .bar i, .app .item-progress i { background: linear-gradient(90deg, var(--gold-1), var(--gold-2)); }
+
+/* Level scenes sit over a soft, blurred copy of the world's picture. */
+.level-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--scene-bg) center 42% / cover no-repeat; filter: blur(6px) saturate(1.05); opacity: 0.55; scale: 1.05; }
+.level-backdrop::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 240, 0.35), rgba(255, 250, 240, 0.75)); content: ''; }
+.level-scene { background: #f6efe0; }
+.level-hills { display: none; }
+
+/* Five-step path as wooden coins. */
+.app .step-icon { border: 3px solid var(--wood); background: #fffaf0; box-shadow: 0 3px 0 var(--wood-dark); }
+.app .stepper li.done .step-icon { background: #c9f0d9; border-color: #2f8f6b; }
+.app .stepper li.current .step-icon { background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); border-color: var(--gold-edge); }
+.app .stepper::before { background: #e2cfa3; }
+
+/* Discover cards and recap. */
+.app .discover-card { border: 4px solid var(--gold-2); background: linear-gradient(160deg, #fffbe9, #fdf0c8); box-shadow: inset 0 0 0 4px #fff6d6, 0 5px 0 var(--gold-edge); }
+.app .discover-card h2 { color: var(--ink-brown); font-size: clamp(1.8rem, 7vw, 2.6rem); }
+.app .discover-card .big-text { color: #5a3b22; }
+.app .recap { border: 3px solid #ead7ad; background: #fffaf0; }
+
+/* Understand: each idea as a parchment chip. */
+.app .understand-list li { border: 3px solid #ead7ad; border-radius: 16px; }
+.app .understand-list li.ok { background: #eefaf1; border-color: #a9dcbd; }
+.app .understand-list li.revisit { background: #fff4df; border-color: #f0c98d; }
+
+/* Match the Pair and Sort into Groups: cream tiles in coral, gold and teal frames, like the quiz. */
+.app .pair-col .tile,
+.app .sort-game .option {
+  border: 4px solid #e7b544;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffaf0, #f6ecd8);
+  box-shadow: inset 0 -4px 0 rgba(122, 74, 30, 0.08), 0 4px 0 rgba(122, 74, 30, 0.25);
+  color: var(--ink-brown);
+}
+.app .pair-col .tile:nth-child(3n + 1), .app .sort-game .option:nth-child(3n + 1) { border-color: #e8968a; }
+.app .pair-col .tile:nth-child(3n), .app .sort-game .option:nth-child(3n) { border-color: #4fb3b5; }
+.app .pair-col .tile.selected, .app .sort-game .option.selected { background: linear-gradient(180deg, #fff3a8, #f7cd4f); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--gold-2); }
+.app .pair-col .tile.hinted { box-shadow: 0 0 0 5px #fff3bd, 0 0 0 8px #e7b544; }
+.app .pair-dot { display: none; }
+.app .matched-list { border: 3px dashed #a9dcbd; background: #eefaf1; color: #1f5d45; }
+.app .group-box { border: 4px solid var(--wood); }
+.app .group-name { color: var(--ink-brown); }
+
+/* World sheet level list. */
+.app .level-card { border: 3px solid #ead7ad; border-radius: 18px; background: #fffaf0; box-shadow: 0 3px 0 #e2cfa3; }
+.app .level-card.done { border-color: #a9dcbd; background: #f3fcf6; }
+.app .level-card.locked { background: #f4efe4; }
+.app .level-num { border: 3px solid var(--gold-edge); background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #6b3f1d; }
+.app .level-card.done .level-num { border-color: #2f8f6b; background: linear-gradient(180deg, #8fe0b4, #3fae7a); color: #fff; }
+.app .world-objective { border: 3px solid var(--gold-2); background: linear-gradient(180deg, #fffbe6, #fdeeb8); }
+
+/* ---------- HUD: wooden top bar like the drawn one ---------- */
+.app .hud {
+  border: 4px solid var(--wood);
+  background: linear-gradient(180deg, #fffaf0, var(--parchment-2));
+  box-shadow: 0 4px 0 var(--wood-dark), 0 10px 22px rgba(60, 40, 20, 0.18);
+}
+.app .hud-avatar { border: 4px solid var(--wood); border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff, #f6ead0); box-shadow: 0 3px 0 var(--wood-dark); }
+.app .hud-counter { border: 3px solid #ead7ad; border-radius: 999px; background: #fff8e6; color: var(--ink-brown); }
+.app .hud-icon { border: 2px solid var(--gold-edge); border-radius: 50%; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); }
+.app .hud-progress-track { border: 2px solid var(--wood); background: #efe3c8; }
+.app .hud-progress-track i { background: linear-gradient(90deg, var(--gold-1), var(--gold-2) 70%, #5fbfc0); }
+.app .hud-settings {
+  border: 3px solid var(--wood);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #6fd2cf, var(--teal-2));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 3px 0 var(--wood-dark);
+}
+
+/* ---------- Bottom navigation: a wooden tray with big game tiles ---------- */
+.app .bottom-nav {
+  border: 4px solid var(--wood);
+  background: linear-gradient(180deg, #fffaf0, var(--parchment-2));
+  box-shadow: 0 -2px 0 #fff inset, 0 6px 0 var(--wood-dark), 0 12px 26px rgba(60, 40, 20, 0.24);
+}
+.app .bottom-nav button {
+  border: 3px solid var(--teal-edge);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--teal-1), var(--teal-2));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14), 0 3px 0 var(--teal-edge);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(20, 80, 82, 0.6);
+  transition: translate 120ms ease, filter 120ms ease;
+}
+.app .bottom-nav button.active {
+  border-color: var(--gold-edge);
+  background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+  box-shadow: inset 0 -3px 0 rgba(185, 116, 26, 0.35), 0 3px 0 var(--gold-edge);
+  text-shadow: 0 1px 0 var(--gold-edge);
+}
+.app .bottom-nav button:active { translate: 0 2px; }
+.app .bottom-nav .nav-icon { border-radius: 50%; background: rgba(255, 255, 255, 0.88); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
+
+/* ---------- Level complete scene ---------- */
+.lc-stars { position: absolute; z-index: 2; }
+.lc-star-dim { position: absolute; z-index: 2; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); -webkit-backdrop-filter: grayscale(1) brightness(1.18) contrast(0.85); backdrop-filter: grayscale(1) brightness(1.18) contrast(0.85); background: rgba(235, 232, 225, 0.35); pointer-events: none; }
+.lc-star-shine { position: absolute; z-index: 2; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 194, 0.8) 0 20%, rgba(255, 246, 194, 0) 62%); animation: fq-pop 520ms ease-out both, fq-sparkle 2.6s ease-in-out 700ms infinite; mix-blend-mode: screen; }
+.lc-star-shine:nth-of-type(2) { animation-delay: 160ms, 900ms; }
+.lc-banner { position: absolute; z-index: 2; display: grid; place-items: center; padding: 0 1cqw; border-radius: 1cqw; background: #f3ddb0; box-shadow: 0 0 0 0.6cqw #f3ddb0; color: #6b3f1d; font-size: 3.6cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-card { position: absolute; z-index: 2; display: grid; align-content: center; gap: 1cqw; padding: 1cqw 2cqw; overflow: hidden auto; background: #fdf6e8; box-shadow: 0 0 0 1cqw #fdf6e8; color: #5a3b22; text-align: left; }
+.lc-card p { margin: 0; line-height: 1.2; }
+.lc-line { font-size: 3cqw; font-weight: 600; }
+.lc-xp { display: inline-block; margin-right: 1cqw; color: #c4861a; font-size: 5.4cqw; font-weight: 700; animation: fq-pop 520ms ease-out 250ms both; }
+.lc-note { font-size: 2.7cqw; color: #7a5a3a; }
+.lc-status { padding: 0.8cqw 1.6cqw; border-radius: 1.6cqw; background: #e8f7ee; color: #1f5d45; font-size: 2.9cqw; font-weight: 700; animation: fq-rise 420ms ease-out 400ms both; }
+.lc-coach { padding: 0.8cqw 1.6cqw; border-radius: 1.6cqw; background: #f3eee2; color: #6b5642; font-size: 2.8cqw; font-weight: 600; }
+.lc-main { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 99px; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); box-shadow: inset 0 -1cqw 0 rgba(201, 120, 18, 0.35); color: #fff; font: inherit; font-size: 5.8cqw; font-weight: 700; text-shadow: 0 0.4cqw 0 #b9741a, 0.3cqw 0 0 #b9741a, -0.3cqw 0 0 #b9741a, 0 -0.3cqw 0 #b9741a; cursor: pointer; animation: fq-glow 1.8s ease-in-out 900ms infinite; }
+.lc-world { position: absolute; top: 2.6%; left: 4%; z-index: 3; min-height: 34px; padding: 1cqw 3cqw; border: 0.6cqw solid var(--wood); border-radius: 99px; background: linear-gradient(180deg, #fffaf0, var(--parchment-2)); box-shadow: 0 0.6cqw 0 var(--wood-dark); color: var(--ink-brown); font: inherit; font-size: 3.2cqw; font-weight: 700; cursor: pointer; }
+.lc-main:focus-visible, .lc-world:focus-visible { outline: 4px solid #1b6fd1; outline-offset: 3px; }
+
+/* ---------- Confetti ---------- */
+@keyframes fq-confetti {
+  0% { translate: 0 0; rotate: 0deg; scale: 0.4; opacity: 1; }
+  60% { translate: var(--dx) var(--dy); rotate: var(--rot); scale: 1; opacity: 1; }
+  100% { translate: var(--dx) calc(var(--dy) + 26vmin); rotate: calc(var(--rot) * 2); scale: 0.9; opacity: 0; }
+}
+.confetti-host { position: fixed; inset: 0; z-index: 300; overflow: hidden; pointer-events: none; }
+.confetti-burst { position: absolute; top: 42%; left: 50%; }
+.confetti-burst.big { top: 30%; }
+.confetti-burst i { position: absolute; width: 11px; height: 11px; border-radius: 3px; animation: fq-confetti 1.25s cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay) both; }
+.confetti-burst.big i { width: 13px; height: 13px; animation-duration: 1.9s; }
+.confetti-burst i.round { border-radius: 50%; }
+.confetti-burst i.strip { width: 6px; height: 15px; }
+.confetti-burst i.star { clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); width: 14px; height: 14px; }
+
+/* ---------- Screen transitions ---------- */
+@keyframes fq-slide-in { from { opacity: 0; translate: 28px 0; } to { opacity: 1; translate: 0 0; } }
+.app .world-screen { animation: fq-slide-in 340ms ease-out both; }
+.app .game { animation: fq-rise 320ms ease-out both; }
+
+@media (max-width: 520px) {
+  .app .btn { min-height: 44px; padding: 9px 18px; }
+  .app .game { border-width: 4px; }
+  .app .bottom-nav button { border-width: 2px; border-radius: 15px; }
+  .app .discover-card h2 { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-star-shine, .lc-xp, .lc-status, .lc-main, .confetti-burst i, .app .world-screen, .app .game { animation: none !important; }
+  .confetti-host { display: none; }
+}
+.app[data-reduced='true'] .confetti-host { display: none; }

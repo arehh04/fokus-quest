@@ -11,7 +11,8 @@ import { CloudReveal, SettingsPanel, SummaryPanel } from './components/Overlays'
 import Hud from './components/Hud';
 import BottomNav, { type ShellTab } from './components/BottomNav';
 import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/ShellScreens';
-import { AdventurerScene, TitleScene } from './components/SceneScreens';
+import { AdventurerScene, TitleScene, preloadScenes } from './components/SceneScreens';
+import Confetti from './components/Confetti';
 
 type Intro = 'title' | 'adventurer' | null;
 
@@ -33,6 +34,13 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
   const [intro, setIntro] = useState<Intro>(skipIntro ? null : 'title');
 
   useEffect(() => saveProgress(progress), [progress]);
+
+  // Load the scene pictures in the background so later screens never appear blank on phones.
+  useEffect(() => {
+    if (import.meta.env.MODE === 'test') return;
+    const t = window.setTimeout(preloadScenes, 600);
+    return () => window.clearTimeout(t);
+  }, []);
 
   // Every new screen or tab starts at the top (not halfway down the previous page).
   const screenKey =
@@ -193,6 +201,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           <BottomNav active={activeTab} onChange={openTab} />
         </>
       )}
+      <Confetti />
     </div>
   );
 }

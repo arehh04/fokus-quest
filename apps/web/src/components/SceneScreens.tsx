@@ -400,3 +400,93 @@ export function ProgressScene({
     </Scene>
   );
 }
+
+/* ---------- Level complete: the "Level Complete!" artwork with live results ---------- */
+
+/** The three drawn stars, left to right, in percent of the 720x1280 artwork. */
+const LC_STARS: Box[] = [
+  [27.5, 26.6, 13.9, 8.2],
+  [42.4, 24.4, 14.8, 8.6],
+  [58.6, 26.6, 13.9, 8.2],
+];
+
+export interface LevelCompleteInfo {
+  worldName: string;
+  levelOrder: number;
+  starsEarned: number;
+  xpGained: number;
+  streakBonus: number;
+  firstCompletion: boolean;
+  sessionLevels: number;
+  /** Line about what opened next, if anything. */
+  status: string;
+  coach: string;
+  coachIsAi: boolean;
+}
+
+export function LevelCompleteScene({
+  info,
+  onNext,
+  onWorld,
+  onMap,
+}: {
+  info: LevelCompleteInfo;
+  /** Missing when this was the last level of the world. */
+  onNext?: () => void;
+  onWorld: () => void;
+  onMap: () => void;
+}) {
+  return (
+    <Scene src="scenes/celebrate.jpg" label="Level complete">
+      <h2 className="sr-only">Level complete!</h2>
+      <span className="lc-stars" style={boxStyle([27, 23.5, 46, 12])} role="img" aria-label={`${info.starsEarned} of 3 stars`} />
+      {LC_STARS.map((box, i) =>
+        i < info.starsEarned ? (
+          <span key={i} className="lc-star-shine" style={boxStyle(box)} aria-hidden="true" />
+        ) : (
+          <span key={i} className="lc-star-dim" style={boxStyle(box)} aria-hidden="true" />
+        ),
+      )}
+      <span className="lc-banner" style={boxStyle([28.5, 60.2, 43, 3.6])}>
+        {info.worldName} · Level {info.levelOrder}
+      </span>
+      <div className="lc-card" style={boxStyle([13.6, 64.9, 72.8, 13.6])}>
+        <p className="lc-line">
+          <b className="lc-xp">+{info.xpGained} XP</b>
+          <span>
+            {info.streakBonus > 0 ? ` incl. ${info.streakBonus} session bonus` : ''}
+            {` · ${info.sessionLevels} level${info.sessionLevels === 1 ? '' : 's'} this session`}
+          </span>
+        </p>
+        {!info.firstCompletion && <p className="lc-note">You practised again. Your best stars are kept.</p>}
+        <p className="lc-status">{info.status}</p>
+        <p className="lc-coach">
+          {info.coach}
+          {info.coachIsAi && <small className="ai-note">Friendly wording by AI</small>}
+        </p>
+      </div>
+      {onNext && (
+        <button type="button" className="lc-world" onClick={onWorld}>
+          Back to world
+        </button>
+      )}
+      <button type="button" className="lc-main" style={boxStyle([31.6, 82.7, 36.8, 5])} onClick={onNext ?? onWorld}>
+        {onNext ? 'Next level' : 'Back to world'}
+      </button>
+      <Hotspot box={[29.9, 90.6, 40.3, 6.2]} label="Back to map" onClick={onMap} />
+    </Scene>
+  );
+}
+
+/** Warm the browser cache with every scene picture so screens never appear blank on phones. */
+export function preloadScenes() {
+  const files = [
+    'title', 'adventurer', 'journeys', 'adventure-map', 'prayer-garden', 'quiz',
+    'break', 'rest', 'celebrate', 'progress', 'oasis',
+  ];
+  for (const f of files) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = sceneUrl(`scenes/${f}.jpg`);
+  }
+}
