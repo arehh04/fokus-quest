@@ -19,6 +19,7 @@ npm-debug.log*
 coverage/
 .vitest/
 .qa/
+.codegraph/
 
 # Editors and OS
 .vscode/*

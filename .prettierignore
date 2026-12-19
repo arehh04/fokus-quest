@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.codegraph/
+package-lock.json
+docs/
+handoff.md

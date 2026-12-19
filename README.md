@@ -11,12 +11,14 @@ Requires Node 18 or later (developed on Node 22).
 ```bash
 npm install
 npm run dev        # development server, usually http://localhost:5173
-npm run build      # type-check and production build into dist/
+npm run build      # type-check all workspaces and build into apps/web/dist/
 npm run preview    # serve the production build
-npm test           # unit tests and a simulated player journey
+npm test           # shared schema/rule tests and simulated player journeys
+npm run lint       # ESLint across all workspaces
+npm run format:check
 ```
 
-No backend, database, Docker, account or internet connection is needed to play. Progress is saved in the browser's LocalStorage.
+No backend, database, account or internet connection is needed to play. Progress is saved in the browser's LocalStorage. A static Docker demo is also available with `docker compose up -d --build` at http://localhost:8080; the planned API and PostgreSQL services are not implemented yet.
 
 ## Demo journey (about 3 minutes)
 
@@ -37,7 +39,24 @@ Before the demo: open **Settings, Reset saved progress** so the map starts fresh
 Quick cloud-reveal demo without playing all five levels: run this in the browser console, then reload.
 
 ```js
-localStorage.setItem('fokusquest.progress.v1', JSON.stringify({version:1,xp:200,stars:{'faith-village-1':3,'faith-village-2':3,'faith-village-3':3,'faith-village-4':3,'faith-village-5':3},completed:['faith-village-1','faith-village-2','faith-village-3','faith-village-4','faith-village-5'],revealed:['prayer-garden'],pendingReveal:'prayer-garden',settings:{reducedMotion:null,sound:false}}))
+localStorage.setItem(
+  'fokusquest.progress.v1',
+  JSON.stringify({
+    version: 1,
+    xp: 200,
+    stars: {
+      'faith-village-1': 3,
+      'faith-village-2': 3,
+      'faith-village-3': 3,
+      'faith-village-4': 3,
+      'faith-village-5': 3,
+    },
+    completed: ['faith-village-1', 'faith-village-2', 'faith-village-3', 'faith-village-4', 'faith-village-5'],
+    revealed: ['prayer-garden'],
+    pendingReveal: 'prayer-garden',
+    settings: { reducedMotion: null, sound: false },
+  }),
+);
 ```
 
 Other Focus Agent signals: three wrong answers in a row also switches the review to a different activity and offers a break. About 20 seconds without a tap shows a gentle reminder, and about 45 seconds offers a break. There are no timers and no penalties.
@@ -45,15 +64,18 @@ Other Focus Agent signals: three wrong answers in a row also switches the review
 ## Pitch guardrails
 
 Say:
+
 - "An educational game with focus-friendly design: short rounds, one task per screen, optional breaks, no penalties."
 - "Three deterministic agents: the Content Agent picks cards from a local pack, the Focus Agent adapts from observable play signals, and the Coach Agent gives pre-written encouragement."
 - "All lesson content is demonstration placeholder content, pending review by a qualified person."
 
 Do not say:
+
 - That the content is reviewed, verified or approved by an ustaz or ustazah.
 - That the game diagnoses, treats, measures or improves ADHD, attention or any condition.
 - That AI, an LLM or any external service is running. Nothing in this build calls an external service.
 - That Letter Island, Iqra, Quran reading, audio, the parent dashboard or tile-swap are working. They are previews or future work.
+
 ## What is implemented
 
 - Interactive world map with two journeys and eleven worlds (clouded, preview and playable states).
@@ -73,17 +95,17 @@ Do not say:
 
 ## Deferred, or shown only as previews
 
-| Item | Status |
-|---|---|
+| Item                                                                       | Status                                                                              |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Prayer Garden, Ramadan Valley, Eid Village, Hajj Journey, Kindness Kingdom | Locked previews. Prayer Garden is revealed after Faith Village but is not playable. |
-| Letter Island (Iqra 1) | Preview only. See the content limits below. |
-| Sound Forest, Reading Mountain, Juz Amma Garden, Quran Journey | Locked previews. |
-| Listen and Identify mini-game | Not implemented. It needs verified recorded audio. |
-| Tile-swap match-3 | Deferred. |
-| Parent or educator dashboard | Not implemented. Only a simple session summary is available. |
-| External LLM, accounts, backend, PostgreSQL, Docker, offline sync | Not implemented. The app does not use any external AI service. |
-| Badges, achievements, leaderboards | Not implemented. Leaderboards are intentionally excluded. |
-| Pronunciation checking, multiplayer | Not implemented. |
+| Letter Island (Iqra 1)                                                     | Preview only. See the content limits below.                                         |
+| Sound Forest, Reading Mountain, Juz Amma Garden, Quran Journey             | Locked previews.                                                                    |
+| Listen and Identify mini-game                                              | Not implemented. It needs verified recorded audio.                                  |
+| Tile-swap match-3                                                          | Deferred.                                                                           |
+| Parent or educator dashboard                                               | Not implemented. Only a simple session summary is available.                        |
+| External LLM, accounts, backend, PostgreSQL, Docker, offline sync          | Not implemented. The app does not use any external AI service.                      |
+| Badges, achievements, leaderboards                                         | Not implemented. Leaderboards are intentionally excluded.                           |
+| Pronunciation checking, multiplayer                                        | Not implemented.                                                                    |
 
 ## Content review and audio limits
 

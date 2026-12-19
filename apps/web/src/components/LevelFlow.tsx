@@ -1,0 +1,541 @@
+import { useEffect, useRef, useState } from 'react';
+import type { ActivityType, Concept, LevelDef, Progress, SessionStats } from '@fokus-quest/shared/types';
+import { LEVELS } from '@fokus-quest/shared/data/content';
+import { WORLDS, worldById } from '@fokus-quest/shared/data/worlds';
+import { conceptsFor, selectReview } from '@fokus-quest/shared/agents/contentAgent';
+import { coachMessage } from '@fokus-quest/shared/agents/coachAgent';
+import { evaluate, type Adaptation } from '@fokus-quest/shared/agents/focusAgent';
+import { completeLevel, type Outcome } from '@fokus-quest/shared/progress';
+import { playTone } from '../lib/sound';
+import QuickTap from './games/QuickTap';
+import MatchPair from './games/MatchPair';
+import SortGroups from './games/SortGroups';
+import { PendingBadge, Stars } from './Bits';
+
+type Stage = 'discover' | 'play' | 'understand' | 'review' | 'progress';
+const STAGES: { id: Stage; label: string }[] = [
+  { id: 'discover', label: 'Discover' },
+  { id: 'play', label: 'Play' },
+  { id: 'understand', label: 'Understand' },
+  { id: 'review', label: 'Review' },
+  { id: 'progress', label: 'Progress' },
+];
+
+interface Props {
+  level: LevelDef;
+  progress: Progress;
+  session: SessionStats;
+  onSessionUpdate: (fn: (s: SessionStats) => SessionStats) => void;
+  onCommit: (outcome: Outcome) => void;
+  onExit: (to: 'map' | 'world') => void;
+  onNext: (levelId: string) => void;
+}
+
+interface AdaptState {
+  simplified: boolean;
+  hints: boolean;
+  switchTo: ActivityType | null;
+  breakOffered: boolean;
+}
+
+export default function LevelFlow({ level, progress, session, onSessionUpdate, onCommit, onExit, onNext }: Props) {
+  const [stage, setStage] = useState<Stage>('discover');
+  const [discoverIdx, setDiscoverIdx] = useState(0);
+  const [firstTry, setFirstTry] = useState<Record<string, boolean>>({});
+  const [adapt, setAdapt] = useState<AdaptState>({
+    simplified: false,
+    hints: false,
+    switchTo: null,
+    breakOffered: false,
+  });
+  const [coachLine, setCoachLine] = useState('');
+  const [nudge, setNudge] = useState(false);
+  const [breakOpen, setBreakOpen] = useState(false);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+
+  const consecutive = useRef(0);
+  const times = useRef<number[]>([]);
+  const lastInteraction = useRef(Date.now());
+  const questionStart = useRef(Date.now());
+  const counter = useRef(0);
+  const applied = useRef(new Set<string>());
+  const nudgeShown = useRef(false);
+  const committed = useRef(false);
+  const stageRef = useRef<Stage>('discover');
+  stageRef.current = stage;
+
+  const soundOn = progress.settings.sound;
+  const world = worldById(level.worldId);
+  const playConcepts = conceptsFor(level.playConceptIds);
+  const missed = selectReview(level, firstTry);
+  const discoverConcepts = conceptsFor(level.discoverConceptIds);
+
+  function applyAdaptation(a: Adaptation) {
+    if (a.kind === 'gentle-nudge') {
+      if (!nudgeShown.current) {
+        nudgeShown.current = true;
+        setNudge(true);
+        setCoachLine(coachMessage('nudge', counter.current));
+        logAdaptation(a);
+      }
+      return;
+    }
+    if (applied.current.has(a.kind)) return;
+    applied.current.add(a.kind);
+    logAdaptation(a);
+    if (a.kind === 'simplify-choices') {
+      setAdapt((s) => ({ ...s, simplified: true }));
+      setCoachLine(coachMessage('simplified', counter.current));
+    } else if (a.kind === 'offer-hint') {
+      setAdapt((s) => ({ ...s, hints: true }));
+    } else if (a.kind === 'switch-activity' && a.switchTo) {
+      setAdapt((s) => ({ ...s, switchTo: a.switchTo ?? null }));
+    } else if (a.kind === 'offer-break') {
+      setAdapt((s) => ({ ...s, breakOffered: true }));
+    }
+  }
+
+  function logAdaptation(a: Adaptation) {
+    onSessionUpdate((s) => ({
+      ...s,
+      adaptations: [...s.adaptations, { at: Date.now(), kind: a.kind, text: a.reason }],
+    }));
+  }
+
+  function runFocus() {
+    const currentActivity: ActivityType =
+      stageRef.current === 'review' && adapt.switchTo ? adapt.switchTo : level.playType;
+    const list = evaluate({
+      responseTimesMs: times.current,
+      consecutiveIncorrect: consecutive.current,
+      msSinceLastInteraction: Date.now() - lastInteraction.current,
+      currentActivity,
+    });
+    list.forEach(applyAdaptation);
+  }
+
+  // Idle check. Pauses are never penalised: they only make a hint or break available.
+  const runFocusRef = useRef(runFocus);
+  runFocusRef.current = runFocus;
+  useEffect(() => {
+    if ((stage !== 'play' && stage !== 'review') || breakOpen) return;
+    const id = window.setInterval(() => runFocusRef.current(), 1000);
+    return () => window.clearInterval(id);
+  }, [stage, breakOpen]);
+
+  function touch() {
+    lastInteraction.current = Date.now();
+    if (nudgeShown.current) {
+      nudgeShown.current = false;
+      setNudge(false);
+    }
+  }
+
+  function onAttempt(conceptId: string, correct: boolean) {
+    const now = Date.now();
+    counter.current += 1;
+    onSessionUpdate((s) => ({ ...s, attempts: s.attempts + 1 }));
+    if (stageRef.current === 'play' && !(conceptId in firstTry)) {
+      setFirstTry((prev) => ({ ...prev, [conceptId]: correct }));
+      if (correct) onSessionUpdate((s) => ({ ...s, firstTryCorrect: s.firstTryCorrect + 1 }));
+    }
+    if (correct) {
+      consecutive.current = 0;
+      times.current.push(now - questionStart.current);
+      questionStart.current = now;
+      playTone('good', soundOn);
+    } else {
+      consecutive.current += 1;
+      playTone('soft', soundOn);
+    }
+    lastInteraction.current = now;
+    runFocus();
+  }
+
+  function openBreak() {
+    setBreakOpen(true);
+    setCoachLine(coachMessage('break', counter.current));
+    onSessionUpdate((s) => ({ ...s, breaks: s.breaks + 1 }));
+  }
+
+  function resume() {
+    setBreakOpen(false);
+    lastInteraction.current = Date.now();
+    questionStart.current = Date.now();
+    consecutive.current = 0;
+    setCoachLine(coachMessage('resume', counter.current));
+  }
+
+  function startPlay() {
+    questionStart.current = Date.now();
+    lastInteraction.current = Date.now();
+    setStage('play');
+  }
+
+  function afterUnderstand() {
+    if (missed.length > 0) {
+      consecutive.current = 0;
+      questionStart.current = Date.now();
+      lastInteraction.current = Date.now();
+      setCoachLine(coachMessage('review', counter.current));
+      setStage('review');
+    } else {
+      setStage('progress');
+    }
+  }
+
+  useEffect(() => {
+    if (stage !== 'progress' || committed.current) return;
+    committed.current = true;
+    const result = {
+      firstTryCorrect: Object.values(firstTry).filter(Boolean).length,
+      total: level.playConceptIds.length,
+      objectiveMet: true,
+      neededReview: missed.length > 0,
+    };
+    const out = completeLevel(progress, level, result, session.levelsCompleted, LEVELS, WORLDS);
+    setOutcome(out);
+    onCommit(out);
+    playTone('done', soundOn);
+    setCoachLine(coachMessage('levelComplete', counter.current));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage]);
+
+  const stageIndex = STAGES.findIndex((s) => s.id === stage);
+  const nextLevel = LEVELS.find((l) => l.worldId === level.worldId && l.order === level.order + 1);
+
+  return (
+    <div
+      className="level"
+      onPointerDownCapture={touch}
+      onKeyDownCapture={touch}
+      style={{ ['--accent' as string]: world?.palette.accent }}
+    >
+      <header className="level-head">
+        <button type="button" className="btn ghost" onClick={() => onExit('world')}>
+          Back
+        </button>
+        <div className="level-title">
+          <span className="eyebrow">{world?.name}</span>
+          <h1>
+            Level {level.order}: {level.title}
+          </h1>
+        </div>
+        {(stage === 'play' || stage === 'review') && (
+          <button type="button" className="btn ghost" onClick={openBreak}>
+            Take a break
+          </button>
+        )}
+      </header>
+
+      <ol className="stepper" aria-label="Level steps">
+        {STAGES.map((s, i) => (
+          <li
+            key={s.id}
+            className={i === stageIndex ? 'current' : i < stageIndex ? 'done' : ''}
+            aria-current={i === stageIndex ? 'step' : undefined}
+          >
+            {s.label}
+          </li>
+        ))}
+      </ol>
+
+      <p className="objective">Goal: {level.objective}</p>
+      <p className="objective">
+        <PendingBadge /> Hackathon placeholder content, not approved religious instruction.
+      </p>
+
+      {coachLine && stage !== 'progress' && (
+        <p className="coach" aria-live="polite">
+          {coachLine}
+        </p>
+      )}
+      {nudge && (
+        <div className="banner" role="status">
+          Take your time. A hint or a short break is there if you want one.
+          <button type="button" className="btn ghost" onClick={openBreak}>
+            Take a break
+          </button>
+        </div>
+      )}
+      {adapt.breakOffered && !breakOpen && (stage === 'play' || stage === 'review') && (
+        <div className="banner" role="status">
+          A short break is available whenever you like. Your progress is safe.
+          <button type="button" className="btn ghost" onClick={openBreak}>
+            Take a break
+          </button>
+        </div>
+      )}
+
+      {stage === 'discover' && (
+        <DiscoverView
+          level={level}
+          concepts={discoverConcepts}
+          index={discoverIdx}
+          onNext={() =>
+            discoverIdx < discoverConcepts.length - 1 && level.discoverStyle === 'cards'
+              ? setDiscoverIdx(discoverIdx + 1)
+              : startPlay()
+          }
+        />
+      )}
+
+      {stage === 'play' && (
+        <ActivityView
+          type={level.playType}
+          level={level}
+          concepts={playConcepts}
+          pool={playConcepts}
+          adapt={adapt}
+          onAttempt={onAttempt}
+          onFinish={() => setStage('understand')}
+        />
+      )}
+
+      {stage === 'understand' && (
+        <section className="game">
+          <h2 className="prompt">
+            You got {Object.values(firstTry).filter(Boolean).length} of {playConcepts.length} on the first try
+          </h2>
+          <ul className="understand-list">
+            {playConcepts.map((c) => (
+              <li key={c.id} className={firstTry[c.id] === false ? 'revisit' : 'ok'}>
+                <strong>{c.title}</strong>
+                <span>{firstTry[c.id] === false ? `Let's look again. ${c.text}` : c.meaning}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="feedback">
+            {missed.length > 0
+              ? 'Mistakes are part of learning. Nothing was lost. Next, a short review of the ideas above.'
+              : 'You understood every idea. Nothing to review.'}
+          </p>
+          <button type="button" className="btn primary" onClick={afterUnderstand}>
+            {missed.length > 0 ? 'Start review' : 'Continue'}
+          </button>
+        </section>
+      )}
+
+      {stage === 'review' && (
+        <ReviewView
+          missed={missed}
+          pool={playConcepts}
+          adapt={adapt}
+          onAttempt={onAttempt}
+          onFinish={() => setStage('progress')}
+        />
+      )}
+
+      {stage === 'progress' && (
+        <section className="game progress-view">
+          <h2 className="prompt">Level complete!</h2>
+          {outcome ? (
+            <>
+              <Stars count={outcome.starsEarned} />
+              <p className="big">+{outcome.xpGained} XP</p>
+              {outcome.streakBonus > 0 && <p className="note">Includes a session bonus of {outcome.streakBonus} XP.</p>}
+              {!outcome.firstCompletion && (
+                <p className="note">You practised this level again. Your best stars are kept.</p>
+              )}
+              <p className="note">
+                Session streak: {session.levelsCompleted + 1} level{session.levelsCompleted + 1 === 1 ? '' : 's'}{' '}
+                completed this session.
+              </p>
+              {outcome.unlockedLevelId && (
+                <p className="unlocked">
+                  Level {nextLevel?.order} unlocked: {nextLevel?.title}
+                </p>
+              )}
+              {outcome.revealWorldId && (
+                <p className="unlocked">Something is stirring in the mist. Go back to the map to see.</p>
+              )}
+              {!nextLevel && !outcome.revealWorldId && (
+                <p className="note">That was the last level in this world for now.</p>
+              )}
+              <p className="coach">{coachLine}</p>
+              <div className="actions">
+                {nextLevel && (
+                  <button type="button" className="btn primary" onClick={() => onNext(nextLevel.id)}>
+                    Next level
+                  </button>
+                )}
+                <button type="button" className="btn" onClick={() => onExit('world')}>
+                  Back to world
+                </button>
+                <button type="button" className="btn" onClick={() => onExit('map')}>
+                  Back to map
+                </button>
+              </div>
+            </>
+          ) : (
+            <p>Saving your progress…</p>
+          )}
+        </section>
+      )}
+
+      {breakOpen && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="break-title">
+          <div className="modal">
+            <h2 id="break-title">Take a short break</h2>
+            <p>Stand up, stretch your arms and take three slow breaths. There is no timer. Your progress is safe.</p>
+            <button type="button" className="btn primary" onClick={resume}>
+              I am ready to continue
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DiscoverView({
+  level,
+  concepts,
+  index,
+  onNext,
+}: {
+  level: LevelDef;
+  concepts: Concept[];
+  index: number;
+  onNext: () => void;
+}) {
+  if (level.discoverStyle === 'recap') {
+    const grouped = concepts.some((c) => c.group);
+    const sections = grouped
+      ? [
+          { label: 'Rukun Islam', items: concepts.filter((c) => c.group === 'rukun-islam') },
+          { label: 'Rukun Iman', items: concepts.filter((c) => c.group === 'rukun-iman') },
+        ].filter((s) => s.items.length > 0)
+      : [{ label: '', items: concepts }];
+    return (
+      <section className="game">
+        <h2 className="prompt">{level.discoverTitle}</h2>
+        {sections.map((s) => (
+          <div key={s.label || 'all'} className="recap">
+            {s.label && <h3>{s.label}</h3>}
+            <ul>
+              {s.items.map((c) => (
+                <li key={c.id}>
+                  <strong>{c.title}</strong>: {c.meaning}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <PendingBadge />
+        <button type="button" className="btn primary" onClick={onNext}>
+          Let us play
+        </button>
+      </section>
+    );
+  }
+  const c = concepts[index];
+  const last = index === concepts.length - 1;
+  return (
+    <section className="game">
+      <p className="step-count">
+        {level.discoverTitle}: {index + 1} of {concepts.length}
+      </p>
+      <div className="discover-card">
+        <h2>{c.title}</h2>
+        <p className="big-text">{c.meaning}</p>
+      </div>
+      <PendingBadge />
+      <p className="source">
+        Source: {c.source.label}. {c.source.note}
+      </p>
+      <button type="button" className="btn primary" onClick={onNext}>
+        {last ? 'Let us play' : 'Next'}
+      </button>
+    </section>
+  );
+}
+
+function ActivityView({
+  type,
+  level,
+  concepts,
+  pool,
+  adapt,
+  onAttempt,
+  onFinish,
+}: {
+  type: ActivityType;
+  level: LevelDef;
+  concepts: Concept[];
+  pool: Concept[];
+  adapt: AdaptState;
+  onAttempt: (id: string, ok: boolean) => void;
+  onFinish: () => void;
+}) {
+  if (type === 'quick-tap') {
+    return (
+      <QuickTap
+        concepts={concepts}
+        pool={pool}
+        optionCount={adapt.simplified ? 2 : 4}
+        hintsOffered={adapt.hints}
+        onAttempt={onAttempt}
+        onFinish={onFinish}
+      />
+    );
+  }
+  if (type === 'match-pair') {
+    return (
+      <MatchPair
+        concepts={concepts}
+        simplified={adapt.simplified}
+        hintsOffered={adapt.hints}
+        onAttempt={onAttempt}
+        onFinish={onFinish}
+      />
+    );
+  }
+  return (
+    <SortGroups
+      concepts={concepts}
+      groups={level.groups ?? []}
+      simplified={adapt.simplified}
+      hintsOffered={adapt.hints}
+      onAttempt={onAttempt}
+      onFinish={onFinish}
+    />
+  );
+}
+
+function ReviewView({
+  missed,
+  pool,
+  adapt,
+  onAttempt,
+  onFinish,
+}: {
+  missed: Concept[];
+  pool: Concept[];
+  adapt: AdaptState;
+  onAttempt: (id: string, ok: boolean) => void;
+  onFinish: () => void;
+}) {
+  const useMatch = adapt.switchTo === 'match-pair' && missed.length >= 2;
+  if (useMatch) {
+    return (
+      <MatchPair
+        concepts={missed}
+        simplified={adapt.simplified}
+        hintsOffered={true}
+        onAttempt={onAttempt}
+        onFinish={onFinish}
+      />
+    );
+  }
+  return (
+    <QuickTap
+      concepts={missed}
+      pool={pool}
+      optionCount={adapt.simplified ? 2 : 3}
+      hintsOffered={true}
+      onAttempt={onAttempt}
+      onFinish={onFinish}
+    />
+  );
+}
