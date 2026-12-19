@@ -164,6 +164,8 @@ button:disabled { cursor: not-allowed; }
 .reveal.still .reveal-card { animation: none; }
 
 .footer { margin-top: 16px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.footer-actions { display: block; margin-top: 6px; }
+.link-btn { background: none; border: 0; padding: 4px 8px; color: var(--muted); text-decoration: underline; font-size: 0.85rem; min-height: 32px; }
 
 /* Reduced motion: honour the setting and the device preference */
 .app[data-reduced='true'] *, .app[data-reduced='true'] *::before, .app[data-reduced='true'] *::after { animation: none !important; transition: none !important; }

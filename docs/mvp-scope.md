@@ -2,6 +2,10 @@
 
 Status: DRAFT v4. Section A is the approved v3 scope, kept as history. Section B records the teammate's MVP proposal. Section C compares them. Section D recalculates the five-hour estimate. Section E is a recommended scope and build order. Everything in B and E is PROPOSED and needs your approval (A-01 to A-12 in the register).
 
+## Section 00: Status after the codebase audit (v6)
+
+The v5 MVP below is now the **prototype baseline**, not a finished product. The confirmed direction is a full stack (React frontend, Node.js API, PostgreSQL, Docker Compose) with offline play and eventual sync. Scope, checkpoints CP1 to CP7, backlog and acceptance criteria are in `docs/codebase-audit.md`. Nothing in Section 0 has been removed; the plan builds on it.
+
 ## Section 0: Final implemented MVP (v5, freeze)
 
 This section describes what was built. Sections A to E below are kept as planning history and are superseded where they differ.

@@ -2,6 +2,17 @@
 
 Status: DRAFT v4. Boundaries marked APPROVED come from your brief or your explicit instructions (D-24 and earlier). Items marked PROPOSED (teammate) or PROPOSED come from the teammate document or from me and are not binding.
 
+## Full-stack boundaries (v6, planned)
+
+These apply to the planned full stack in `docs/codebase-audit.md`. Where they differ from the v5 section below, v6 applies to new work.
+
+- Player data lives in PostgreSQL behind a Node.js API. The browser never connects to the database.
+- Players are anonymous UUIDs. No names, emails, ages, photos, voice or authentication (D3).
+- The game stays playable offline. Unsynced progress is labelled as saved on this device and is never described as synced until the server confirms it (D1).
+- The server recomputes stars, XP and unlocks from raw events. Rewards are never removed.
+- Nebius (LLM-1) is optional and server side only. The key never reaches the browser. No identifiers or free text are sent. The LLM never produces Arabic, Quranic text, rulings, pronunciation or religious explanations. Output passes a safety filter or the approved catalog text is used. The Focus and Content Agents never use the LLM (LLM-2, PROPOSED).
+- Retention and deletion follow the privacy policy, which is still UNRESOLVED. Until then, `DELETE /players/:id` must remove all of a player's rows.
+
 ## Final MVP position (v5)
 
 Where this section differs from later sections, this section applies to the built MVP.

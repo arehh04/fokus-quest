@@ -5,6 +5,31 @@ Last updated: 2026-12-19
 
 Source material for v4: the complete "ADDITIONAL REQUIREMENTS: FOKUS QUEST" document from the owner's teammate, plus the four existing documents. Teammate items are recorded as PROPOSED (teammate) in Part F. No teammate item is approved.
 
+## Part 00: Full-stack direction (v6, after codebase audit)
+
+This part records the owner's decisions after the codebase audit. It supersedes A-05 (LocalStorage-first) and the "no external LLM" execution rule where they conflict. The full plan is in `docs/codebase-audit.md`. Parts 0 to I stay as history.
+
+| ID | Decision | Status |
+|---|---|---|
+| ARCH-1 | React + TypeScript + Vite frontend | CONFIRMED |
+| ARCH-2 | Node.js + TypeScript REST API | CONFIRMED |
+| ARCH-3 | PostgreSQL as the primary persistent store (reinstates D-06, supersedes A-05) | CONFIRMED |
+| ARCH-4 | Docker Compose for local development and demo deployment | CONFIRMED |
+| ARCH-5 | LocalStorage only as a non-authoritative cache | CONFIRMED; the offline queue in D1 is pending data, not authoritative |
+| ARCH-6 | No external LLM dependency in the core learning experience | CONFIRMED |
+| D1 | Playable without API or internet: local approved content, local event queue, eventual sync; clear offline and pending-sync states; never claim "synced" before backend confirmation | CONFIRMED |
+| D2 | One-time import of valid LocalStorage progress, backup kept until verified, invalid records handled safely | CONFIRMED |
+| D3 | Anonymous player and session IDs only; no names, emails, ages, photos, voice; no authentication now | CONFIRMED |
+| D4 | Parent and educator dashboard deferred; data model stays extensible | CONFIRMED |
+| GIT-1 | Local checkpoint commit after a secret and PII check; no public push without explicit approval | CONFIRMED; not yet executed because the session shell cannot access the folder |
+| RW-1 | Remove hardcoded `objectiveMet = true`; explicit per-level objective evaluator | CONFIRMED |
+| RW-2 | Stars: 1 completion, 1 genuine objective, 1 optional no-Review where pedagogically appropriate; speed never counts; stars never removed | Owner-proposed direction; per-level conditions PROPOSED in `codebase-audit.md` section 8.3 |
+| LLM-1 | Nebius is the LLM provider; owner supplies the API key | CONFIRMED (supersedes D-07 "provider unresolved") |
+| LLM-2 | Nebius used only by the Coach Agent to rephrase approved messages, server side, online only, behind `LLM_ENABLED`, with a safety filter and catalog fallback | PROPOSED |
+| LLM-3 | Nebius data retention and training-use terms | UNRESOLVED; check before enabling |
+
+Still open from earlier versions: content reviewer appointment and source approval, Arabic audio and Quran edition, privacy and consent policy, per-card citations.
+
 ## Part 0: Final MVP status (v5, implementation freeze)
 
 This part reflects the owner's execution authorization and the code as built. It overrides the earlier parts where they differ. Earlier parts are kept as decision history and are not deleted.

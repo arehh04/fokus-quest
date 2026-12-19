@@ -121,6 +121,17 @@ export default function App() {
       <footer className="footer">
         Fokus Quest is an educational game. It does not diagnose or treat any condition and does not replace teachers or formal Islamic education.
         All lessons here are hackathon demonstration content that is pending review.
+        <span className="footer-actions">
+          <button
+            type="button"
+            className="link-btn"
+            onClick={() => {
+              if (window.confirm('Reset the demo? This clears saved progress on this device.')) resetAll();
+            }}
+          >
+            Reset demo
+          </button>
+        </span>
       </footer>
     </div>
   );

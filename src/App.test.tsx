@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { CONCEPTS, LEVELS } from './data/content';
@@ -172,6 +172,18 @@ describe('player journey', () => {
     click(btn('Journey A'));
     expect(screen.getByRole('button', { name: 'Faith Village. Playable' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /Hidden in the mist/ })).toHaveLength(5);
+  });
+
+  it('resets the demo from the footer after confirmation', () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, xp: 99, stars: {}, completed: ['faith-village-1'], revealed: [], pendingReveal: null, settings: { reducedMotion: null, sound: false } }));
+    render(<App />);
+    expect(screen.getByText('99 XP')).toBeTruthy();
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    click(btn('Reset demo'));
+    expect(confirm).toHaveBeenCalled();
+    expect(screen.getByText('0 XP')).toBeTruthy();
+    expect(localStorage.getItem(STORAGE_KEY)).not.toContain('faith-village-1');
+    confirm.mockRestore();
   });
 
   it('applies the reduced-motion setting', () => {

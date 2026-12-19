@@ -5,6 +5,18 @@ Last updated: 2026-12-19 (v4).
 Priority: P1 blocks requirements, P2 blocks design, P3 can be recorded as an assumption.
 Nothing unresolved has been removed. Answered questions stay under "Answered by approved decisions". Questions that the teammate input reopens are marked REOPENED.
 
+## Full-stack plan questions (v6)
+
+Answered by the owner after the codebase audit: offline behaviour (D1), legacy import (D2), anonymous identity (D3), dashboard deferred (D4), LLM provider is Nebius (LLM-1). Q-44 (LocalStorage-first) is reversed: PostgreSQL is authoritative. Q-06 and Q-36 are superseded by LLM-1 and LLM-2.
+
+Open:
+- Q-AUD-1: May the offline queue use IndexedDB? Recommended: yes.
+- Q-AUD-2: Keep the legacy backup forever, or remove it after one successful synced session? Recommended: remove after one.
+- Q-AUD-3: Approve the per-level objective rules (`codebase-audit.md` 8.3), including max 2 stars on the two introductory levels?
+- Q-AUD-4: Approve Nebius only for Coach rephrasing? Which model?
+- Q-AUD-5: Create Kiro specs per checkpoint before implementation?
+- LLM-3: Nebius data retention and training-use terms (UNRESOLVED).
+
 ## Final MVP status (v5)
 
 Answered by the owner's execution authorization: Q-02 (Faith Village content), Q-17 (unlocks), Q-22, Q-30 (owner rules, with values as implementation choices), Q-34 (pending-review content may appear only as a labelled demo placeholder), Q-36 (no LLM in any agent), Q-38 (dashboard deferred), Q-40 (Quick Tap, Match the Pair, Sort into Groups), Q-41, Q-42, Q-43, Q-44 (LocalStorage), Q-45, Q-46, Q-47 (Listen and Identify not playable without verified audio), Q-48 (SVG and CSS), Q-49, Q-50, Q-51 (superseded by the two-hour rule).
