@@ -58,6 +58,10 @@ services:
         required: false
     environment:
       <<: *api-env
+      # nginx (web) is the only client of the api container, so trust its X-Forwarded-For.
+      # Without this every player shares the web container's address and the AI rate limit.
+      # The api port is not published, so clients cannot reach it directly to spoof the header.
+      TRUST_PROXY: 'true'
     depends_on:
       db:
         condition: service_healthy

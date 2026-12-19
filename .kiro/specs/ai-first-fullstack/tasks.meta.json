@@ -239,6 +239,11 @@
         "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797672742861
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695481395
       }
     ],
     "6.1 Implement the AI gateway and `runAiTask`": [
@@ -246,6 +251,16 @@
         "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797672742997
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695518357
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695594788
       }
     ],
     "6.2 Implement `POST /ai/companion`": [
@@ -253,6 +268,16 @@
         "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797672743128
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695626669
+      },
+      {
+        "executionId": "588534a3-6c15-4bcb-b681-154636f5e844",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797698566993
       }
     ],
     "6.3 Implement `POST /ai/quest-plan`": [
@@ -260,6 +285,16 @@
         "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797672743283
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695641086
+      },
+      {
+        "executionId": "588534a3-6c15-4bcb-b681-154636f5e844",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797698568528
       }
     ],
     "6.4 Implement `POST /sessions/:id/report` and `GET /reports/:reportToken`": [
@@ -267,6 +302,16 @@
         "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797672743408
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695656116
+      },
+      {
+        "executionId": "588534a3-6c15-4bcb-b681-154636f5e844",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797698569700
       }
     ],
     "6.5 Add AI endpoint rate limits and document provider terms": [
@@ -274,6 +319,16 @@
         "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797672743537
+      },
+      {
+        "executionId": "50fa4c6b-c648-47d6-9f38-d3af08c6a5f6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797695669549
+      },
+      {
+        "executionId": "588534a3-6c15-4bcb-b681-154636f5e844",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797698570768
       }
     ],
     "7. Checkpoint: owner runs `npm test`, then `npm run llm:check` with the real key, and reports results": [
@@ -421,6 +476,13 @@
         "executionId": "09740aad-85d9-46f3-8516-e705dc8eb578",
         "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
         "timestamp": 1797675076498
+      }
+    ],
+    "6. AI services (CP5)": [
+      {
+        "executionId": "588534a3-6c15-4bcb-b681-154636f5e844",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797698571046
       }
     ]
   }

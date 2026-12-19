@@ -17,6 +17,10 @@ const envSchema = z.object({
   NEBIUS_API_KEY: z.string().default(''),
   NEBIUS_BASE_URL: z.url().default('https://api.tokenfactory.nebius.com/v1'),
   NEBIUS_MODEL: z.string().min(1).default(DEFAULT_MODEL),
+  /** Requests per minute per client address on AI routes. The server defaults to 30. */
+  AI_RATE_LIMIT_PER_MIN: z.coerce.number().int().min(1).max(600).optional(),
+  /** Set when the API sits behind a reverse proxy: 'true', a hop count, or a CIDR list. */
+  TRUST_PROXY: z.string().min(1).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 

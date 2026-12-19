@@ -1,4 +1,4 @@
-# Implementation Plan: AI-First Full-Stack Fokus Quest
+  # Implementation Plan: AI-First Full-Stack Fokus Quest
 
 ## Overview
 
@@ -95,22 +95,22 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
     - **Property 16: Plans change only at round boundaries**
     - **Validates: Requirements 4.4, 4.5**
 
-- [~] 5. Checkpoint: owner runs `npm test` and `npm run build` and reports results
+- [x] 5. Checkpoint: owner runs `npm test` and `npm run build` and reports results
 
-- [ ] 6. AI services (CP5)
-  - [~] 6.1 Implement the AI gateway and `runAiTask`
+- [x] 6. AI services (CP5)
+  - [x] 6.1 Implement the AI gateway and `runAiTask`
     - `apps/api/src/ai/gateway.ts`, `runAiTask.ts`: timeout, max tokens, JSON mode, decision recording with input hash only, always resolves
     - _Requirements: 8.1, 8.2, 8.3, 8.6, 8.7_
-  - [~] 6.2 Implement `POST /ai/companion`
+  - [x] 6.2 Implement `POST /ai/companion`
     - Validated rephrase of an approved catalog line; existing safety filter
     - _Requirements: 1.4, 8.4_
-  - [~] 6.3 Implement `POST /ai/quest-plan`
+  - [x] 6.3 Implement `POST /ai/quest-plan`
     - Prompt with identifiers, rates, constraints and limits only; `validatePlan`; deterministic fallback
     - _Requirements: 4.1, 4.2, 4.3, 8.4, 8.5_
-  - [~] 6.4 Implement `POST /sessions/:id/report` and `GET /reports/:reportToken`
+  - [x] 6.4 Implement `POST /sessions/:id/report` and `GET /reports/:reportToken`
     - Facts from the database, AI introduction with `validateIntro`, 128-bit random token, 404 for unknown tokens
     - _Requirements: 5.1, 6.2, 6.3, 7.1, 7.2, 7.4_
-  - [~] 6.5 Add AI endpoint rate limits and document provider terms
+  - [x] 6.5 Add AI endpoint rate limits and document provider terms
     - `docs/ai-provider.md`: Nebius retention, training-use and privacy terms marked UNVERIFIED until checked
     - _Requirements: 15.4, 8.9_
   - [ ]* 6.6 Write property tests for AI safety

@@ -2,8 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { checkBase } from '../ai/safety';
 import { llmStatus, rephrase, type LlmConfig } from '../ai/llm';
-import { ApiError, errorBody } from '../errors';
-import { createRateLimiter } from '../rateLimit';
+import { ApiError } from '../errors';
 import { parseBody } from '../validate';
 
 const rephraseBody = z.strictObject({ context: z.string(), text: z.string() });
@@ -18,11 +17,8 @@ export function aiRoutes(app: FastifyInstance, cfg: LlmConfig): void {
   // Legacy routes, kept because apps/web/src/lib/coachLLM.ts calls them.
   app.get('/api/llm/status', async () => llmStatus(cfg));
 
-  const limited = createRateLimiter(30);
-  app.post('/api/coach/rephrase', { bodyLimit: 2048 }, async (request, reply) => {
-    if (limited(request.ip)) {
-      return reply.code(429).send(errorBody('RATE_LIMITED', 'Too many requests'));
-    }
+  // Rate limiting for this route is the global aiRateLimit onRequest hook in server.ts.
+  app.post('/api/coach/rephrase', { bodyLimit: 2048 }, async (request) => {
     const body = parseBody(rephraseBody, request.body);
     const problem = checkBase(body.context, body.text);
     if (problem) throw new ApiError(400, 'VALIDATION_ERROR', problem);
