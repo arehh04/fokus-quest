@@ -68,8 +68,7 @@ export default function WorldScreen({ worldId, progress, onBack, onPlay }: Props
           </section>
         )}
         {info.state !== 'locked' && <SneakPeek worldId={world.id} />}
-        {levels.length === 0 ? null : (
-        ) : (
+        {levels.length > 0 && (
           <>
             <div className="world-progress-block">
               <span><strong>{info.done} of {levels.length}</strong> levels complete</span>
