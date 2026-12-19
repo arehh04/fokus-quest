@@ -3,11 +3,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { CONCEPTS, LEVELS } from '@fokus-quest/shared/data/content';
-import { STORAGE_KEY } from '@fokus-quest/shared/progress';
-import type { Concept } from '@fokus-quest/shared/types';
+import { STORAGE_KEY, defaultProgress } from '@fokus-quest/shared/progress';
+import type { Concept, Progress } from '@fokus-quest/shared/types';
 
 const click = (el: HTMLElement) => fireEvent.click(el);
 const btn = (name: string | RegExp) => screen.getByRole('button', { name });
+
+/** Saved progress with levels 1 and 2 of Faith Village done (3 + 2 stars, 70 XP). */
+function seed(partial: Partial<Progress> = {}) {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      ...defaultProgress(),
+      xp: 70,
+      completed: ['faith-village-1', 'faith-village-2'],
+      stars: { 'faith-village-1': 3, 'faith-village-2': 2 },
+      ...partial,
+    }),
+  );
+}
 
 beforeEach(() => localStorage.clear());
 afterEach(() => cleanup());
@@ -72,7 +86,7 @@ function playPerfect(order: number) {
 
 describe('player journey', () => {
   it('lets a player choose a journey, play a level with an adaptation, earn rewards, unlock the next level and keep progress after a refresh', () => {
-    const view = render(<App />);
+    const view = render(<App skipIntro />);
 
     // Map: both journeys can be chosen.
     expect(screen.getByText('Choose your journey')).toBeTruthy();
@@ -129,8 +143,8 @@ describe('player journey', () => {
 
     // Refresh: a new App instance reads the saved progress.
     view.unmount();
-    render(<App />);
-    expect(screen.getByText('40 XP')).toBeTruthy();
+    render(<App skipIntro />);
+    expect(screen.getByLabelText('40 experience points')).toBeTruthy();
     click(btn(/Journey A: Islamic Studies/));
     click(btn('Faith Village. Playable'));
     expect(screen.getAllByRole('button', { name: 'Locked' })).toHaveLength(3);
@@ -138,7 +152,7 @@ describe('player journey', () => {
   });
 
   it('completes all five Faith Village levels with the three mini-games, then reveals the next region with the cloud reveal', () => {
-    render(<App />);
+    render(<App skipIntro />);
     openFaithVillage();
     startLevel(1);
     for (let order = 1; order <= 5; order++) {
@@ -161,7 +175,7 @@ describe('player journey', () => {
   });
 
   it('keeps the two journeys independent and does not play unverified Arabic content', () => {
-    render(<App />);
+    render(<App skipIntro />);
     click(btn(/Journey B: Quran Reading/));
     expect(screen.getByRole('button', { name: 'Letter Island. Preview' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Sound Forest. Hidden in the mist' })).toBeTruthy();
@@ -176,33 +190,100 @@ describe('player journey', () => {
     expect(screen.getAllByRole('button', { name: /Hidden in the mist/ })).toHaveLength(5);
   });
 
-  it('resets the demo from the footer after confirmation', () => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        version: 1,
-        xp: 99,
-        stars: {},
-        completed: ['faith-village-1'],
-        revealed: [],
-        pendingReveal: null,
-        settings: { reducedMotion: null, sound: false },
-      }),
-    );
-    render(<App />);
-    expect(screen.getByText('99 XP')).toBeTruthy();
+  it('resets the demo from the profile screen after confirmation', () => {
+    seed({ xp: 99, completed: ['faith-village-1'], stars: { 'faith-village-1': 2 } });
+    render(<App skipIntro />);
+    expect(screen.getByLabelText('99 experience points')).toBeTruthy();
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    click(btn('Profile'));
     click(btn('Reset demo'));
     expect(confirm).toHaveBeenCalled();
-    expect(screen.getByText('0 XP')).toBeTruthy();
+    expect(screen.getByLabelText('0 experience points')).toBeTruthy();
     expect(localStorage.getItem(STORAGE_KEY)).not.toContain('faith-village-1');
     confirm.mockRestore();
   });
 
   it('applies the reduced-motion setting', () => {
-    const { container } = render(<App />);
+    const { container } = render(<App skipIntro />);
     click(btn('Settings'));
     click(screen.getByRole('checkbox', { name: /Reduce motion/ }));
     expect((container.querySelector('.app') as HTMLElement).dataset.reduced).toBe('true');
+  });
+});
+
+describe('adventure shell', () => {
+  it('opens on the title scene, lets the player choose an adventurer, then shows the journeys', () => {
+    render(<App />);
+    expect(screen.getByRole('dialog', { name: 'Fokus Quest' })).toBeTruthy();
+    click(btn('Turn sounds on'));
+    expect(btn('Turn sounds off').getAttribute('aria-pressed')).toBe('true');
+    click(btn('Start Adventure'));
+
+    expect(screen.getByRole('dialog', { name: 'Choose your adventurer' })).toBeTruthy();
+    expect(btn('Choose Ammar').getAttribute('aria-pressed')).toBe('true');
+    click(btn('Choose Aisyah'));
+    expect(btn('Choose Aisyah').getAttribute('aria-pressed')).toBe('true');
+    click(btn('Continue'));
+
+    expect(screen.getByText('Choose your journey')).toBeTruthy();
+    expect(btn(/Journey B: Quran Reading/)).toBeTruthy();
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
+    expect(saved.settings.avatar).toBe(1);
+    expect(saved.settings.sound).toBe(true);
+  });
+  it('shows real totals in the HUD and on the Rewards screen', () => {
+    seed();
+    render(<App skipIntro />);
+    expect(screen.getByLabelText('70 experience points')).toBeTruthy();
+    expect(screen.getByLabelText('5 total stars')).toBeTruthy();
+    const bar = screen.getByRole('progressbar', { name: 'Overall learning progress' });
+    expect(bar.getAttribute('aria-valuenow')).toBe('2');
+    expect(bar.getAttribute('aria-valuemax')).toBe('5');
+
+    click(btn('Rewards'));
+    expect(screen.getByRole('heading', { name: 'Adventure rewards' })).toBeTruthy();
+    expect(btn('Rewards').getAttribute('aria-current')).toBe('page');
+    expect(screen.getByText('5 / 15')).toBeTruthy(); // stars of 5 levels x 3
+    expect(screen.getByText('2 / 5')).toBeTruthy(); // levels complete
+    expect(screen.getByText('0 / 11')).toBeTruthy(); // worlds complete
+  });
+
+  it('continues the next quest from the Journeys tab and hides the navigation during play', () => {
+    seed();
+    render(<App skipIntro />);
+    click(btn('Journeys'));
+    expect(screen.getByRole('heading', { name: 'Learning journeys' })).toBeTruthy();
+    click(btn(/Journey A: Islamic Studies/));
+
+    expect(btn('Faith Village. Playable').className).toContain('s-in-progress');
+    expect(btn('Prayer Garden. Hidden in the mist').className).toContain('s-locked');
+
+    click(btn('Continue quest'));
+    expect(screen.getByRole('heading', { name: 'Level 3: Discover the Six Pillars of Faith' })).toBeTruthy();
+    expect(screen.queryByRole('navigation', { name: 'Main navigation' })).toBeNull();
+
+    click(btn('Exit level'));
+    expect(screen.getByRole('heading', { name: 'Faith Village' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeTruthy();
+  });
+
+  it('explains locked worlds instead of offering a Play button', () => {
+    render(<App skipIntro />);
+    click(btn(/Journey A: Islamic Studies/));
+    click(btn('Prayer Garden. Hidden in the mist'));
+    expect(screen.getByRole('heading', { name: 'Hidden in the mist' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
+    click(btn('Okay'));
+    expect(btn('Faith Village. Playable')).toBeTruthy();
+  });
+
+  it('lets the player choose an explorer avatar and keeps the choice', () => {
+    render(<App skipIntro />);
+    click(btn('Open player profile'));
+    expect(screen.getByRole('heading', { name: 'Ammar' })).toBeTruthy();
+    click(btn('Aisyah'));
+    expect(btn('Aisyah').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Aisyah' })).toBeTruthy();
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.avatar).toBe(1);
   });
 });

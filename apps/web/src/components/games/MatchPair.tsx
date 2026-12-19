@@ -56,10 +56,11 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
   }
 
   return (
-    <section className="game" aria-labelledby="mp-title">
+    <section className="game match-game" aria-labelledby="mp-title">
       <p className="step-count">
         {matched.length} of {concepts.length} matched
       </p>
+      <span className="item-progress" aria-hidden="true"><i style={{ width: `${(matched.length / concepts.length) * 100}%` }} /></span>
       <h2 id="mp-title" className="prompt">
         Match each pillar with what it means
       </h2>
@@ -74,6 +75,7 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
                 onClick={() => pick('L', c.id)}
                 aria-pressed={selected?.side === 'L' && selected.id === c.id}
               >
+                <span className="pair-dot" aria-hidden="true" />
                 {c.title}
               </button>
             ))}
@@ -88,6 +90,7 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
                 aria-pressed={selected?.side === 'R' && selected.id === c.id}
               >
                 {c.meaning}
+                <span className="pair-dot" aria-hidden="true" />
               </button>
             ))}
           </div>

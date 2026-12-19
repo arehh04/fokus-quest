@@ -51,10 +51,11 @@ export default function QuickTap({ concepts, pool, optionCount, hintsOffered, on
   }
 
   return (
-    <section className="game" aria-labelledby="qt-prompt">
+    <section className="game quick-tap-game" aria-labelledby="qt-prompt">
       <p className="step-count">
         Question {index + 1} of {concepts.length}
       </p>
+      <span className="item-progress" aria-hidden="true"><i style={{ width: `${((index + (answered ? 1 : 0)) / concepts.length) * 100}%` }} /></span>
       <h2 id="qt-prompt" className="prompt">
         {concept.prompt}
       </h2>
@@ -67,7 +68,8 @@ export default function QuickTap({ concepts, pool, optionCount, hintsOffered, on
             disabled={answered || wrong.includes(o.id)}
             onClick={() => choose(o.id)}
           >
-            {o.title}
+            <span className="token-mark" aria-hidden="true" />
+            <span>{o.title}</span>
           </button>
         ))}
       </div>

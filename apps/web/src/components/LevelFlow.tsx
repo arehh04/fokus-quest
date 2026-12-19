@@ -11,6 +11,8 @@ import QuickTap from './games/QuickTap';
 import MatchPair from './games/MatchPair';
 import SortGroups from './games/SortGroups';
 import { PendingBadge, Stars } from './Bits';
+import { Guide, Icon } from './art/Art';
+import { BreakOfferScene, CelebrateBanner, RestScene } from './SceneScreens';
 
 type Stage = 'discover' | 'play' | 'understand' | 'review' | 'progress';
 const STAGES: { id: Stage; label: string }[] = [
@@ -20,6 +22,15 @@ const STAGES: { id: Stage; label: string }[] = [
   { id: 'review', label: 'Review' },
   { id: 'progress', label: 'Progress' },
 ];
+
+const STAGE_ICON = { discover: 'star', play: 'tap', understand: 'check', review: 'pair', progress: 'rewards' } as const;
+const STAGE_GUIDE: Record<Stage, string> = {
+  discover: 'Let us explore the ideas first. Move at your own pace.',
+  play: 'Choose the answer that fits best. You can always try again.',
+  understand: 'Here is what you discovered in this round.',
+  review: 'A short review helps the idea settle in. Nothing was lost.',
+  progress: 'Quest complete. Look at what you earned!',
+};
 
 interface Props {
   level: LevelDef;
@@ -50,7 +61,9 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
   });
   const [coachLine, setCoachLine] = useState('');
   const [nudge, setNudge] = useState(false);
-  const [breakOpen, setBreakOpen] = useState(false);
+  const [breakView, setBreakView] = useState<'offer' | 'rest' | null>(null);
+  const [restingLonger, setRestingLonger] = useState(false);
+  const breakOpen = breakView !== null;
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
   const consecutive = useRef(0);
@@ -92,6 +105,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       setAdapt((s) => ({ ...s, switchTo: a.switchTo ?? null }));
     } else if (a.kind === 'offer-break') {
       setAdapt((s) => ({ ...s, breakOffered: true }));
+      setBreakView((v) => v ?? 'offer');
     }
   }
 
@@ -153,13 +167,21 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
   }
 
   function openBreak() {
-    setBreakOpen(true);
+    setBreakView('rest');
+    setRestingLonger(false);
     setCoachLine(coachMessage('break', counter.current));
     onSessionUpdate((s) => ({ ...s, breaks: s.breaks + 1 }));
   }
 
+  function keepPlaying() {
+    setBreakView(null);
+    lastInteraction.current = Date.now();
+    questionStart.current = Date.now();
+  }
+
   function resume() {
-    setBreakOpen(false);
+    setBreakView(null);
+    setAdapt((s) => ({ ...s, simplified: true }));
     lastInteraction.current = Date.now();
     questionStart.current = Date.now();
     consecutive.current = 0;
@@ -206,14 +228,20 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
   return (
     <div
-      className="level"
+      className="level level-scene"
       onPointerDownCapture={touch}
       onKeyDownCapture={touch}
-      style={{ ['--accent' as string]: world?.palette.accent }}
+      style={{
+        ['--accent' as string]: world?.palette.accent,
+        ['--ground' as string]: world?.palette.ground,
+        ['--sky' as string]: world?.palette.sky,
+        ['--world-ink' as string]: world?.palette.ink,
+      }}
     >
+      <div className="level-hills" aria-hidden="true"><i /><i /><i /></div>
       <header className="level-head">
-        <button type="button" className="btn ghost" onClick={() => onExit('world')}>
-          Back
+        <button type="button" className="round-button level-exit" onClick={() => onExit('world')} aria-label="Exit level">
+          <Icon name="close" size={22} />
         </button>
         <div className="level-title">
           <span className="eyebrow">{world?.name}</span>
@@ -222,8 +250,8 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
           </h1>
         </div>
         {(stage === 'play' || stage === 'review') && (
-          <button type="button" className="btn ghost" onClick={openBreak}>
-            Take a break
+          <button type="button" className="round-button pause-button" onClick={openBreak} aria-label="Take a break">
+            <Icon name="pause" size={22} />
           </button>
         )}
       </header>
@@ -235,20 +263,23 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
             className={i === stageIndex ? 'current' : i < stageIndex ? 'done' : ''}
             aria-current={i === stageIndex ? 'step' : undefined}
           >
-            {s.label}
+            <span className="step-icon"><Icon name={STAGE_ICON[s.id]} size={18} /></span>
+            <span className="step-label">{s.label}</span>
           </li>
         ))}
       </ol>
 
-      <p className="objective">Goal: {level.objective}</p>
-      <p className="objective">
-        <PendingBadge /> Hackathon placeholder content, not approved religious instruction.
-      </p>
+      <section className="level-objective">
+        <span className="objective-icon"><Icon name="flag" size={24} /></span>
+        <span><small>Learning quest</small><strong>{level.objective}</strong></span>
+        <PendingBadge />
+      </section>
 
-      {coachLine && stage !== 'progress' && (
-        <p className="coach" aria-live="polite">
-          {coachLine}
-        </p>
+      {stage !== 'progress' && (
+        <div className="guide-row">
+          <span className="guide-character" aria-hidden="true"><Guide size={76} /></span>
+          <p className="coach" aria-live="polite">{coachLine || STAGE_GUIDE[stage]}</p>
+        </div>
       )}
       {nudge && (
         <div className="banner" role="status">
@@ -267,6 +298,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
         </div>
       )}
 
+      <div className={`stage-content stage-${stage}`}>
       {stage === 'discover' && (
         <DiscoverView
           level={level}
@@ -328,6 +360,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
       {stage === 'progress' && (
         <section className="game progress-view">
+          <CelebrateBanner />
           <h2 className="prompt">Level complete!</h2>
           {outcome ? (
             <>
@@ -372,17 +405,11 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
           )}
         </section>
       )}
+      </div>
 
-      {breakOpen && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="break-title">
-          <div className="modal">
-            <h2 id="break-title">Take a short break</h2>
-            <p>Stand up, stretch your arms and take three slow breaths. There is no timer. Your progress is safe.</p>
-            <button type="button" className="btn primary" onClick={resume}>
-              I am ready to continue
-            </button>
-          </div>
-        </div>
+      {breakView === 'offer' && <BreakOfferScene onRest={openBreak} onKeepPlaying={keepPlaying} />}
+      {breakView === 'rest' && (
+        <RestScene resting={restingLonger} onReady={resume} onKeepResting={() => setRestingLonger(true)} />
       )}
     </div>
   );
@@ -408,7 +435,7 @@ function DiscoverView({
         ].filter((s) => s.items.length > 0)
       : [{ label: '', items: concepts }];
     return (
-      <section className="game">
+      <section className="game discover-game recap-game">
         <h2 className="prompt">{level.discoverTitle}</h2>
         {sections.map((s) => (
           <div key={s.label || 'all'} className="recap">
@@ -432,11 +459,12 @@ function DiscoverView({
   const c = concepts[index];
   const last = index === concepts.length - 1;
   return (
-    <section className="game">
+    <section className="game discover-game">
       <p className="step-count">
         {level.discoverTitle}: {index + 1} of {concepts.length}
       </p>
       <div className="discover-card">
+        <span className="card-spark" aria-hidden="true" />
         <h2>{c.title}</h2>
         <p className="big-text">{c.meaning}</p>
       </div>

@@ -532,7 +532,7 @@ export function Landmark({
 /* ---------- characters ---------- */
 
 export const AVATARS = [
-  { name: 'Amir', kind: 'kopiah', top: '#ffffff', shirt: '#7fb8f0', skin: '#f2c9a0' },
+  { name: 'Ammar', kind: 'kopiah', top: '#ffffff', shirt: '#7fb8f0', skin: '#f2c9a0' },
   { name: 'Aisyah', kind: 'hijab', top: '#f6a5c8', shirt: '#b59cf0', skin: '#e9b98f' },
   { name: 'Danial', kind: 'kopiah', top: '#3b2d5e', shirt: '#7ed6a8', skin: '#c98e62' },
   { name: 'Nur', kind: 'hijab', top: '#9fd8f6', shirt: '#ffd56b', skin: '#f5d2b0' },

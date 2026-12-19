@@ -3,11 +3,16 @@ import type { JourneyId, Progress, SessionStats } from '@fokus-quest/shared/type
 import { levelById } from '@fokus-quest/shared/agents/contentAgent';
 import { clearProgress, defaultProgress, loadProgress, saveProgress, type Outcome } from '@fokus-quest/shared/progress';
 import { worldById } from '@fokus-quest/shared/data/worlds';
-import { Logo } from './components/Bits';
 import MapScreen from './components/MapScreen';
 import WorldScreen from './components/WorldScreen';
 import LevelFlow from './components/LevelFlow';
 import { CloudReveal, SettingsPanel, SummaryPanel } from './components/Overlays';
+import Hud from './components/Hud';
+import BottomNav, { type ShellTab } from './components/BottomNav';
+import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/ShellScreens';
+import { AdventurerScene, TitleScene } from './components/SceneScreens';
+
+type Intro = 'title' | 'adventurer' | null;
 
 type Screen = { name: 'map' } | { name: 'world'; worldId: string } | { name: 'level'; levelId: string; key: number };
 
@@ -15,13 +20,16 @@ function newSession(): SessionStats {
   return { startedAt: Date.now(), levelsCompleted: 0, firstTryCorrect: 0, attempts: 0, breaks: 0, adaptations: [] };
 }
 
-export default function App() {
+/** `skipIntro` starts on the map (used by tests and returning players). */
+export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
   const [progress, setProgress] = useState<Progress>(() => loadProgress());
   const [session, setSession] = useState<SessionStats>(newSession);
   const [journey, setJourney] = useState<JourneyId | null>(null);
   const [screen, setScreen] = useState<Screen>({ name: 'map' });
   const [showSettings, setShowSettings] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
+  const [activeTab, setActiveTab] = useState<ShellTab>('map');
+  const [intro, setIntro] = useState<Intro>(skipIntro ? null : 'title');
 
   useEffect(() => saveProgress(progress), [progress]);
 
@@ -52,48 +60,72 @@ export default function App() {
     setJourney(null);
     setScreen({ name: 'map' });
     setShowSettings(false);
+    setActiveTab('map');
+    setIntro(skipIntro ? null : 'title');
+  }
+
+  function openTab(tab: ShellTab) {
+    setActiveTab(tab);
+    setScreen({ name: 'map' });
+  }
+
+  function chooseJourney(nextJourney: JourneyId) {
+    setJourney(nextJourney);
+    setActiveTab('map');
+    setScreen({ name: 'map' });
+  }
+
+  function confirmReset() {
+    if (window.confirm('Reset the demo? This clears saved progress on this device.')) resetAll();
   }
 
   const level = screen.name === 'level' ? levelById(screen.levelId) : undefined;
 
+  if (intro) {
+    return (
+      <div className="app intro" data-reduced={reducedMotion ? 'true' : 'false'}>
+        {intro === 'title' ? (
+          <TitleScene
+            sound={progress.settings.sound}
+            onSound={() => changeSettings({ sound: !progress.settings.sound })}
+            onStart={() => setIntro('adventurer')}
+          />
+        ) : (
+          <AdventurerScene
+            avatar={progress.settings.avatar}
+            onPick={(avatar) => changeSettings({ avatar })}
+            onBack={() => setIntro('title')}
+            onContinue={() => setIntro(null)}
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="app" data-reduced={reducedMotion ? 'true' : 'false'}>
-      <header className="topbar">
-        <button
-          type="button"
-          className="logo-btn"
-          onClick={() => setScreen({ name: 'map' })}
-          aria-label="Fokus Quest home, open the map"
-        >
-          <Logo />
-        </button>
-        <div className="top-actions">
-          <span className="chip" aria-label={`${progress.xp} experience points`}>
-            {progress.xp} XP
-          </span>
-          <span
-            className="chip soft"
-            aria-label={`Session streak: ${session.levelsCompleted} levels completed this session`}
-          >
-            Session: {session.levelsCompleted} level{session.levelsCompleted === 1 ? '' : 's'}
-          </span>
-          <button type="button" className="btn ghost" onClick={() => setShowSummary(true)}>
-            Summary
-          </button>
-          <button type="button" className="btn ghost" onClick={() => setShowSettings(true)}>
-            Settings
-          </button>
-        </div>
-      </header>
+      {screen.name !== 'level' && <Hud progress={progress} onProfile={() => openTab('profile')} onSettings={() => setShowSettings(true)} />}
 
-      {screen.name === 'map' && (
+      {screen.name === 'map' && activeTab === 'map' && (
         <MapScreen
           progress={progress}
           journey={journey}
           justRevealed={pendingWorld?.id ?? null}
-          onChooseJourney={setJourney}
+          onChooseJourney={chooseJourney}
           onOpenWorld={(worldId) => setScreen({ name: 'world', worldId })}
           onPlay={(levelId) => setScreen({ name: 'level', levelId, key: Date.now() })}
+        />
+      )}
+      {screen.name === 'map' && activeTab === 'journeys' && <JourneysScreen progress={progress} onChoose={chooseJourney} />}
+      {screen.name === 'map' && activeTab === 'rewards' && <RewardsScreen progress={progress} />}
+      {screen.name === 'map' && activeTab === 'profile' && (
+        <ProfileScreen
+          progress={progress}
+          session={session}
+          onAvatar={(avatar) => changeSettings({ avatar })}
+          onSettings={() => setShowSettings(true)}
+          onSummary={() => setShowSummary(true)}
+          onReset={confirmReset}
         />
       )}
       {screen.name === 'world' && (
@@ -117,7 +149,7 @@ export default function App() {
         />
       )}
 
-      {screen.name === 'map' && pendingWorld && (
+      {screen.name === 'map' && activeTab === 'map' && pendingWorld && (
         <CloudReveal
           world={pendingWorld}
           reducedMotion={reducedMotion}
@@ -135,21 +167,12 @@ export default function App() {
       )}
       {showSummary && <SummaryPanel session={session} progress={progress} onClose={() => setShowSummary(false)} />}
 
-      <footer className="footer">
-        Fokus Quest is an educational game. It does not diagnose or treat any condition and does not replace teachers or
-        formal Islamic education. All lessons here are hackathon demonstration content that is pending review.
-        <span className="footer-actions">
-          <button
-            type="button"
-            className="link-btn"
-            onClick={() => {
-              if (window.confirm('Reset the demo? This clears saved progress on this device.')) resetAll();
-            }}
-          >
-            Reset demo
-          </button>
-        </span>
-      </footer>
+      {screen.name !== 'level' && (
+        <>
+          <footer className="footer">Educational game only. Demo lesson content is pending qualified review and does not replace teachers or formal Islamic education.</footer>
+          <BottomNav active={activeTab} onChange={openTab} />
+        </>
+      )}
     </div>
   );
 }

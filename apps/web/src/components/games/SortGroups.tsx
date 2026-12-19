@@ -43,10 +43,11 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
   }
 
   return (
-    <section className="game" aria-labelledby="sg-title">
+    <section className="game sort-game" aria-labelledby="sg-title">
       <p className="step-count">
         {concepts.length - pending.length} of {concepts.length} sorted
       </p>
+      <span className="item-progress" aria-hidden="true"><i style={{ width: `${((concepts.length - pending.length) / concepts.length) * 100}%` }} /></span>
       <h2 id="sg-title" className="prompt">
         Sort each pillar into its group
       </h2>
@@ -63,6 +64,7 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
                 setShowHint(false);
               }}
             >
+              <span className="token-mark" aria-hidden="true" />
               {c.title}
             </button>
           ))}
@@ -71,6 +73,7 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
       <div className="groups">
         {groups.map((g) => (
           <button key={g.id} type="button" className="group-box" onClick={() => putIn(g.id)} disabled={done}>
+            <span className="basket-handle" aria-hidden="true" />
             <span className="group-name">{g.label}</span>
             <span className="group-items">
               {concepts

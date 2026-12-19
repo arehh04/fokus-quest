@@ -5,6 +5,7 @@ import { worldDisplay } from '@fokus-quest/shared/progress';
 import { journeyTotals, nextQuest, worldInfo, type WorldState } from '@fokus-quest/shared/worldState';
 import { Bush, Cloud, Flowers, Icon, KidShape, Landmark, Pine, Tree } from './art/Art';
 import { Logo } from './Bits';
+import { JourneyScene } from './SceneScreens';
 
 /** Map coordinates: 100 units wide, MAP_H tall. World y (0..100 in the data) is stretched down the scroll. */
 const MAP_H = 240;
@@ -152,7 +153,7 @@ interface Props {
 
 export default function MapScreen({ progress, journey, justRevealed, onChooseJourney, onOpenWorld, onPlay }: Props) {
   if (!journey) {
-    return <JourneyPicker progress={progress} onChoose={onChooseJourney} />;
+    return <JourneyScene onChoose={onChooseJourney} />;
   }
 
   const worlds = WORLDS.filter((w) => w.journey === journey);

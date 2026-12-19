@@ -22,7 +22,7 @@ No backend, database, account or internet connection is needed to play. Progress
 
 ## Demo journey (about 3 minutes)
 
-Before the demo: open **Settings, Reset saved progress** so the map starts fresh. Use a normal (not private) browser window so progress can be saved.
+Before the demo: open **Profile, Reset demo** (or **Settings, Reset saved progress**) so the map starts fresh. Use a normal (not private) browser window so progress can be saved.
 
 1. **Map.** The app opens on "Choose your journey". Choose **Journey A: Islamic Studies**. (Journey B can be chosen first. The journeys are independent.)
 2. **Enter Faith Village.** It is the only playable world. The other five Journey A worlds are hidden in mist and labelled "Locked".
@@ -123,21 +123,47 @@ Do not say:
 - No data is sent to any external service.
 - The Focus Agent reacts to observable play signals only. It does not detect or measure attention or any condition, and mistakes, breaks and inactivity are never penalised.
 
+## Navigation
+
+- **Top HUD:** explorer avatar (opens Profile), total XP, total stars, overall progress across playable levels, and Settings.
+- **Bottom navigation** (hidden during a level): **Map** (illustrated journey map with the next-quest panel), **Journeys** (switch between the two journeys), **Rewards** (XP, stars, levels and worlds completed; no currencies or purchases), **Profile** (avatar choice, session summary, Settings, Reset demo).
+- Tapping any world opens its world sheet. Playable worlds list their levels and a Play button. Locked and coming-soon worlds explain why they cannot be played yet.
+
+## Illustrated scenes
+
+The illustrated screens in `apps/web/public/scenes/` come from the `photo/` folder. Each drawn button has a real, labelled button placed exactly over it.
+
+| Scene | Where it appears |
+|---|---|
+| `title.jpg` | Title screen (Start Adventure, sound toggle) and the Faith Village world sheet backdrop |
+| `adventurer.jpg` | Choose your adventurer (Ammar or Aisyah) |
+| `journeys.jpg` | Choose your journey (both journey cards are buttons) |
+| `break.jpg` | Break offer when the Focus Agent offers a break (Take a Break, Keep Playing) |
+| `rest.jpg` | Focus break screen (I'm Ready, Keep Resting). Resuming makes the next choices simpler, as the art says |
+| `celebrate.jpg` | Level complete banner, cropped so its drawn stars and numbers never show |
+| `prayer-garden.jpg` | Prayer Garden world sheet backdrop once it is revealed |
+| `concept-*.jpg` | "Sneak peek" concept art on world sheets, labelled as not a lesson and pending review |
+
+Not used: the three photos that draw Arabic letters (Listen and choose, Quran Oasis, Meet the Letters), because the content rules allow Arabic only from an approved source, and one duplicate of the Wudu screen. Drawn text that would be untrue in this build ("Progress Saved", "Your progress is saved") is covered with "Nothing is lost".
+
+## Publishing
+
+`.github/workflows/pages.yml` tests, builds and deploys `apps/web/dist` to GitHub Pages on every push to `master` or `main`. The Vite base is relative (`./`), so the same build also works in Docker.
 ## Project layout
 
 ```
-src/
-  data/       content cards, levels and the eleven worlds (local structured data)
-  lib/        progress rules, Focus, Coach and Content agents, sound
-  components/ map, world, level flow, mini-games, overlays
-docs/         product decision register, MVP scope, open questions, product boundaries
+apps/web/            React + TypeScript + Vite game
+  src/components/    map, HUD, bottom nav, world sheet, level flow, overlays, destination screens
+  src/components/art original SVG landmarks, characters, guide bird and icons
+  src/components/games Quick Tap, Match the Pair, Sort into Groups
+packages/shared/     content pack, worlds, progress rules, world state, Zod schemas, deterministic agents
+docs/                decision register, MVP scope, open questions, product boundaries, codebase audit
 ```
 
 ## Testing and QA status
 
-- `npm test` runs 26 automated tests: progression and unlock rules, persistence, content integrity, Focus and Coach agent behaviour, and a simulated player journey in jsdom (map, journey choice, world, level, adaptation, feedback, review, rewards, unlock, refresh, cloud reveal).
-- A scripted run in headless Chrome (at 1280x800 desktop, 820x1180 tablet and 390x844 mobile) played all five Faith Village levels, the adaptation, the cloud reveal, a reload and the Journey B preview. It checked for horizontal overflow and reduced-motion behaviour, and screenshots were inspected. This was automated and headless. It was not a manual check on the physical demo devices, so please do a quick run-through on the actual demo laptop or tablet.
-- Known minor issues: the browser requests a favicon that does not exist (a harmless 404 in the console). On phones, Match the Pair stacks the meanings under the pillars, so the player scrolls.
+- `npm test` runs the shared rule and schema tests and the web journey tests in jsdom (map, journey choice, world, level, adaptation, feedback, review, rewards, unlock, refresh, cloud reveal), plus tests for the HUD totals, Rewards screen, Journeys tab, locked-world sheet, avatar choice and the Profile reset.
+- **The illustrated redesign (map, HUD, bottom navigation, world sheet, gameplay scene) has not yet been verified in a browser.** Run it at 390x844, 820x1180 and 1280x800 before a demo. The earlier headless Chrome check covered the previous design only.
 
 ## Implementation checklist
 
