@@ -1,9 +1,93 @@
+# Fokus Quest full stack: db -> migrate -> api -> web.
+# Start with: docker compose up -d --build   (web on http://localhost:${APP_PORT:-8080})
+# Secrets come from .env (gitignored). The defaults below are for local use only.
+
+x-api-env: &api-env
+  API_HOST: 0.0.0.0
+  API_PORT: '3000'
+  DATABASE_URL: postgres://${POSTGRES_USER:-fokusquest}:${POSTGRES_PASSWORD:-fokusquest_local}@db:5432/${POSTGRES_DB:-fokusquest}
+
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fokusquest}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fokusquest_local}
+      POSTGRES_DB: ${POSTGRES_DB:-fokusquest}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    # The database port is not published. Add `ports: ['127.0.0.1:5432:5432']` locally if you need psql.
+
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: fokus-quest-api:latest
+    command: ['npm', 'run', 'db:migrate']
+    environment:
+      <<: *api-env
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: 'no'
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: fokus-quest-api:latest
+    # .env supplies LLM_* and NEBIUS_* at run time. It is never copied into an image.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *api-env
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/api/v1/ready']
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
     image: fokus-quest:latest
     ports:
       - '${APP_PORT:-8080}:8080'
+    depends_on:
+      api:
+        condition: service_started
     read_only: true
     tmpfs:
       - /tmp
@@ -13,3 +97,6 @@ services:
     cap_drop:
       - ALL
     restart: unless-stopped
+
+volumes:
+  dbdata:

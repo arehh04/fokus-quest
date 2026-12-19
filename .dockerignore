@@ -1,18 +1,25 @@
-node_modules
-dist
-.git
-.gitignore
-.gitattributes
+# Secrets and local state never enter the build context.
 .env
 .env.*
 !.env.example
+
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+.gitignore
+.gitattributes
 *.log
 coverage
 .qa
+.codegraph
 .vscode
 .idea
 .kiro
+.github
+photo
 docs
-Dockerfile
-docker-compose.yml
-.dockerignore
+
+# Build inputs that are required are NOT listed here:
+# apps/, packages/, db/, docker/, package.json, package-lock.json, tsconfig.base.json

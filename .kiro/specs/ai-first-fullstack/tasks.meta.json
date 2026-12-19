@@ -1,0 +1,298 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the `apps/api` Fastify workspace": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672740766
+      },
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672808810
+      },
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797673029909
+      }
+    ],
+    "1.2 Add Docker Compose services for db, migrate, api and web": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672740935
+      },
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797673067410
+      },
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797673163124
+      }
+    ],
+    "2. Checkpoint: owner runs `npm install`, `npm run typecheck`, `npm test` and `docker compose up -d --build`, then reports results": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741179
+      }
+    ],
+    "3.1 Write SQL migrations": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741302
+      }
+    ],
+    "3.2 Write the idempotent seed from the existing content pack only": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741443
+      }
+    ],
+    "3.3 Implement players, catalog and progress routes": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741571
+      }
+    ],
+    "3.4 Implement server-side event replay and rewards": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741703
+      }
+    ],
+    "4.1 Implement the objective evaluator and star rules": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741838
+      }
+    ],
+    "4.3 Upgrade the Content Agent with Content_Policy and the allowed item set": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672741954
+      }
+    ],
+    "4.4 Upgrade the Focus Agent with session state and Director constraints": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742072
+      }
+    ],
+    "4.5 Implement the Companion catalog and `chooseLine`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742219
+      }
+    ],
+    "4.7 Implement the Quest Director deterministic planner and validator": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742403
+      }
+    ],
+    "4.9 Implement Learning Report facts and the template introduction": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742525
+      }
+    ],
+    "4.11 Extract the level orchestrator from `LevelFlow.tsx`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742726
+      }
+    ],
+    "5. Checkpoint: owner runs `npm test` and `npm run build` and reports results": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742861
+      }
+    ],
+    "6.1 Implement the AI gateway and `runAiTask`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672742997
+      }
+    ],
+    "6.2 Implement `POST /ai/companion`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743128
+      }
+    ],
+    "6.3 Implement `POST /ai/quest-plan`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743283
+      }
+    ],
+    "6.4 Implement `POST /sessions/:id/report` and `GET /reports/:reportToken`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743408
+      }
+    ],
+    "6.5 Add AI endpoint rate limits and document provider terms": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743537
+      }
+    ],
+    "7. Checkpoint: owner runs `npm test`, then `npm run llm:check` with the real key, and reports results": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743667
+      }
+    ],
+    "8.1 Implement the IndexedDB store and event creation": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743791
+      }
+    ],
+    "8.2 Implement the sync engine": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672743917
+      }
+    ],
+    "8.3 Implement `POST /sync` with idempotent processing": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744032
+      }
+    ],
+    "8.4 Implement sync status UI": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744160
+      }
+    ],
+    "8.5 Implement the legacy import with backup": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744274
+      }
+    ],
+    "9. Checkpoint: owner runs `npm test` and an offline test (stop the API, play a level, restart, confirm sync) and reports results": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744398
+      }
+    ],
+    "10.1 Build the animated Pipit companion component": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744529
+      }
+    ],
+    "10.2 Implement the on-map cloud reveal and Pipit flight to the next quest": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744649
+      }
+    ],
+    "10.3 Build the read-only Learning Report page": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744780
+      }
+    ],
+    "10.4 Complete the world map, HUD, navigation and gameplay visual pass": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672744924
+      }
+    ],
+    "10.5 Responsive pass at 390, 820 and 1280 pixels": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745048
+      }
+    ],
+    "11.1 Connect the orchestrator to the API: companion wording, quest plans, report creation": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745182
+      }
+    ],
+    "11.2 Connect progress to the server snapshot with offline fallback": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745308
+      }
+    ],
+    "12.1 Write Playwright end-to-end tests on `docker compose up`": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745423
+      }
+    ],
+    "12.2 Security and privacy review": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745538
+      }
+    ],
+    "12.3 Update README with the full-stack run, demo and limitation notes": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745664
+      }
+    ],
+    "13. Final checkpoint: owner runs the full test suite, `docker compose up`, and the end-to-end tests, and reports results": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797672745781
+      }
+    ],
+    "1. Full-stack foundation (CP2)": [
+      {
+        "executionId": "04b9058f-6f81-4e76-bf62-96158b3dfcb6",
+        "chatSessionId": "sess_ff7bbc8e-f8a0-48a7-95b5-df3dc947d43c",
+        "timestamp": 1797673163274
+      }
+    ]
+  }
+}
