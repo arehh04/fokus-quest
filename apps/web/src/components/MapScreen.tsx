@@ -6,6 +6,10 @@ import { journeyTotals, nextQuest, worldInfo, type WorldState } from '@fokus-que
 import { Bush, Cloud, Flowers, Icon, KidShape, Landmark, Pine, Tree } from './art/Art';
 import { Logo } from './Bits';
 import { JourneyScene } from './SceneScreens';
+import PhotoJourneyMap from './PhotoMap';
+
+/** true: the illustrated adventure artwork is the map. false: the original SVG map. */
+const PHOTO_MAP: boolean = true;
 
 /** Map coordinates: 100 units wide, MAP_H tall. World y (0..100 in the data) is stretched down the scroll. */
 const MAP_H = 240;
@@ -246,6 +250,15 @@ export default function MapScreen({ progress, journey, justRevealed, onChooseJou
         </section>
       </div>
 
+      {PHOTO_MAP ? (
+        <PhotoJourneyMap
+          journey={journey}
+          progress={progress}
+          questWorldId={questWorld?.id}
+          justRevealed={justRevealed}
+          onOpenWorld={onOpenWorld}
+        />
+      ) : (
       <div className="map" style={{ aspectRatio: `100 / ${MAP_H}` }}>
         <svg className="map-ground" viewBox={`0 0 100 ${MAP_H}`} aria-hidden="true" focusable="false">
           <defs>
@@ -355,6 +368,7 @@ export default function MapScreen({ progress, journey, justRevealed, onChooseJou
           );
         })}
       </div>
+      )}
       <p className="map-foot">
         More worlds open as lessons are reviewed. All lessons here are demo content pending review.
       </p>

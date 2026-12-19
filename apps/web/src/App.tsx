@@ -3,6 +3,7 @@ import type { JourneyId, Progress, SessionStats } from '@fokus-quest/shared/type
 import { levelById } from '@fokus-quest/shared/agents/contentAgent';
 import { clearProgress, defaultProgress, loadProgress, saveProgress, type Outcome } from '@fokus-quest/shared/progress';
 import { worldById } from '@fokus-quest/shared/data/worlds';
+import { nextQuest } from '@fokus-quest/shared/worldState';
 import MapScreen from './components/MapScreen';
 import WorldScreen from './components/WorldScreen';
 import LevelFlow from './components/LevelFlow';
@@ -117,7 +118,17 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
         />
       )}
       {screen.name === 'map' && activeTab === 'journeys' && <JourneysScreen progress={progress} onChoose={chooseJourney} />}
-      {screen.name === 'map' && activeTab === 'rewards' && <RewardsScreen progress={progress} />}
+      {screen.name === 'map' && activeTab === 'rewards' && (
+        <RewardsScreen
+          progress={progress}
+          onHome={() => openTab('map')}
+          onContinue={() => {
+            const quest = nextQuest(progress, journey ?? 'A');
+            if (quest) setScreen({ name: 'level', levelId: quest.id, key: Date.now() });
+            else openTab('map');
+          }}
+        />
+      )}
       {screen.name === 'map' && activeTab === 'profile' && (
         <ProfileScreen
           progress={progress}
@@ -126,6 +137,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           onSettings={() => setShowSettings(true)}
           onSummary={() => setShowSummary(true)}
           onReset={confirmReset}
+          onHome={() => openTab('map')}
         />
       )}
       {screen.name === 'world' && (

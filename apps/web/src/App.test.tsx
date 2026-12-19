@@ -49,6 +49,7 @@ function currentQuickTapConcept(): Concept {
 function answerQuickTap(count: number) {
   for (let i = 0; i < count; i++) {
     click(btn(currentQuickTapConcept().title));
+    click(btn('Check Answer'));
     click(btn(/^(Next question|Continue)$/));
   }
 }
@@ -107,16 +108,20 @@ describe('player journey', () => {
     const wrongOptions = screen
       .getAllByRole('button')
       .filter((b) => b.className.includes('option') && b.textContent !== first.title);
-    expect(screen.getAllByRole('button').filter((b) => b.className.includes('option'))).toHaveLength(4);
+    expect(screen.getAllByRole('button').filter((b) => b.className.includes('option'))).toHaveLength(3);
+    expect((btn('Check Answer') as HTMLButtonElement).disabled).toBe(true);
     click(wrongOptions[0]);
+    click(btn('Check Answer'));
     expect(screen.getByText(/Good try|Almost there|Thank you for trying/)).toBeTruthy();
     click(wrongOptions[1]);
+    click(btn('Check Answer'));
     expect(screen.getByText(/little easier|calmer version/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Need a hint?' })).toBeTruthy();
     expect(screen.getAllByRole('button').filter((b) => b.className.includes('option'))).toHaveLength(2);
 
     // Finish the activity. The first concept needs review, the others do not.
     click(btn(first.title));
+    click(btn('Check Answer'));
     click(btn('Next question'));
     answerQuickTap(4);
 
@@ -212,6 +217,28 @@ describe('player journey', () => {
 });
 
 describe('adventure shell', () => {
+  it('runs Quick Tap on the illustrated quiz screen with live progress, XP, pause and exit', () => {
+    seed({ xp: 30, completed: [], stars: {} });
+    render(<App skipIntro />);
+    click(btn(/Journey A: Islamic Studies/));
+    click(btn('Faith Village. Playable'));
+    startLevel(1);
+    discover();
+
+    expect(screen.getByText('Question 1 of 5')).toBeTruthy();
+    expect(screen.getByLabelText('30 experience points')).toBeTruthy();
+    expect(btn('Read the question aloud')).toBeTruthy();
+
+    click(btn('Take a break'));
+    expect(screen.getByRole('dialog', { name: 'Focus break' })).toBeTruthy();
+    click(btn("I'm Ready!"));
+    expect(screen.queryByRole('dialog', { name: 'Focus break' })).toBeNull();
+
+    answerQuickTap(1);
+    expect(screen.getByText('Question 2 of 5')).toBeTruthy();
+    click(btn('Exit level'));
+    expect(screen.getByRole('heading', { name: 'Faith Village' })).toBeTruthy();
+  });
   it('opens on the title scene, lets the player choose an adventurer, then shows the journeys', () => {
     render(<App />);
     expect(screen.getByRole('dialog', { name: 'Fokus Quest' })).toBeTruthy();
@@ -241,18 +268,26 @@ describe('adventure shell', () => {
     expect(bar.getAttribute('aria-valuemax')).toBe('5');
 
     click(btn('Rewards'));
-    expect(screen.getByRole('heading', { name: 'Adventure rewards' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'My learning progress' })).toBeTruthy();
     expect(btn('Rewards').getAttribute('aria-current')).toBe('page');
-    expect(screen.getByText('5 / 15')).toBeTruthy(); // stars of 5 levels x 3
-    expect(screen.getByText('2 / 5')).toBeTruthy(); // levels complete
-    expect(screen.getByText('0 / 11')).toBeTruthy(); // worlds complete
+    expect(screen.getByRole('img', { name: '70 XP earned' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: '5 / 15 Stars collected' })).toBeTruthy(); // 5 levels x 3 stars
+    expect(screen.getByRole('img', { name: '2 / 5 Levels completed' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'First Level: earned' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'Pillar Explorer: finish Faith Village' })).toBeTruthy();
+
+    // Continue Adventure opens the next unfinished level.
+    click(btn('Continue Adventure'));
+    expect(screen.getByRole('heading', { name: 'Level 3: Discover the Six Pillars of Faith' })).toBeTruthy();
   });
 
   it('continues the next quest from the Journeys tab and hides the navigation during play', () => {
     seed();
     render(<App skipIntro />);
     click(btn('Journeys'));
-    expect(screen.getByRole('heading', { name: 'Learning journeys' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Choose your journey' })).toBeTruthy();
+    expect(screen.getByText('2 of 5 levels')).toBeTruthy();
+    expect(screen.getByText('Coming soon')).toBeTruthy();
     click(btn(/Journey A: Islamic Studies/));
 
     expect(btn('Faith Village. Playable').className).toContain('s-in-progress');
@@ -281,10 +316,13 @@ describe('adventure shell', () => {
     render(<App skipIntro />);
     click(btn('Open player profile'));
     expect(screen.getByRole('heading', { name: 'Ammar' })).toBeTruthy();
-    click(btn('Aisyah'));
-    expect(btn('Aisyah').getAttribute('aria-pressed')).toBe('true');
+    click(btn('Choose Aisyah'));
+    expect(btn('Choose Aisyah').getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('heading', { name: 'Aisyah' })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.avatar).toBe(1);
+    click(btn('Nur'));
+    expect(screen.getByRole('heading', { name: 'Nur' })).toBeTruthy();
+    expect(btn('Choose Aisyah').getAttribute('aria-pressed')).toBe('false');
   });
 
   it('shows the Faith Village stones with the real level state and opens a level from its stone', () => {

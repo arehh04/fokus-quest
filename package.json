@@ -8,14 +8,16 @@
     "apps/*"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.9"
   },
   "scripts": {
     "dev": "npm run dev --workspace @fokus-quest/web",
     "build": "npm run build --workspaces --if-present",
     "preview": "npm run preview --workspace @fokus-quest/web",
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present && node --test server/server.test.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "api": "node --env-file-if-exists=.env server/start.mjs",
+    "llm:check": "node --env-file-if-exists=.env server/check-llm.mjs",
     "lint": "eslint .",
     "format:check": "prettier --check ."
   },

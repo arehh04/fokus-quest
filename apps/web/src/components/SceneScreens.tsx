@@ -92,17 +92,21 @@ export function AdventurerScene({
   onPick,
   onBack,
   onContinue,
+  inline,
+  backLabel = 'Back',
 }: {
   avatar: number;
   onPick: (avatar: number) => void;
   onBack: () => void;
   onContinue: () => void;
+  inline?: boolean;
+  backLabel?: string;
 }) {
   const chosen = avatar === 1 ? 1 : 0;
   return (
-    <Scene src="scenes/adventurer.jpg" label="Choose your adventurer">
-      <h1 className="sr-only">Choose your adventurer</h1>
-      <Hotspot box={[3.9, 2.2, 11.6, 6.4]} label="Back" onClick={onBack} />
+    <Scene src="scenes/adventurer.jpg" label="Choose your adventurer" inline={inline}>
+      {inline ? <h2 className="sr-only">Choose your adventurer</h2> : <h1 className="sr-only">Choose your adventurer</h1>}
+      <Hotspot box={[3.9, 2.2, 11.6, 6.4]} label={backLabel} onClick={onBack} />
       {CARDS.map((c) => (
         <span
           key={c.name}
@@ -126,7 +130,15 @@ const JOURNEY_BOX: Record<JourneyId, Box> = {
   B: [12.2, 53.9, 75.6, 30.3],
 };
 
-export function JourneyScene({ onChoose, onBack }: { onChoose: (j: JourneyId) => void; onBack?: () => void }) {
+export function JourneyScene({
+  onChoose,
+  onBack,
+  chips,
+}: {
+  onChoose: (j: JourneyId) => void;
+  onBack?: () => void;
+  chips?: Record<JourneyId, string>;
+}) {
   return (
     <Scene src="scenes/journeys.jpg" label="Choose your journey" inline>
       <h1 className="sr-only">Choose your journey</h1>
@@ -134,6 +146,17 @@ export function JourneyScene({ onChoose, onBack }: { onChoose: (j: JourneyId) =>
       {JOURNEYS.map((j) => (
         <Hotspot key={j.id} box={JOURNEY_BOX[j.id]} label={`${j.name}. ${j.subtitle}`} onClick={() => onChoose(j.id)} />
       ))}
+      {chips &&
+        JOURNEYS.map((j) => (
+          <span
+            key={`chip-${j.id}`}
+            className="journey-chip"
+            style={{ top: `${JOURNEY_BOX[j.id][1] + 1.6}%` }}
+            aria-hidden="true"
+          >
+            {chips[j.id]}
+          </span>
+        ))}
     </Scene>
   );
 }
@@ -181,15 +204,15 @@ export function sceneUrl(path: string): string {
 export const WORLD_PHOTOS: Record<string, { src: string; position: string }> = {
   'faith-village': { src: 'scenes/title.jpg', position: 'center 42%' },
   'prayer-garden': { src: 'scenes/prayer-garden.jpg', position: 'center 22%' },
+  // Oasis scenery only; the Arabic letter cards lower in this picture stay out of view.
+  'letter-island': { src: 'scenes/oasis.jpg', position: 'center 30%' },
 };
 
 /** Concept art for planned activities. Shown as pictures only, never as lessons. */
 const CONCEPTS: Record<string, { src: string; caption: string }[]> = {
-  'faith-village': [{ src: 'scenes/concept-picture-quiz.jpg', caption: 'Picture quiz idea' }],
   'prayer-garden': [
     { src: 'scenes/concept-wudu-lesson.jpg', caption: 'Wudu lesson idea' },
     { src: 'scenes/concept-wudu-steps.jpg', caption: 'Step-by-step idea' },
-    { src: 'scenes/concept-world-path.jpg', caption: 'New region idea' },
   ],
 };
 
@@ -217,7 +240,7 @@ export function SneakPeek({ worldId }: { worldId: string }) {
 
 /** Two adventurers celebrating. Cropped so drawn numbers and stars never show. */
 export function CelebrateBanner() {
-  return <div className="celebrate-banner" style={{ backgroundImage: `url(${sceneUrl('scenes/celebrate.jpg')})` }} aria-hidden="true" />;
+  return <div className="celebrate-banner" style={{ backgroundImage: `url(${sceneUrl('scenes/celebrate.jpg')})`, backgroundPosition: 'center 45%' }} aria-hidden="true" />;
 }
 
 /* ---------- Faith Village: the illustrated map with the five level stones ---------- */
@@ -287,5 +310,90 @@ export function FaithVillageMap({
         );
       })}
     </div>
+  );
+}
+
+/* ---------- Rewards: "My Learning Progress" with live numbers ---------- */
+
+export interface ProgressFigures {
+  xp: number;
+  levelsDone: number;
+  levelsTotal: number;
+  stars: number;
+  maxStars: number;
+  faithVillageDone: boolean;
+}
+
+function Tile({ box, value, label, icon }: { box: Box; value: string; label: string; icon: ReactNode }) {
+  return (
+    <span className="pg-tile" style={boxStyle(box)} aria-label={`${value} ${label}`} role="img">
+      <span className="pg-tile-value" aria-hidden="true">
+        {icon}
+        {value}
+      </span>
+      <span className="pg-tile-label" aria-hidden="true">
+        {label}
+      </span>
+    </span>
+  );
+}
+
+function Track({ box, title, note, count, ratio, tone }: { box: Box; title: string; note: string; count: string; ratio: number; tone: 'teal' | 'gold' }) {
+  return (
+    <span className={`pg-track ${tone}`} style={boxStyle(box)}>
+      <span className="pg-track-head">
+        <b>{title}</b>
+        <small>{count}</small>
+      </span>
+      <span className="pg-track-note">{note}</span>
+      <span className="pg-bar" aria-hidden="true">
+        <i style={{ width: `${Math.round(ratio * 100)}%` }} />
+      </span>
+    </span>
+  );
+}
+
+function Badge({ box, label, earned, hint }: { box: Box; label: string; earned: boolean; hint: string }) {
+  return (
+    <span className={`pg-badge${earned ? ' earned' : ''}`} style={boxStyle(box)} aria-label={`${label}: ${earned ? 'earned' : hint}`} role="img">
+      <span className="pg-badge-icon" aria-hidden="true">{earned ? '★' : '☆'}</span>
+      <span className="pg-badge-label" aria-hidden="true">{label}</span>
+    </span>
+  );
+}
+
+export function ProgressScene({
+  figures,
+  onContinue,
+  onHome,
+}: {
+  figures: ProgressFigures;
+  onContinue: () => void;
+  onHome: () => void;
+}) {
+  const f = figures;
+  const note = f.levelsDone === 0 ? 'Ready to start!' : f.levelsDone === f.levelsTotal ? 'Every level complete!' : 'Keep exploring!';
+  return (
+    <Scene src="scenes/progress.jpg" label="My learning progress" inline>
+      <h1 className="sr-only">My learning progress</h1>
+      <Hotspot box={[3.9, 2.2, 11.7, 6.6]} label="Back to map" onClick={onHome} />
+      <Tile box={[12.6, 48.1, 22.6, 5.6]} value={String(f.xp)} label="XP earned" icon={<i className="pg-ico star" />} />
+      <Tile box={[38.7, 48.1, 22.8, 5.6]} value={`${f.levelsDone} / ${f.levelsTotal}`} label="Levels completed" icon={<i className="pg-ico check" />} />
+      <Tile box={[64.6, 48.1, 22.8, 5.6]} value={`${f.stars} / ${f.maxStars}`} label="Stars collected" icon={<i className="pg-ico star" />} />
+      <Track
+        box={[23.4, 57.4, 63.6, 5.2]}
+        title="Islamic Studies"
+        note={note}
+        count={`${f.levelsDone} of ${f.levelsTotal} levels`}
+        ratio={f.levelsTotal ? f.levelsDone / f.levelsTotal : 0}
+        tone="teal"
+      />
+      <Track box={[23.4, 64.9, 63.6, 5.2]} title="Quran Reading" note="Opens when verified content is ready." count="Coming soon" ratio={0} tone="gold" />
+      <Badge box={[12.5, 73.9, 22.6, 6]} label="First Level" earned={f.levelsDone >= 1} hint="finish any level" />
+      <Badge box={[38.6, 73.9, 22.8, 6]} label="Pillar Explorer" earned={f.faithVillageDone} hint="finish Faith Village" />
+      <Badge box={[65, 73.9, 22.6, 6]} label="Star Collector" earned={f.stars >= 10} hint="collect 10 stars" />
+      <Hotspot box={[21.1, 82, 57.8, 6.9]} label="Continue Adventure" onClick={onContinue} />
+      <Hotspot box={[29.7, 90.5, 40.5, 5.6]} label="Back to Home" onClick={onHome} />
+    </Scene>
   );
 }

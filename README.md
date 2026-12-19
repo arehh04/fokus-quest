@@ -182,3 +182,31 @@ docs/                decision register, MVP scope, open questions, product bound
 - [ ] Manual run-through on the physical demo device
 - [ ] Letter Island playable (needs verified content and audio)
 - [ ] Content review by a qualified person
+
+## AI Coach wording (Nebius, optional)
+
+The Coach Agent can ask Nebius Token Factory to re-word its approved encouragement messages. Everything else stays deterministic, and the game works the same without it.
+
+**How it works**
+
+1. The game shows the approved message immediately.
+2. The browser sends only the situation (for example `levelComplete`) and that approved sentence to `/api/coach/rephrase`. No player ID, name, answer, timing or lesson content is sent.
+3. The API (`server/`) holds the key, calls the model, and runs a safety filter (`server/safety.mjs`). The filter rejects religious content, Arabic script, clinical or negative words, questions, links, markup and anything long.
+4. If the reply passes, the game swaps it in and labels it "Friendly wording by AI". If the LLM is off, slow (`LLM_TIMEOUT_MS`), filtered or unreachable, the approved message stays.
+
+The API must be running for AI wording. GitHub Pages has no API, so the published site always uses the approved messages.
+
+**Setup**
+
+```powershell
+# in .env
+LLM_ENABLED=true
+NEBIUS_API_KEY=<your key>
+NEBIUS_MODEL=meta-llama/Llama-3.3-70B-Instruct
+
+npm run llm:check   # lists your models and makes three test calls through the safety filter
+npm run api         # terminal 1: API on http://127.0.0.1:3000
+npm run dev         # terminal 2: the game; /api is proxied to the API
+```
+
+`npm test` also runs the offline API tests (`server/server.test.mjs`): the safety filter, fallbacks and request validation. They use no network and no key.
