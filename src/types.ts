@@ -1,0 +1,101 @@
+export type ActivityType = 'quick-tap' | 'match-pair' | 'sort';
+export type GroupId = 'rukun-islam' | 'rukun-iman';
+
+/** Every card carries its source and review status. Nothing here is marked as reviewed. */
+export interface SourceMeta {
+  label: string;
+  verification: 'unverified';
+  note: string;
+}
+
+export interface Concept {
+  id: string;
+  title: string;
+  prompt: string;
+  meaning: string;
+  text: string;
+  hint: string;
+  group?: GroupId;
+  source: SourceMeta;
+  reviewStatus: 'pending-review';
+}
+
+export interface GroupDef {
+  id: GroupId;
+  label: string;
+}
+
+export interface LevelDef {
+  id: string;
+  worldId: string;
+  order: number;
+  title: string;
+  objective: string;
+  discoverTitle: string;
+  discoverStyle: 'cards' | 'recap';
+  discoverConceptIds: string[];
+  playType: ActivityType;
+  playConceptIds: string[];
+  groups?: GroupDef[];
+}
+
+export type JourneyId = 'A' | 'B';
+export type WorldInitial = 'playable' | 'preview' | 'clouded';
+export type WorldDisplay = 'playable' | 'preview' | 'clouded';
+export type WorldIcon =
+  | 'village'
+  | 'garden'
+  | 'valley'
+  | 'lantern'
+  | 'journey'
+  | 'kingdom'
+  | 'island'
+  | 'forest'
+  | 'mountain'
+  | 'bloom'
+  | 'path';
+
+export interface World {
+  id: string;
+  journey: JourneyId;
+  name: string;
+  topics: string;
+  initial: WorldInitial;
+  /** Level whose first completion reveals this world. */
+  revealedBy?: string;
+  icon: WorldIcon;
+  palette: { sky: string; ground: string; accent: string; ink: string };
+  x: number;
+  y: number;
+}
+
+export interface Settings {
+  /** null means "follow the device setting". */
+  reducedMotion: boolean | null;
+  sound: boolean;
+}
+
+export interface Progress {
+  version: 1;
+  xp: number;
+  stars: Record<string, number>;
+  completed: string[];
+  revealed: string[];
+  pendingReveal: string | null;
+  settings: Settings;
+}
+
+export interface AdaptationLogEntry {
+  at: number;
+  kind: string;
+  text: string;
+}
+
+export interface SessionStats {
+  startedAt: number;
+  levelsCompleted: number;
+  firstTryCorrect: number;
+  attempts: number;
+  breaks: number;
+  adaptations: AdaptationLogEntry[];
+}
