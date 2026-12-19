@@ -8,13 +8,16 @@ const MISSING = '22222222-2222-4222-8222-222222222222';
 
 /** In-memory stub: answers by matching the SQL text, returning canned rows. */
 function fakeDb(version: number | null = 3): Db {
-  return {
+  const db: Db = {
+    // No real transaction: run the function against the fake itself.
+    transaction: (fn) => fn(db),
     configured: true,
     ping: async () => true,
     close: async () => {},
-    async query(text: string, params: unknown[] = []) {
+    async query<R extends object = Record<string, unknown>>(text: string, params: unknown[] = []) {
       const t = text.replace(/\s+/g, ' ');
-      const rows = (r: object[], rowCount = r.length) => ({ rows: r, rowCount });
+      // Canned rows are cast to the caller's row type; the routes under test read only the fields set here.
+      const rows = (r: object[], rowCount = r.length) => ({ rows: r as R[], rowCount });
       if (t.startsWith('INSERT INTO players')) return rows([{ id: PID }]);
       if (t.startsWith('DELETE FROM players')) return rows([], params[0] === PID ? 1 : 0);
       if (t.startsWith('SELECT 1 FROM players')) return rows(params[0] === PID ? [{ '?column?': 1 }] : []);
@@ -94,6 +97,7 @@ function fakeDb(version: number | null = 3): Db {
       throw new Error(`unexpected SQL: ${t}`);
     },
   };
+  return db;
 }
 
 const apps: ReturnType<typeof buildServer>[] = [];
