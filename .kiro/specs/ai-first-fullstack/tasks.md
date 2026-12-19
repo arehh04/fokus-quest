@@ -122,22 +122,22 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
 
 - [~] 7. Checkpoint: owner runs `npm test`, then `npm run llm:check` with the real key, and reports results
 
-- [ ] 8. Offline synchronisation (CP6)
-  - [~] 8.1 Implement the IndexedDB store and event creation
+- [x] 8. Offline synchronisation (CP6)
+  - [x] 8.1 Implement the IndexedDB store and event creation
     - `apps/web/src/offline/store.ts` (queue, rejected, snapshot, meta), event IDs and per-player sequence numbers
     - _Requirements: 12.1, 12.2_
-  - [~] 8.2 Implement the sync engine
+  - [x] 8.2 Implement the sync engine
     - `apps/web/src/offline/syncEngine.ts`: single flight, batches of at most 200, ack-only removal, rejected store, backoff 2 s to 5 min, reconnect trigger
     - _Requirements: 12.4, 12.5, 12.6, 12.7, 12.8_
-  - [~] 8.3 Implement `POST /sync` with idempotent processing
+  - [x] 8.3 Implement `POST /sync` with idempotent processing
     - _Requirements: 12.9, 11.1_
-  - [~] 8.4 Implement sync status UI
+  - [x] 8.4 Implement sync status UI
     - Four states with the exact wording from the requirements
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5_
-  - [~] 8.5 Implement the legacy import with backup
+  - [x] 8.5 Implement the legacy import with backup
     - Client `legacyImport.ts` and `POST /imports/legacy` with payload hash
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
-  - [ ]* 8.6 Write property tests for sync
+  - [x]* 8.6 Write property tests for sync
     - **Property 12: Sync is idempotent and acknowledgement-driven**
     - **Property 13: Backoff stays within bounds**
     - **Property 14: Sync status is truthful**

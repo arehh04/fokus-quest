@@ -11,6 +11,7 @@
     "./rules/objectives": "./src/rules/objectives.ts",
     "./levelMachine": "./src/levelMachine.ts",
     "./worldState": "./src/worldState.ts",
+    "./sync": "./src/sync.ts",
     "./data/content": "./src/data/content.ts",
     "./data/worlds": "./src/data/worlds.ts",
     "./agents/coachAgent": "./src/agents/coachAgent.ts",

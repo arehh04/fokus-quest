@@ -13,6 +13,7 @@ import BottomNav, { type ShellTab } from './components/BottomNav';
 import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/ShellScreens';
 import { AdventurerScene, TitleScene, preloadScenes } from './components/SceneScreens';
 import Confetti from './components/Confetti';
+import SyncStatus from './components/SyncStatus';
 
 type Intro = 'title' | 'adventurer' | null;
 
@@ -197,6 +198,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
 
       {screen.name !== 'level' && (
         <>
+          <SyncStatus />
           <footer className="footer">Educational game only. Demo lesson content is pending qualified review and does not replace teachers or formal Islamic education.</footer>
           <BottomNav active={activeTab} onChange={openTab} />
         </>

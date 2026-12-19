@@ -10,7 +10,9 @@ import { aiQuestPlanRoutes } from './routes/aiQuestPlan';
 import { catalogRoutes } from './routes/catalog';
 import { healthRoutes } from './routes/health';
 import { playerRoutes } from './routes/players';
+import type { ApplyCompleted } from './repo/sync';
 import { reportRoutes } from './routes/reports';
+import { syncRoutes } from './routes/sync';
 import { aiRateLimit, DEFAULT_AI_RATE_LIMIT_PER_MIN } from './rateLimit';
 
 /** Fields that identify a player or carry credentials. Never written to logs. */
@@ -44,6 +46,8 @@ export interface BuildOptions {
   db?: Db;
   /** Defaults to the Nebius gateway built from env. Tests pass a fake. */
   gateway?: AiGateway;
+  /** Replaces the reward replay run for attempt_completed events (tests). */
+  syncApply?: ApplyCompleted;
   /** Set false to silence logs (tests). */
   logger?: boolean;
 }
@@ -96,6 +100,7 @@ export function buildServer(opts: BuildOptions): FastifyInstance {
   healthRoutes(app, db);
   playerRoutes(app, db);
   catalogRoutes(app, db);
+  syncRoutes(app, { db, ...(opts.syncApply ? { apply: opts.syncApply } : {}) });
   aiRoutes(app, llmConfigFromEnv(env));
   aiCompanionRoutes(app, { gateway, db, timeoutMs: env.LLM_TIMEOUT_MS });
   aiQuestPlanRoutes(app, { gateway, db, env });

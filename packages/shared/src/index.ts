@@ -6,5 +6,6 @@ export * from './data/worlds';
 export * from './progress';
 export * from './rules/objectives';
 export * from './schemas';
+export * from './sync';
 export * from './types';
 export * from './worldState';

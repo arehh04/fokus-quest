@@ -2062,3 +2062,16 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
   .confetti-host { display: none; }
 }
 .app[data-reduced='true'] .confetti-host { display: none; }
+
+/* Sync status (Req 13): a quiet line above the footer. */
+.sync-status {
+  width: min(100%, 720px);
+  margin: 10px auto 0;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--soft-ink);
+}
+.sync-status::before { content: '\25CF'; margin-right: 6px; color: #d99a2b; }
+.sync-status[data-status='saved_server']::before { color: #2f9e5b; }
+.sync-status[data-status='rejected']::before { color: #c0392b; }
