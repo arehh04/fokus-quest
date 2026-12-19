@@ -115,7 +115,8 @@ describe('player journey', () => {
     expect(screen.getByText(/Good try|Almost there|Thank you for trying/)).toBeTruthy();
     click(wrongOptions[1]);
     click(btn('Check Answer'));
-    expect(screen.getByText(/little easier|calmer version/)).toBeTruthy();
+    // Any approved "simplify-choices" companion line may be chosen (picked by seed).
+    expect(screen.getByText(/little easier|calmer version|fewer choices together/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Need a hint?' })).toBeTruthy();
     expect(screen.getAllByRole('button').filter((b) => b.className.includes('option'))).toHaveLength(2);
 
