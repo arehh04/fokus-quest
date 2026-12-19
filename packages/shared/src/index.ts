@@ -4,6 +4,7 @@ export * from './agents/focusAgent';
 export * from './data/content';
 export * from './data/worlds';
 export * from './progress';
+export * from './rules/objectives';
 export * from './schemas';
 export * from './types';
 export * from './worldState';

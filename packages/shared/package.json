@@ -8,12 +8,17 @@
     "./types": "./src/types.ts",
     "./schemas": "./src/schemas.ts",
     "./progress": "./src/progress.ts",
+    "./rules/objectives": "./src/rules/objectives.ts",
+    "./levelMachine": "./src/levelMachine.ts",
     "./worldState": "./src/worldState.ts",
     "./data/content": "./src/data/content.ts",
     "./data/worlds": "./src/data/worlds.ts",
     "./agents/coachAgent": "./src/agents/coachAgent.ts",
+    "./agents/companion": "./src/agents/companion.ts",
     "./agents/contentAgent": "./src/agents/contentAgent.ts",
-    "./agents/focusAgent": "./src/agents/focusAgent.ts"
+    "./agents/focusAgent": "./src/agents/focusAgent.ts",
+    "./agents/questDirector": "./src/agents/questDirector.ts",
+    "./agents/report": "./src/agents/report.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",

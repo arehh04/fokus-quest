@@ -1,11 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import type { ActivityType, Concept, LevelDef, Progress, SessionStats } from '@fokus-quest/shared/types';
 import { LEVELS } from '@fokus-quest/shared/data/content';
 import { WORLDS, worldById } from '@fokus-quest/shared/data/worlds';
-import { conceptsFor, selectReview } from '@fokus-quest/shared/agents/contentAgent';
-import { coachMessage } from '@fokus-quest/shared/agents/coachAgent';
-import { evaluate, type Adaptation } from '@fokus-quest/shared/agents/focusAgent';
+import { conceptsFor } from '@fokus-quest/shared/agents/contentAgent';
+import { initialFocusState } from '@fokus-quest/shared/agents/focusAgent';
 import { completeLevel, type Outcome } from '@fokus-quest/shared/progress';
+import {
+  currentOptionCount,
+  firstTryCorrectCount,
+  initLevel,
+  levelReducer,
+  missedItems,
+  objectiveResult,
+  reviewUsesMatch,
+  type Stage,
+} from '@fokus-quest/shared/levelMachine';
 import { playTone } from '../lib/sound';
 import QuickTap from './games/QuickTap';
 import MatchPair from './games/MatchPair';
@@ -14,9 +23,8 @@ import { PendingBadge } from './Bits';
 import { Guide, Icon } from './art/Art';
 import { BreakOfferScene, LevelCompleteScene, RestScene, sceneUrl } from './SceneScreens';
 import { celebrate, feelAnswer } from '../lib/feedback';
-import { rewordCoachLine, type CoachContext } from '../lib/coachLLM';
+import { rewordCoachLine } from '../lib/coachLLM';
 
-type Stage = 'discover' | 'play' | 'understand' | 'review' | 'progress';
 const STAGES: { id: Stage; label: string }[] = [
   { id: 'discover', label: 'Discover' },
   { id: 'play', label: 'Play' },
@@ -51,108 +59,60 @@ interface StageProps {
   coach?: string;
 }
 
-interface AdaptState {
-  simplified: boolean;
-  hints: boolean;
-  switchTo: ActivityType | null;
-  breakOffered: boolean;
-}
-
+/**
+ * Renders a level. All decisions (stage flow, round plans, Focus adaptations, companion lines) live in
+ * the shared level machine. This component dispatches actions and runs side effects.
+ */
 export default function LevelFlow({ level, progress, session, onSessionUpdate, onCommit, onExit, onNext }: Props) {
-  const [stage, setStage] = useState<Stage>('discover');
-  const [discoverIdx, setDiscoverIdx] = useState(0);
-  const [firstTry, setFirstTry] = useState<Record<string, boolean>>({});
-  const [adapt, setAdapt] = useState<AdaptState>({
-    simplified: false,
-    hints: false,
-    switchTo: null,
-    breakOffered: false,
-  });
-  const [coachLine, setCoachLine] = useState('');
+  const [state, dispatch] = useReducer(levelReducer, undefined, () =>
+    initLevel(level, initialFocusState(), {}, Date.now()),
+  );
   const [aiLine, setAiLine] = useState<{ base: string; text: string } | null>(null);
-  const [nudge, setNudge] = useState(false);
-  const [breakView, setBreakView] = useState<'offer' | 'rest' | null>(null);
-  const [restingLonger, setRestingLonger] = useState(false);
-  const breakOpen = breakView !== null;
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
-  const consecutive = useRef(0);
-  const times = useRef<number[]>([]);
-  const lastInteraction = useRef(Date.now());
-  const questionStart = useRef(Date.now());
-  const counter = useRef(0);
-  const applied = useRef(new Set<string>());
-  const nudgeShown = useRef(false);
   const committed = useRef(false);
-  const stageRef = useRef<Stage>('discover');
   const sceneRef = useRef<HTMLDivElement>(null);
-  stageRef.current = stage;
+  const loggedAdaptations = useRef(0);
+  const seenCoachSeq = useRef(0);
 
+  const stage = state.stage;
   const soundOn = progress.settings.sound;
   const world = worldById(level.worldId);
   const playConcepts = conceptsFor(level.playConceptIds);
-  const missed = selectReview(level, firstTry);
+  const missedIds = missedItems(state);
+  const missed = conceptsFor(missedIds);
   const discoverConcepts = conceptsFor(level.discoverConceptIds);
+  const roundConcepts = conceptsFor(state.plan.itemIds);
+  const breakView = state.breakView;
+  const breakOpen = breakView !== null;
+  const coachLine = state.coach?.line.text ?? '';
 
-  /** Shows an approved Coach message now; swaps in safe AI wording if the API returns it. */
-  function say(context: CoachContext, text: string) {
-    setCoachLine(text);
-    void rewordCoachLine(context, text).then((r) => {
-      if (r.source === 'llm') setAiLine({ base: text, text: r.text });
-    });
-  }
-
-  function applyAdaptation(a: Adaptation) {
-    if (a.kind === 'gentle-nudge') {
-      if (!nudgeShown.current) {
-        nudgeShown.current = true;
-        setNudge(true);
-        say('nudge', coachMessage('nudge', counter.current));
-        logAdaptation(a);
-      }
-      return;
-    }
-    if (applied.current.has(a.kind)) return;
-    applied.current.add(a.kind);
-    logAdaptation(a);
-    if (a.kind === 'simplify-choices') {
-      setAdapt((s) => ({ ...s, simplified: true }));
-      say('simplified', coachMessage('simplified', counter.current));
-    } else if (a.kind === 'offer-hint') {
-      setAdapt((s) => ({ ...s, hints: true }));
-    } else if (a.kind === 'switch-activity' && a.switchTo) {
-      setAdapt((s) => ({ ...s, switchTo: a.switchTo ?? null }));
-    } else if (a.kind === 'offer-break') {
-      setAdapt((s) => ({ ...s, breakOffered: true }));
-      setBreakView((v) => v ?? 'offer');
-    }
-  }
-
-  function logAdaptation(a: Adaptation) {
+  // Log each new Focus adaptation to the session.
+  useEffect(() => {
+    const fresh = state.adaptations.slice(loggedAdaptations.current);
+    if (fresh.length === 0) return;
+    loggedAdaptations.current = state.adaptations.length;
     onSessionUpdate((s) => ({
       ...s,
-      adaptations: [...s.adaptations, { at: Date.now(), kind: a.kind, text: a.reason }],
+      adaptations: [...s.adaptations, ...fresh.map((a) => ({ at: Date.now(), kind: a.kind, text: a.reason }))],
     }));
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.adaptations]);
 
-  function runFocus() {
-    const currentActivity: ActivityType =
-      stageRef.current === 'review' && adapt.switchTo ? adapt.switchTo : level.playType;
-    const list = evaluate({
-      responseTimesMs: times.current,
-      consecutiveIncorrect: consecutive.current,
-      msSinceLastInteraction: Date.now() - lastInteraction.current,
-      currentActivity,
+  // Show the approved Coach line now, and swap in safe AI wording if the API returns it.
+  useEffect(() => {
+    if (!state.coach || state.coachSeq === seenCoachSeq.current) return;
+    seenCoachSeq.current = state.coachSeq;
+    const { kind, line } = state.coach;
+    void rewordCoachLine(kind, line.text).then((r) => {
+      if (r.source === 'llm') setAiLine({ base: line.text, text: r.text });
     });
-    list.forEach(applyAdaptation);
-  }
+  }, [state.coach, state.coachSeq]);
 
   // Idle check. Pauses are never penalised: they only make a hint or break available.
-  const runFocusRef = useRef(runFocus);
-  runFocusRef.current = runFocus;
   useEffect(() => {
     if ((stage !== 'play' && stage !== 'review') || breakOpen) return;
-    const id = window.setInterval(() => runFocusRef.current(), 1000);
+    const id = window.setInterval(() => dispatch({ type: 'IDLE_TICK', now: Date.now() }), 1000);
     return () => window.clearInterval(id);
   }, [stage, breakOpen]);
 
@@ -161,103 +121,60 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     if (sceneRef.current) sceneRef.current.scrollTop = 0;
   }, [stage]);
 
-  function touch() {
-    lastInteraction.current = Date.now();
-    if (nudgeShown.current) {
-      nudgeShown.current = false;
-      setNudge(false);
-    }
-  }
-
   function onAttempt(conceptId: string, correct: boolean) {
-    const now = Date.now();
-    counter.current += 1;
     onSessionUpdate((s) => ({ ...s, attempts: s.attempts + 1 }));
-    if (stageRef.current === 'play' && !(conceptId in firstTry)) {
-      setFirstTry((prev) => ({ ...prev, [conceptId]: correct }));
-      if (correct) onSessionUpdate((s) => ({ ...s, firstTryCorrect: s.firstTryCorrect + 1 }));
+    if (correct && stage === 'play' && !(conceptId in state.firstTry)) {
+      onSessionUpdate((s) => ({ ...s, firstTryCorrect: s.firstTryCorrect + 1 }));
     }
     feelAnswer(correct);
     if (correct) {
       celebrate('small');
-      consecutive.current = 0;
-      times.current.push(now - questionStart.current);
-      questionStart.current = now;
       playTone('good', soundOn);
     } else {
-      consecutive.current += 1;
       playTone('soft', soundOn);
     }
-    lastInteraction.current = now;
-    runFocus();
+    dispatch({ type: 'ANSWER', itemId: conceptId, correct, at: Date.now() });
   }
 
   function openBreak() {
-    setBreakView('rest');
-    setRestingLonger(false);
-    say('break', coachMessage('break', counter.current));
     onSessionUpdate((s) => ({ ...s, breaks: s.breaks + 1 }));
+    dispatch({ type: 'OPEN_BREAK', now: Date.now() });
   }
 
-  function keepPlaying() {
-    setBreakView(null);
-    lastInteraction.current = Date.now();
-    questionStart.current = Date.now();
-  }
-
-  function resume() {
-    setBreakView(null);
-    setAdapt((s) => ({ ...s, simplified: true }));
-    lastInteraction.current = Date.now();
-    questionStart.current = Date.now();
-    consecutive.current = 0;
-    say('resume', coachMessage('resume', counter.current));
-  }
-
-  function startPlay() {
-    questionStart.current = Date.now();
-    lastInteraction.current = Date.now();
-    setStage('play');
-  }
-
-  function afterUnderstand() {
-    if (missed.length > 0) {
-      consecutive.current = 0;
-      questionStart.current = Date.now();
-      lastInteraction.current = Date.now();
-      say('review', coachMessage('review', counter.current));
-      setStage('review');
-    } else {
-      setStage('progress');
-    }
-  }
-
+  // Save the result when the level reaches Progress.
   useEffect(() => {
     if (stage !== 'progress' || committed.current) return;
     committed.current = true;
+    const objective = objectiveResult(state, level);
     const result = {
-      firstTryCorrect: Object.values(firstTry).filter(Boolean).length,
+      firstTryCorrect: firstTryCorrectCount(state),
       total: level.playConceptIds.length,
-      objectiveMet: true,
-      neededReview: missed.length > 0,
+      objectiveMet: objective.met,
+      neededReview: missedIds.length > 0,
     };
     const out = completeLevel(progress, level, result, session.levelsCompleted, LEVELS, WORLDS);
     setOutcome(out);
     onCommit(out);
     playTone('done', soundOn);
     celebrate('big');
-    say('levelComplete', coachMessage('levelComplete', counter.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
 
   const coachIsAi = !!aiLine && aiLine.base === coachLine;
   const shownCoach = coachIsAi && aiLine ? aiLine.text : coachLine;
 
-  const reviewUsesMatch = adapt.switchTo === 'match-pair' && missed.length >= 2;
-  const quizStage = (stage === 'play' && level.playType === 'quick-tap') || (stage === 'review' && !reviewUsesMatch);
+  const useMatchInReview = reviewUsesMatch(state);
+  const quizStage =
+    (stage === 'play' && state.plan.activityType === 'quick-tap') || (stage === 'review' && !useMatchInReview);
   /** Full-screen picture scenes replace the level header, steps and goal. */
   const fullScene = quizStage || stage === 'progress';
-  const stageProps: StageProps = { onPause: openBreak, onExit: () => onExit('world'), xp: progress.xp, coach: quizStage ? shownCoach : undefined };
+  const stageProps: StageProps = {
+    onPause: openBreak,
+    onExit: () => onExit('world'),
+    xp: progress.xp,
+    coach: quizStage ? shownCoach : undefined,
+  };
+  const optionCount = currentOptionCount(state);
 
   const stageIndex = STAGES.findIndex((s) => s.id === stage);
   const nextLevel = LEVELS.find((l) => l.worldId === level.worldId && l.order === level.order + 1);
@@ -266,8 +183,8 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     <div
       ref={sceneRef}
       className="level level-scene"
-      onPointerDownCapture={touch}
-      onKeyDownCapture={touch}
+      onPointerDownCapture={() => dispatch({ type: 'TOUCH', now: Date.now() })}
+      onKeyDownCapture={() => dispatch({ type: 'TOUCH', now: Date.now() })}
       style={{
         ['--accent' as string]: world?.palette.accent,
         ['--ground' as string]: world?.palette.ground,
@@ -312,7 +229,11 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
       <section className="level-objective">
         <span className="objective-icon"><Icon name="flag" size={24} /></span>
-        <span><small>Learning quest</small><strong>{level.objective}</strong></span>
+        <span>
+          <small>Learning quest</small>
+          <strong>{level.objective}</strong>
+          {level.objectiveProvisional && <small>Learning goals are provisional</small>}
+        </span>
         <PendingBadge />
       </section>
         </>
@@ -324,7 +245,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
           <p className="coach" aria-live="polite">{shownCoach || STAGE_GUIDE[stage]}</p>
         </div>
       )}
-      {nudge && !quizStage && (
+      {state.nudge && !quizStage && (
         <div className="banner" role="status">
           Take your time. A hint or a short break is there if you want one.
           <button type="button" className="btn ghost" onClick={openBreak}>
@@ -332,7 +253,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
           </button>
         </div>
       )}
-      {adapt.breakOffered && !breakOpen && !quizStage && (stage === 'play' || stage === 'review') && (
+      {state.constraints.breakOffered && !breakOpen && !quizStage && (stage === 'play' || stage === 'review') && (
         <div className="banner" role="status">
           A short break is available whenever you like. Your progress is safe.
           <button type="button" className="btn ghost" onClick={openBreak}>
@@ -346,24 +267,22 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
         <DiscoverView
           level={level}
           concepts={discoverConcepts}
-          index={discoverIdx}
-          onNext={() =>
-            discoverIdx < discoverConcepts.length - 1 && level.discoverStyle === 'cards'
-              ? setDiscoverIdx(discoverIdx + 1)
-              : startPlay()
-          }
+          index={state.discoverIndex}
+          onNext={() => dispatch({ type: 'NEXT_DISCOVER', now: Date.now() })}
         />
       )}
 
       {stage === 'play' && (
         <ActivityView
-          type={level.playType}
+          type={state.plan.activityType}
           level={level}
-          concepts={playConcepts}
+          concepts={roundConcepts}
           pool={playConcepts}
-          adapt={adapt}
+          optionCount={optionCount}
+          simplified={state.simplified}
+          hintsOffered={state.constraints.hintsEnabled}
           onAttempt={onAttempt}
-          onFinish={() => setStage('understand')}
+          onFinish={() => dispatch({ type: 'FINISH_ACTIVITY' })}
           stageProps={stageProps}
         />
       )}
@@ -371,13 +290,13 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       {stage === 'understand' && (
         <section className="game">
           <h2 className="prompt">
-            You got {Object.values(firstTry).filter(Boolean).length} of {playConcepts.length} on the first try
+            You got {firstTryCorrectCount(state)} of {playConcepts.length} on the first try
           </h2>
           <ul className="understand-list">
             {playConcepts.map((c) => (
-              <li key={c.id} className={firstTry[c.id] === false ? 'revisit' : 'ok'}>
+              <li key={c.id} className={state.firstTry[c.id] === false ? 'revisit' : 'ok'}>
                 <strong>{c.title}</strong>
-                <span>{firstTry[c.id] === false ? `Let's look again. ${c.text}` : c.meaning}</span>
+                <span>{state.firstTry[c.id] === false ? `Let's look again. ${c.text}` : c.meaning}</span>
               </li>
             ))}
           </ul>
@@ -386,7 +305,11 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
               ? 'Mistakes are part of learning. Nothing was lost. Next, a short review of the ideas above.'
               : 'You understood every idea. Nothing to review.'}
           </p>
-          <button type="button" className="btn primary" onClick={afterUnderstand}>
+          <button
+            type="button"
+            className="btn primary"
+            onClick={() => dispatch({ type: 'START_REVIEW_OR_PROGRESS', now: Date.now() })}
+          >
             {missed.length > 0 ? 'Start review' : 'Continue'}
           </button>
         </section>
@@ -394,11 +317,13 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
       {stage === 'review' && (
         <ReviewView
-          missed={missed}
+          missed={roundConcepts}
           pool={playConcepts}
-          adapt={adapt}
+          useMatch={useMatchInReview}
+          optionCount={optionCount}
+          simplified={state.simplified}
           onAttempt={onAttempt}
-          onFinish={() => setStage('progress')}
+          onFinish={() => dispatch({ type: 'FINISH_ACTIVITY' })}
           stageProps={stageProps}
         />
       )}
@@ -435,9 +360,15 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
         ))}
       </div>
 
-      {breakView === 'offer' && <BreakOfferScene onRest={openBreak} onKeepPlaying={keepPlaying} />}
+      {breakView === 'offer' && (
+        <BreakOfferScene onRest={openBreak} onKeepPlaying={() => dispatch({ type: 'KEEP_PLAYING', now: Date.now() })} />
+      )}
       {breakView === 'rest' && (
-        <RestScene resting={restingLonger} onReady={resume} onKeepResting={() => setRestingLonger(true)} />
+        <RestScene
+          resting={state.restingLonger}
+          onReady={() => dispatch({ type: 'RESUME', now: Date.now() })}
+          onKeepResting={() => dispatch({ type: 'KEEP_RESTING' })}
+        />
       )}
     </div>
   );
@@ -512,7 +443,9 @@ function ActivityView({
   level,
   concepts,
   pool,
-  adapt,
+  optionCount,
+  simplified,
+  hintsOffered,
   onAttempt,
   onFinish,
   stageProps,
@@ -521,7 +454,9 @@ function ActivityView({
   level: LevelDef;
   concepts: Concept[];
   pool: Concept[];
-  adapt: AdaptState;
+  optionCount: 2 | 3;
+  simplified: boolean;
+  hintsOffered: boolean;
   onAttempt: (id: string, ok: boolean) => void;
   onFinish: () => void;
   stageProps: StageProps;
@@ -531,8 +466,8 @@ function ActivityView({
       <QuickTap
         concepts={concepts}
         pool={pool}
-        optionCount={adapt.simplified ? 2 : 3}
-        hintsOffered={adapt.hints}
+        optionCount={optionCount}
+        hintsOffered={hintsOffered}
         onAttempt={onAttempt}
         onFinish={onFinish}
         {...stageProps}
@@ -544,8 +479,8 @@ function ActivityView({
     return (
       <MatchPair
         concepts={concepts}
-        simplified={adapt.simplified}
-        hintsOffered={adapt.hints}
+        simplified={simplified}
+        hintsOffered={hintsOffered}
         onAttempt={onAttempt}
         onFinish={onFinish}
       />
@@ -555,8 +490,8 @@ function ActivityView({
     <SortGroups
       concepts={concepts}
       groups={level.groups ?? []}
-      simplified={adapt.simplified}
-      hintsOffered={adapt.hints}
+      simplified={simplified}
+      hintsOffered={hintsOffered}
       onAttempt={onAttempt}
       onFinish={onFinish}
     />
@@ -566,24 +501,27 @@ function ActivityView({
 function ReviewView({
   missed,
   pool,
-  adapt,
+  useMatch,
+  optionCount,
+  simplified,
   onAttempt,
   onFinish,
   stageProps,
 }: {
   missed: Concept[];
   pool: Concept[];
-  adapt: AdaptState;
+  useMatch: boolean;
+  optionCount: 2 | 3;
+  simplified: boolean;
   onAttempt: (id: string, ok: boolean) => void;
   onFinish: () => void;
   stageProps: StageProps;
 }) {
-  const useMatch = adapt.switchTo === 'match-pair' && missed.length >= 2;
   if (useMatch) {
     return (
       <MatchPair
         concepts={missed}
-        simplified={adapt.simplified}
+        simplified={simplified}
         hintsOffered={true}
         onAttempt={onAttempt}
         onFinish={onFinish}
@@ -594,7 +532,7 @@ function ReviewView({
     <QuickTap
       concepts={missed}
       pool={pool}
-      optionCount={adapt.simplified ? 2 : 3}
+      optionCount={optionCount}
       hintsOffered={true}
       onAttempt={onAttempt}
       onFinish={onFinish}

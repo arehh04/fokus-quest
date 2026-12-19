@@ -1,3 +1,5 @@
+import type { ObjectiveRule } from './rules/objectives';
+
 export type ActivityType = 'quick-tap' | 'match-pair' | 'sort';
 export type GroupId = 'rukun-islam' | 'rukun-iman';
 
@@ -37,6 +39,14 @@ export interface LevelDef {
   playType: ActivityType;
   playConceptIds: string[];
   groups?: GroupDef[];
+  /** Data-driven objective rule. `objective` above is the child-facing text. */
+  objectiveRule?: ObjectiveRule;
+  /** True until an educator has reviewed the thresholds. */
+  objectiveProvisional?: boolean;
+  /** Enables the third star for completing without Review. */
+  noReviewStar?: boolean;
+  minItems?: number;
+  maxItems?: number;
 }
 
 export type JourneyId = 'A' | 'B';

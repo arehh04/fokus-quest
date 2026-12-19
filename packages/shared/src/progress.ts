@@ -107,12 +107,14 @@ export interface Outcome {
 }
 
 /**
- * Stars: 1 for completing the level, 1 more when the learning objective is met,
- * 1 more when no Review was needed. Stars reflect learning, never speed.
+ * Stars: 1 for completing the level, 1 more when the learning objective is met
+ * (`objectiveMet` must come from `evaluateObjective`), 1 more when the level enables
+ * `noReviewStar`, the objective is met and no Review was needed. Stars reflect learning, never speed.
  * Nothing is ever removed: best stars are kept and XP only grows.
  */
-export function starsFor(result: LevelResult): number {
-  return 1 + (result.objectiveMet ? 1 : 0) + (result.objectiveMet && !result.neededReview ? 1 : 0);
+export function starsFor(result: LevelResult, level: Pick<LevelDef, 'noReviewStar'>): number {
+  const noReview = !!level.noReviewStar && result.objectiveMet && !result.neededReview;
+  return 1 + (result.objectiveMet ? 1 : 0) + (noReview ? 1 : 0);
 }
 
 export function completeLevel(
@@ -124,7 +126,7 @@ export function completeLevel(
   worlds: World[],
 ): Outcome {
   const firstCompletion = !p.completed.includes(level.id);
-  const earned = starsFor(result);
+  const earned = starsFor(result, level);
   const best = Math.max(p.stars[level.id] ?? 0, earned);
   const streakBonus = firstCompletion ? Math.min(5 * sessionLevelsDoneBefore, 15) : 0;
   const xpGained = firstCompletion ? 20 + 5 * result.firstTryCorrect + streakBonus : 5;

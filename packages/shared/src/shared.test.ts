@@ -4,6 +4,7 @@ import { WORLDS } from './data/worlds';
 import { coachMessage } from './agents/coachAgent';
 import { orderedOptions, selectReview, validateContentPack, levelsForWorld } from './agents/contentAgent';
 import { evaluate, THRESHOLDS } from './agents/focusAgent';
+import { objectiveRuleSchema } from './rules/objectives';
 import {
   STORAGE_KEY,
   completeLevel,
@@ -69,7 +70,7 @@ describe('progression rules', () => {
   it('awards XP and stars, unlocks the next level, and never removes anything', () => {
     const out = completeLevel(defaultProgress(), L1, good, 0, LEVELS, WORLDS);
     expect(out.xpGained).toBe(45);
-    expect(out.starsEarned).toBe(3);
+    expect(out.starsEarned).toBe(2); // level 1 has no no-Review star
     expect(out.unlockedLevelId).toBe('faith-village-2');
     expect(out.progress.completed).toContain('faith-village-1');
 
@@ -82,13 +83,29 @@ describe('progression rules', () => {
       WORLDS,
     );
     expect(replay.progress.xp).toBeGreaterThanOrEqual(out.progress.xp);
-    expect(replay.progress.stars['faith-village-1']).toBe(3);
+    expect(replay.progress.stars['faith-village-1']).toBe(2);
     expect(replay.progress.completed).toEqual(out.progress.completed);
   });
 
   it('gives stars for finishing and meeting the objective, not for speed', () => {
-    expect(starsFor({ ...good, neededReview: true })).toBe(2);
-    expect(starsFor(good)).toBe(3);
+    const L2 = LEVELS[1]; // noReviewStar enabled
+    expect(starsFor({ ...good, neededReview: true }, L2)).toBe(2);
+    expect(starsFor(good, L2)).toBe(3);
+    expect(starsFor(good, L1)).toBe(2);
+    expect(starsFor({ ...good, objectiveMet: false }, L2)).toBe(1);
+  });
+
+  it('gives the third star only when the objective is met, the level enables it and no Review was needed', () => {
+    const out = completeLevel(defaultProgress(), LEVELS[1], good, 0, LEVELS, WORLDS);
+    expect(out.starsEarned).toBe(3);
+  });
+
+  it('labels every Faith Village objective as provisional and parses its rule', () => {
+    for (const l of LEVELS) {
+      expect(l.objectiveProvisional).toBe(true);
+      expect(objectiveRuleSchema.safeParse(l.objectiveRule).success).toBe(true);
+      expect(l.minItems).toBeLessThanOrEqual(l.maxItems!);
+    }
   });
 
   it('adds a capped session bonus', () => {

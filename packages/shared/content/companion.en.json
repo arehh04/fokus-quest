@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "locale": "en",
+  "reviewStatus": "pending-review",
+  "lines": {
+    "level_intro": [
+      { "key": "level_intro.1", "text": "Welcome! Let us explore this level together.", "mood": "cheer" },
+      { "key": "level_intro.2", "text": "Ready when you are. Take your time.", "mood": "calm" },
+      { "key": "level_intro.3", "text": "A new level is waiting for you. Let us begin!", "mood": "cheer" },
+      { "key": "level_intro.4", "text": "I am right here with you. Let us have a look.", "mood": "gentle" }
+    ],
+    "correct": [
+      { "key": "correct.1", "text": "Well done!", "mood": "cheer" },
+      { "key": "correct.2", "text": "Nice thinking!", "mood": "cheer" },
+      { "key": "correct.3", "text": "You got it!", "mood": "proud" },
+      { "key": "correct.4", "text": "Great effort!", "mood": "proud" }
+    ],
+    "try_again": [
+      { "key": "try_again.1", "text": "Good try. Have another look.", "mood": "gentle" },
+      { "key": "try_again.2", "text": "Almost there. You can try again.", "mood": "gentle" },
+      { "key": "try_again.3", "text": "Thank you for trying. Take another look.", "mood": "calm" },
+      { "key": "try_again.4", "text": "Keep going. You are learning with every try.", "mood": "gentle" }
+    ],
+    "streak": [
+      { "key": "streak.1", "text": "You are on a roll. Keep it up!", "mood": "cheer" },
+      { "key": "streak.2", "text": "Look at you go. Lovely work!", "mood": "proud" },
+      { "key": "streak.3", "text": "One after another. You are doing so well!", "mood": "cheer" },
+      { "key": "streak.4", "text": "What a great run. I am proud of you!", "mood": "proud" }
+    ],
+    "adapted": [
+      { "key": "adapted.1", "text": "I made a small change to help you along.", "mood": "gentle" },
+      { "key": "adapted.2", "text": "Let us try it a slightly different way together.", "mood": "calm" },
+      { "key": "adapted.3", "text": "Here is a little help. You are doing fine.", "mood": "gentle" }
+    ],
+    "break_offer": [
+      { "key": "break_offer.1", "text": "A short rest is a good idea. Come back whenever you like.", "mood": "calm" },
+      { "key": "break_offer.2", "text": "Stretch, breathe and have a sip of water if you like.", "mood": "calm" },
+      { "key": "break_offer.3", "text": "You have worked hard. A little break is here for you.", "mood": "gentle" },
+      { "key": "break_offer.4", "text": "Rest for a moment. Your progress will wait for you.", "mood": "gentle" }
+    ],
+    "resume": [
+      { "key": "resume.1", "text": "Welcome back. Let us carry on when you are ready.", "mood": "calm" },
+      { "key": "resume.2", "text": "Ready again. Your progress is safe.", "mood": "cheer" },
+      { "key": "resume.3", "text": "Good to see you again. Let us keep going.", "mood": "cheer" },
+      { "key": "resume.4", "text": "Take a breath and carry on at your own pace.", "mood": "calm" }
+    ],
+    "review_start": [
+      { "key": "review_start.1", "text": "Let us look at these ideas once more.", "mood": "calm" },
+      { "key": "review_start.2", "text": "A quick review will help these ideas stick.", "mood": "calm" },
+      { "key": "review_start.3", "text": "Time for a friendly look back at what we met.", "mood": "gentle" },
+      { "key": "review_start.4", "text": "Let us practise these once more together.", "mood": "cheer" }
+    ],
+    "level_complete": [
+      { "key": "level_complete.1", "text": "You finished this level. Well done!", "mood": "proud" },
+      { "key": "level_complete.2", "text": "Level complete. Great learning today!", "mood": "proud" },
+      { "key": "level_complete.3", "text": "You kept going and it paid off!", "mood": "cheer" },
+      { "key": "level_complete.4", "text": "What a wonderful finish. Be proud of yourself!", "mood": "proud" }
+    ],
+    "world_reveal": [
+      { "key": "world_reveal.1", "text": "The mist is clearing. A new place to explore!", "mood": "cheer" },
+      { "key": "world_reveal.2", "text": "Look, a new part of the map has appeared!", "mood": "cheer" },
+      { "key": "world_reveal.3", "text": "The clouds are parting. Let us go and see.", "mood": "calm" },
+      { "key": "world_reveal.4", "text": "A new adventure is opening up for you.", "mood": "proud" }
+    ]
+  },
+  "adapted": {
+    "simplify-choices": [
+      { "key": "adapted.simplify-choices.1", "text": "I made this a little easier for you. Hints are ready if you want them.", "mood": "gentle" },
+      { "key": "adapted.simplify-choices.2", "text": "Here is a calmer version. You are doing fine.", "mood": "calm" },
+      { "key": "adapted.simplify-choices.3", "text": "Let's try with fewer choices together.", "mood": "gentle" }
+    ],
+    "offer-hint": [
+      { "key": "adapted.offer-hint.1", "text": "A hint is ready whenever you want it.", "mood": "gentle" },
+      { "key": "adapted.offer-hint.2", "text": "Tap the hint if you would like a little help.", "mood": "calm" },
+      { "key": "adapted.offer-hint.3", "text": "Hints are here for you. There is no rush.", "mood": "gentle" }
+    ],
+    "switch-activity": [
+      { "key": "adapted.switch-activity.1", "text": "Let's try a different game for a little while.", "mood": "cheer" },
+      { "key": "adapted.switch-activity.2", "text": "A new way to practise is coming up.", "mood": "calm" },
+      { "key": "adapted.switch-activity.3", "text": "Let us change the game and see the ideas again.", "mood": "cheer" }
+    ],
+    "offer-break": [
+      { "key": "adapted.offer-break.1", "text": "A little rest is here if you would like one.", "mood": "calm" },
+      { "key": "adapted.offer-break.2", "text": "You can take a short break whenever you like.", "mood": "gentle" },
+      { "key": "adapted.offer-break.3", "text": "Rest for a moment. I will wait for you.", "mood": "gentle" }
+    ],
+    "gentle-nudge": [
+      { "key": "adapted.gentle-nudge.1", "text": "Take your time. There is no rush.", "mood": "calm" },
+      { "key": "adapted.gentle-nudge.2", "text": "Whenever you are ready. A hint is there if you want it.", "mood": "gentle" },
+      { "key": "adapted.gentle-nudge.3", "text": "I am here. Go at your own pace.", "mood": "calm" }
+    ]
+  }
+}

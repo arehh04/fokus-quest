@@ -1,4 +1,5 @@
 import type { Concept, LevelDef, GroupDef } from '../types';
+import type { ObjectiveRule } from '../rules/objectives';
 
 /**
  * Hackathon demo content. Every card is labelled "Demo content — pending review".
@@ -124,6 +125,17 @@ export const GROUPS: GroupDef[] = [
   { id: 'rukun-iman', label: 'Rukun Iman' },
 ];
 
+/** Provisional thresholds (RW-2). They have not been reviewed by an educator. */
+const eventually: ObjectiveRule = { type: 'all_items_eventually_correct' };
+const withRatio = (min: number): ObjectiveRule => ({
+  type: 'all_of',
+  rules: [eventually, { type: 'min_first_try_ratio', min }],
+});
+const withMaxTries = (max: number): ObjectiveRule => ({
+  type: 'all_of',
+  rules: [eventually, { type: 'max_tries_per_item', max }],
+});
+
 export const LEVELS: LevelDef[] = [
   {
     id: 'faith-village-1',
@@ -136,6 +148,11 @@ export const LEVELS: LevelDef[] = [
     discoverConceptIds: ISLAM_IDS,
     playType: 'quick-tap',
     playConceptIds: ISLAM_IDS,
+    objectiveRule: withRatio(0.6),
+    objectiveProvisional: true,
+    noReviewStar: false,
+    minItems: 3,
+    maxItems: 5,
   },
   {
     id: 'faith-village-2',
@@ -148,6 +165,11 @@ export const LEVELS: LevelDef[] = [
     discoverConceptIds: ISLAM_IDS,
     playType: 'match-pair',
     playConceptIds: ISLAM_IDS,
+    objectiveRule: withMaxTries(2),
+    objectiveProvisional: true,
+    noReviewStar: true,
+    minItems: 3,
+    maxItems: 5,
   },
   {
     id: 'faith-village-3',
@@ -160,6 +182,11 @@ export const LEVELS: LevelDef[] = [
     discoverConceptIds: IMAN_IDS,
     playType: 'quick-tap',
     playConceptIds: IMAN_IDS,
+    objectiveRule: withRatio(0.5),
+    objectiveProvisional: true,
+    noReviewStar: false,
+    minItems: 3,
+    maxItems: 6,
   },
   {
     id: 'faith-village-4',
@@ -172,6 +199,11 @@ export const LEVELS: LevelDef[] = [
     discoverConceptIds: IMAN_IDS,
     playType: 'match-pair',
     playConceptIds: IMAN_IDS,
+    objectiveRule: withMaxTries(2),
+    objectiveProvisional: true,
+    noReviewStar: true,
+    minItems: 3,
+    maxItems: 6,
   },
   {
     id: 'faith-village-5',
@@ -185,5 +217,10 @@ export const LEVELS: LevelDef[] = [
     playType: 'sort',
     playConceptIds: ['syahadah', 'malaikat', 'solat', 'kitab', 'puasa', 'akhirat'],
     groups: GROUPS,
+    objectiveRule: withRatio(4 / 6),
+    objectiveProvisional: true,
+    noReviewStar: true,
+    minItems: 4,
+    maxItems: 6,
   },
 ];

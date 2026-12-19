@@ -26,21 +26,21 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
     - `fastify.inject` tests for health, ready (503 without a database), error shape, unknown-field rejection, and that `/ai/status` never contains the key
     - _Requirements: 15.2, 15.3, 15.5, 8.8_
 
-- [~] 2. Checkpoint: owner runs `npm install`, `npm run typecheck`, `npm test` and `docker compose up -d --build`, then reports results
+- [x] 2. Checkpoint: owner runs `npm install`, `npm run typecheck`, `npm test` and `docker compose up -d --build`, then reports results
 
-- [ ] 3. Database and persistence (CP3)
-  - [~] 3.1 Write SQL migrations
+- [x] 3. Database and persistence (CP3)
+  - [x] 3.1 Write SQL migrations
     - `db/migrations/0001_catalog.sql`, `0002_players.sql`, `0003_ai.sql` with the schema in the design, including checks (stars 0 to 3, XP > 0, no Arabic script in content items, review status enum) and `ON DELETE CASCADE` on player data
     - Migration runner script `db/migrate.ts` (node-pg-migrate) used by the `migrate` container
     - _Requirements: 11.2, 11.3, 11.4_
-  - [~] 3.2 Write the idempotent seed from the existing content pack only
+  - [x] 3.2 Write the idempotent seed from the existing content pack only
     - `db/seed/seed.ts` reads `packages/shared/src/data/*`, the companion catalog and objective rules; no new religious text
     - _Requirements: 9.1, 17.5_
-  - [~] 3.3 Implement players, catalog and progress routes
+  - [x] 3.3 Implement players, catalog and progress routes
     - `POST /players`, `DELETE /players/:id`, `GET /catalog` (with `?since=` and 304), `GET /players/:id/progress`
     - Repositories in `apps/api/src/repo/`
     - _Requirements: 15.1, 11.4_
-  - [~] 3.4 Implement server-side event replay and rewards
+  - [x] 3.4 Implement server-side event replay and rewards
     - `apps/api/src/replay.ts`: re-grade answers, evaluate objectives, compute stars and XP with the shared rules, update `player_level_progress`, `xp_ledger`, `item_stats`, `player_world_reveals`; ignore client reward fields
     - _Requirements: 11.1, 10.3, 10.4, 10.5_
   - [ ]* 3.5 Write property test for server recomputation
@@ -49,8 +49,8 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
   - [ ]* 3.6 Write database tests for constraints and cascade delete
     - _Requirements: 11.2, 11.3, 11.4_
 
-- [ ] 4. Deterministic agent foundation (CP4)
-  - [~] 4.1 Implement the objective evaluator and star rules
+- [x] 4. Deterministic agent foundation (CP4)
+  - [x] 4.1 Implement the objective evaluator and star rules
     - `packages/shared/src/rules/objectives.ts`: rule types `all_items_eventually_correct`, `min_first_try_ratio`, `max_tries_per_item`, `all_of`
     - Per-level rules and `noReviewStar` in the content pack, labelled provisional
     - Replace the hardcoded `objectiveMet: true` in `apps/web/src/components/LevelFlow.tsx` with the evaluator
@@ -59,20 +59,20 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
     - **Property 10: Stars follow the objective rule**
     - **Property 9: Rewards never decrease and ignore speed**
     - **Validates: Requirements 10.1, 10.2, 10.3, 10.4, 10.5**
-  - [~] 4.3 Upgrade the Content Agent with Content_Policy and the allowed item set
+  - [x] 4.3 Upgrade the Content Agent with Content_Policy and the allowed item set
     - `allowedItems(levelId, policy)` and `allowedActivities(levelId)`
     - _Requirements: 9.1, 3.5, 3.6_
-  - [~] 4.4 Upgrade the Focus Agent with session state and Director constraints
+  - [x] 4.4 Upgrade the Focus Agent with session state and Director constraints
     - `FocusState` persisted across levels in a session, `maxItemsNextRound` and `nextActivityType` constraints, adaptation cap
     - _Requirements: 9.2, 9.3_
-  - [~] 4.5 Implement the Companion catalog and `chooseLine`
+  - [x] 4.5 Implement the Companion catalog and `chooseLine`
     - `packages/shared/content/companion.en.json` built from the existing approved Coach messages plus lines for every companion event; `packages/shared/src/agents/companion.ts`
     - Coach Agent keeps supportive-message selection and uses the shared catalog
     - _Requirements: 1.1, 1.2, 1.5, 1.7, 9.4_
   - [ ]* 4.6 Write property test for companion lines
     - **Property 4: Companion lines come only from the catalog**
     - **Validates: Requirements 1.1, 1.2, 1.7**
-  - [~] 4.7 Implement the Quest Director deterministic planner and validator
+  - [x] 4.7 Implement the Quest Director deterministic planner and validator
     - `packages/shared/src/agents/questDirector.ts`: `planDeterministic`, `validatePlan`, reason enum, per-level `minItems` and `maxItems`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.2, 4.3_
   - [ ]* 4.8 Write property tests for the Quest Director
@@ -80,14 +80,14 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
     - **Property 2: Review plans target missed items first**
     - **Property 3: The plan validator rejects every out-of-scope plan**
     - **Validates: Requirements 3.2 to 3.9, 4.2, 4.3**
-  - [~] 4.9 Implement Learning Report facts and the template introduction
+  - [x] 4.9 Implement Learning Report facts and the template introduction
     - `packages/shared/src/agents/report.ts`: `buildFacts`, `templateIntro`, `validateIntro`, banned-term list
     - _Requirements: 5.1, 5.2, 6.1, 6.3, 6.4_
   - [ ]* 4.10 Write property tests for the report
     - **Property 6: Report statistics equal the recorded events**
     - **Property 5: Unvalidated AI text never reaches the screen** (report half)
     - **Validates: Requirements 5.1, 5.2, 6.3, 6.4**
-  - [~] 4.11 Extract the level orchestrator from `LevelFlow.tsx`
+  - [x] 4.11 Extract the level orchestrator from `LevelFlow.tsx`
     - `packages/shared/src/levelMachine.ts` coordinates Content, Focus, Coach, Companion and Director through their contracts; `LevelFlow.tsx` keeps rendering only
     - Plans apply only at round boundaries
     - _Requirements: 9.5, 4.4, 4.5_

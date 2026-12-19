@@ -19,6 +19,7 @@
     "api": "node --env-file-if-exists=.env --import tsx apps/api/src/index.ts",
     "llm:check": "node --env-file-if-exists=.env --import tsx apps/api/src/checkLlm.ts",
     "db:migrate": "node db/migrate-runner.mjs",
+    "db:seed": "node --import tsx db/seed/seed.ts",
     "lint": "eslint .",
     "format:check": "prettier --check ."
   },

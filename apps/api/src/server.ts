@@ -4,7 +4,9 @@ import { createDb, type Db } from './db';
 import type { Env } from './env';
 import { ApiError, installErrorHandlers } from './errors';
 import { aiRoutes } from './routes/ai';
+import { catalogRoutes } from './routes/catalog';
 import { healthRoutes } from './routes/health';
+import { playerRoutes } from './routes/players';
 
 /** Fields that identify a player or carry credentials. Never written to logs. */
 export const LOG_REDACT_PATHS = [
@@ -66,6 +68,8 @@ export function buildServer(opts: BuildOptions): FastifyInstance {
 
   installErrorHandlers(app);
   healthRoutes(app, db);
+  playerRoutes(app, db);
+  catalogRoutes(app, db);
   aiRoutes(app, llmConfigFromEnv(env));
 
   app.addHook('onClose', async () => {

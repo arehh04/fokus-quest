@@ -1,4 +1,5 @@
 import type { SessionStats } from '../types';
+import { companionCatalog } from './companion';
 
 /**
  * Deterministic Coach Agent. All messages are pre-written, positive and age-appropriate.
@@ -8,29 +9,18 @@ import type { SessionStats } from '../types';
 export type CoachEvent =
   'correct' | 'tryAgain' | 'levelComplete' | 'nudge' | 'simplified' | 'break' | 'resume' | 'review';
 
+const cat = companionCatalog;
+
+/** Coach events map onto the shared companion catalog. */
 const POOLS: Record<CoachEvent, string[]> = {
-  correct: ['Well done!', 'Nice thinking!', 'You got it!', 'Great effort!'],
-  tryAgain: [
-    'Good try. Have another look.',
-    'Almost there. You can try again.',
-    'Thank you for trying. Take another look.',
-  ],
-  levelComplete: [
-    'You finished this level. Well done!',
-    'Level complete. Great learning today!',
-    'You kept going and it paid off!',
-  ],
-  nudge: ['Take your time. There is no rush.', 'Whenever you are ready. A hint is there if you want it.'],
-  simplified: [
-    'I made this a little easier for you. Hints are ready if you want them.',
-    'Here is a calmer version. You are doing fine.',
-  ],
-  break: [
-    'A short rest is a good idea. Come back whenever you like.',
-    'Stretch, breathe and have a sip of water if you like.',
-  ],
-  resume: ['Welcome back. Let us carry on when you are ready.', 'Ready again? Your progress is safe.'],
-  review: ['Let us look at these ideas once more.', 'A quick review will help these ideas stick.'],
+  correct: cat.lines.correct.map((l) => l.text),
+  tryAgain: cat.lines.try_again.map((l) => l.text),
+  levelComplete: cat.lines.level_complete.map((l) => l.text),
+  nudge: cat.adapted['gentle-nudge'].map((l) => l.text),
+  simplified: cat.adapted['simplify-choices'].map((l) => l.text),
+  break: cat.lines.break_offer.map((l) => l.text),
+  resume: cat.lines.resume.map((l) => l.text),
+  review: cat.lines.review_start.map((l) => l.text),
 };
 
 export function coachMessage(event: CoachEvent, counter: number): string {

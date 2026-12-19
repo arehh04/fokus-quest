@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { objectiveRuleSchema } from './rules/objectives';
 
 export const activityTypeSchema = z.enum(['quick-tap', 'match-pair', 'sort']);
 export const groupIdSchema = z.enum(['rukun-islam', 'rukun-iman']);
@@ -45,6 +46,11 @@ export const levelSchema = z
     playType: activityTypeSchema,
     playConceptIds: z.array(z.string().min(1)).min(1),
     groups: z.array(groupSchema).optional(),
+    objectiveRule: objectiveRuleSchema.optional(),
+    objectiveProvisional: z.boolean().optional(),
+    noReviewStar: z.boolean().optional(),
+    minItems: z.number().int().positive().optional(),
+    maxItems: z.number().int().positive().optional(),
   })
   .strict();
 
