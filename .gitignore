@@ -30,3 +30,6 @@ coverage/
 Thumbs.db
 
 .github/workflows/
+
+test-results/
+playwright-report/

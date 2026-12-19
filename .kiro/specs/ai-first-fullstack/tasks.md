@@ -170,14 +170,14 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
     - Director swap at round boundaries, sync states, report page, AI disabled and enabled paths
     - _Requirements: 4.4, 13.1 to 13.5, 7.3_
 
-- [ ] 12. Quality assurance and delivery (CP9)
-  - [~] 12.1 Write Playwright end-to-end tests on `docker compose up`
+- [x] 12. Quality assurance and delivery (CP9)
+  - [x] 12.1 Write Playwright end-to-end tests on `docker compose up`
     - Full journey at 390, 820 and 1280 px; API stopped and restarted; AI disabled and fake-gateway enabled; reduced motion
     - _Requirements: 18.1, 12.3, 16.6_
-  - [~] 12.2 Security and privacy review
+  - [x] 12.2 Security and privacy review
     - Confirm no key in the bundle or repository, no player ID in report URLs or model requests, cascade delete, rate limits
     - _Requirements: 8.1, 8.4, 7.5, 19.3_
-  - [~] 12.3 Update README with the full-stack run, demo and limitation notes
+  - [x] 12.3 Update README with the full-stack run, demo and limitation notes
 
 - [~] 13. Final checkpoint: owner runs the full test suite, `docker compose up`, and the end-to-end tests, and reports results
 

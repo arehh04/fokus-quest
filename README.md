@@ -18,7 +18,24 @@ npm run lint       # ESLint across all workspaces
 npm run format:check
 ```
 
-No backend, database, account or internet connection is needed to play. Progress is saved in the browser's LocalStorage. A static Docker demo is also available with `docker compose up -d --build` at http://localhost:8080; the planned API and PostgreSQL services are not implemented yet.
+The game works with no backend: progress is saved in the browser and the static build can be hosted anywhere. The full stack adds an API, PostgreSQL, offline sync and the AI features (see "Full-stack mode").
+
+## Full-stack mode
+
+```bash
+cp .env.example .env          # then set NEBIUS_API_KEY and LLM_ENABLED=true if you want AI wording
+docker compose up -d --build  # db, migrate (migrations and seed), api, web on http://localhost:8080
+```
+
+- **Offline first.** Every gameplay event is written to IndexedDB, then sent to `POST /api/v1/sync` in batches of up to 200 with exponential backoff (2 s to 5 min). The status line above the footer reads "Saved on this device", "Sync pending", "Progress saved to server" or "Some progress could not be synced". The server recomputes stars and XP from the events and ignores any reward the client sends. Local progress merges the server snapshot and never loses anything.
+- **AI, always with a deterministic twin.** Pipit's wording (`/ai/companion`), the next round plan (`/ai/quest-plan`) and the report introduction come from the model only after validation. If the AI is off, slow or invalid, the approved catalog line or the deterministic plan is used. The browser never holds the key.
+- **Learning report.** Profile, "Learning report for a grown-up" syncs, creates a report and shows a link of the form `#/report/<token>`. The page is read-only and always shows the statement that it is not an assessment.
+- **Existing progress.** On first contact with the API, `fokusquest.progress.v1` is copied to `fokusquest.progress.v1.backup`, validated, and imported once per payload hash. The backup is removed only after the server snapshot matches.
+- **Reset.** Profile, Reset demo erases local data and deletes the server player (cascade).
+
+Checks that need the stack: `npm run e2e --workspace @fokus-quest/web` (Playwright; set `CHROME_PATH` to use an installed Chrome, `APP_URL` for another address). The suite covers the full journey at 390, 820 and 1280 px, an API outage and recovery, fake AI plans and failing AI endpoints, the report page and reduced motion. See `docs/security-review.md` for the privacy checks.
+
+Limitations: no login, so player ids act as the only key (fine for an anonymous demo, not for launch); a report keeps the facts of the moment it was created; AI provider data terms are unverified (`docs/ai-provider.md`).
 
 ## Demo journey (about 3 minutes)
 
@@ -119,8 +136,8 @@ Do not say:
 ## Privacy and safety
 
 - No camera or microphone is used. No behavioural monitoring.
-- No personal information is collected. Progress is stored only in this browser's LocalStorage. Clearing browser data removes it.
-- No data is sent to any external service.
+- No personal information is collected. Without the API, progress stays in this browser. With the API, gameplay events are stored under a random anonymous player id and can be erased from Profile, Reset demo.
+- The browser sends data only to this app's own API. The API sends the AI provider approved lines, item identifiers and counts, never a player id or a name. See `docs/security-review.md`.
 - The Focus Agent reacts to observable play signals only. It does not detect or measure attention or any condition, and mistakes, breaks and inactivity are never penalised.
 
 ## Navigation
@@ -152,7 +169,9 @@ Not used: the three photos that draw Arabic letters (Listen and choose, Quran Oa
 ## Project layout
 
 ```
-apps/web/            React + TypeScript + Vite game
+apps/web/            React + TypeScript + Vite game (src/offline: IndexedDB queue, sync engine, legacy import; e2e: Playwright)
+apps/api/            Fastify API: sync, replay and rewards, AI gateway, reports
+db/                  SQL migrations and seed
   src/components/    map, HUD, bottom nav, world sheet, level flow, overlays, destination screens
   src/components/art original SVG landmarks, characters, guide bird and icons
   src/components/games Quick Tap, Match the Pair, Sort into Groups
@@ -163,7 +182,7 @@ docs/                decision register, MVP scope, open questions, product bound
 ## Testing and QA status
 
 - `npm test` runs the shared rule and schema tests and the web journey tests in jsdom (map, journey choice, world, level, adaptation, feedback, review, rewards, unlock, refresh, cloud reveal), plus tests for the HUD totals, Rewards screen, Journeys tab, locked-world sheet, avatar choice and the Profile reset.
-- **The illustrated redesign (map, HUD, bottom navigation, world sheet, gameplay scene) has not yet been verified in a browser.** Run it at 390x844, 820x1180 and 1280x800 before a demo. The earlier headless Chrome check covered the previous design only.
+- The Playwright suite in `apps/web/e2e` drives the real stack in Chrome at 390x844, 820x1180 and 1280x800 and checks for horizontal scroll and controls under 32 px. It does not replace a look at the screens on the demo device.
 
 ## Implementation checklist
 
@@ -190,7 +209,7 @@ The Coach Agent can ask Nebius Token Factory to re-word its approved encourageme
 **How it works**
 
 1. The game shows the approved message immediately.
-2. The browser sends only the situation (for example `levelComplete`) and that approved sentence to `/api/coach/rephrase`. No player ID, name, answer, timing or lesson content is sent.
+2. The browser sends the catalog line key and the event to `/api/v1/ai/companion`. The API looks up the approved sentence itself. No name, answer, timing or lesson content is sent.
 3. The API (`server/`) holds the key, calls the model, and runs a safety filter (`server/safety.mjs`). The filter rejects religious content, Arabic script, clinical or negative words, questions, links, markup and anything long.
 4. If the reply passes, the game swaps it in and labels it "Friendly wording by AI". If the LLM is off, slow (`LLM_TIMEOUT_MS`), filtered or unreachable, the approved message stays.
 
