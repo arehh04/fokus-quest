@@ -1684,14 +1684,14 @@ button {
 .hotspot, .stone-token, .photo-node, .q-option, .q-check, .q-exit, .q-hint-btn, .bottom-nav button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Animations (all switched off by reduced motion, see below) ---------- */
-@keyframes fq-scene-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
-@keyframes fq-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes fq-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes fq-scene-in { from { opacity: 0; scale: 0.985; } to { opacity: 1; scale: 1; } }
+@keyframes fq-rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fq-pop { 0% { scale: 0.6; opacity: 0; } 70% { scale: 1.08; opacity: 1; } 100% { scale: 1; opacity: 1; } }
 @keyframes fq-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8cqw; } }
 @keyframes fq-shake { 0%, 100% { translate: 0 0; } 20% { translate: -1.4cqw 0; } 40% { translate: 1.2cqw 0; } 60% { translate: -0.8cqw 0; } 80% { translate: 0.5cqw 0; } }
 @keyframes fq-glow { 0%, 100% { box-shadow: inset 0 -1cqw 0 rgba(201, 120, 18, 0.35), 0 0 0 0 rgba(255, 214, 92, 0.6); } 50% { box-shadow: inset 0 -1cqw 0 rgba(201, 120, 18, 0.35), 0 0 0 1.6cqw rgba(255, 214, 92, 0); } }
-@keyframes fq-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes fq-sparkle { 0%, 100% { opacity: 0; transform: scale(0.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes fq-fill { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes fq-sparkle { 0%, 100% { opacity: 0; scale: 0.5; rotate: 0deg; } 50% { opacity: 1; scale: 1; rotate: 45deg; } }
 
 /* Scenes fade in. The artwork itself never moves, so overlays stay exactly on the drawn elements. */
 .photo-frame { animation: fq-scene-in 420ms ease-out both; }
@@ -1722,7 +1722,8 @@ button {
 .q-option.right { animation: fq-pop 380ms ease-out; }
 .q-option.selected { transform: translateY(-0.4cqw) scale(1.01); }
 .q-check:not(:disabled) { animation: fq-glow 1.8s ease-in-out infinite; }
-.q-option:active:not(:disabled), .q-check:active:not(:disabled), .stone-token:active:not(:disabled), .photo-map .photo-node:active { scale: 0.96; }
+/* Press feedback uses filter, so it never fights the pop-in 'scale' animation or the centring transform. */
+.q-option:active:not(:disabled), .q-check:active:not(:disabled), .stone-token:active:not(:disabled), .photo-map .photo-node:active { filter: brightness(0.93) saturate(1.1); }
 .q-progress-fill { transition: width 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .q-bubble p { animation: fq-rise 260ms ease-out both; }
 
@@ -1749,6 +1750,57 @@ button {
   .photo-frame, .destination-screen, .map-screen,
   .photo-map .photo-node, .stone-token, .q-option, .q-check, .q-bubble p, .card-ring, .pg-tile, .pg-track, .pg-badge, .pg-bar i,
   .pg-badge-icon, .journey-chip, .celebrate-banner, .progress-view .stars .star, .unlocked, .photo-mist i { animation: none !important; transition: none !important; }
+}
+/* ---------- Mobile hardening ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; }
+.level-scene { min-height: 100dvh; overscroll-behavior: contain; }
+button { -webkit-tap-highlight-color: transparent; }
+/* Small controls drawn by us still get a comfortable touch target. */
+.q-exit, .q-hint-btn { min-height: 32px; min-width: 56px; }
+.bottom-nav button { min-height: 52px; }
+.photo-map .photo-node { min-height: 34px; }
+/* Short landscape phones: free up vertical space for the game. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hud { position: static; }
+  .bottom-nav button { min-height: 44px; padding-block: 2px; }
+  .bottom-nav button > span:last-child { display: none; }
+  .bottom-nav .nav-icon { width: 30px; height: 28px; }
+  .app { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .world-photo-map { width: min(100%, 420px); }
+}
+/* Very narrow phones (for example 320px wide). */
+@media (max-width: 360px) {
+  .hud-progress-label small, .hud-counter small { display: none; }
+  .profile-actions { display: grid; grid-template-columns: 1fr; }
+  .session-card { grid-template-columns: 1fr; }
+}
+/* ---------- Background scroll lock while a full-screen scene or dialog is open ---------- */
+html:has(.photo-scene:not(.inline)), html:has(.level-scene), html:has(.modal-backdrop), html:has(.reveal),
+body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-backdrop), body:has(.reveal) { overflow: hidden; }
+
+/* ---------- Ambient SVG layer: clouds, birds, butterflies, sparkles ---------- */
+.ambient { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.ambient > span { position: absolute; display: block; will-change: translate; }
+.ambient svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes amb-drift { from { translate: -30cqw 0; } to { translate: 120cqw 0; } }
+@keyframes amb-fly { 0% { translate: -12cqw 0; } 50% { translate: 50cqw -2.5cqw; } 100% { translate: 115cqw 0; } }
+@keyframes amb-flap { 0%, 100% { scale: 1 1; } 50% { scale: 1 0.45; } }
+@keyframes amb-wings { 0%, 100% { scale: 1 1; } 50% { scale: 0.35 1; } }
+@keyframes amb-wander { 0%, 100% { translate: 0 0; } 25% { translate: 3.5cqw -3cqw; } 50% { translate: 1cqw -6cqw; } 75% { translate: -2.5cqw -2.5cqw; } }
+.amb-cloud { opacity: 0.8; animation: amb-drift 80s linear infinite; filter: drop-shadow(0 0.6cqw 0.6cqw rgba(59, 45, 94, 0.08)); }
+.amb-cloud:nth-child(2) { opacity: 0.65; animation-duration: 105s; }
+.amb-bird { animation: amb-fly 26s linear infinite; }
+.amb-bird .wing { transform-box: fill-box; transform-origin: center; animation: amb-flap 0.5s ease-in-out infinite; }
+.amb-butterfly { animation: amb-wander 9s ease-in-out infinite; }
+.amb-butterfly.f1 { animation-duration: 11s; }
+.amb-butterfly.f2 { animation-duration: 13s; }
+.amb-butterfly .wings { transform-box: fill-box; transform-origin: center; animation: amb-wings 0.38s ease-in-out infinite; }
+.amb-sparkle { animation: fq-sparkle 3.2s ease-in-out infinite; }
+/* Smooth momentum scrolling everywhere content scrolls. */
+.level-scene, .photo-scene:not(.inline), .modal { -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient > span, .ambient svg *, .level-scene, .photo-scene { animation: none !important; scroll-behavior: auto !important; }
 }
 /* Reduced motion: honour the setting and the device preference */
 .app[data-reduced='true'] *,

@@ -210,3 +210,9 @@ npm run dev         # terminal 2: the game; /api is proxied to the API
 ```
 
 `npm test` also runs the offline API tests (`server/server.test.mjs`): the safety filter, fallbacks and request validation. They use no network and no key.
+
+## On phones
+
+- **Install:** open the site in Chrome (Android) or Safari (iPhone), then use "Add to Home screen". It launches full screen in portrait with the Fokus Quest icon.
+- **Offline:** after the first visit, the production build works without internet (`apps/web/public/sw.js`). Pages load network-first, so a new deploy always shows up. Pictures and built files are cached. `/api` is never cached, so the Coach falls back to its approved messages offline. The service worker is not registered in `npm run dev`.
+- **Test on a real phone:** `npm run dev -- --host`, then open the "Network" address on a phone on the same Wi-Fi.

@@ -5,6 +5,7 @@ import { worldDisplay } from '@fokus-quest/shared/progress';
 import { worldInfo, type WorldState } from '@fokus-quest/shared/worldState';
 import { Icon } from './art/Art';
 import { sceneUrl } from './SceneScreens';
+import Ambient from './art/Ambient';
 
 /**
  * The illustrated "learning adventure" artwork as the journey map.
@@ -52,6 +53,7 @@ export default function PhotoJourneyMap({ journey, progress, questWorldId, justR
   return (
     <div className={`photo-map j-${journey}`} role="group" aria-label={`${journey === 'A' ? 'Islamic Studies' : 'Quran Reading'} map`}>
       <img src={sceneUrl('scenes/adventure-map.jpg')} alt="" draggable={false} />
+      <Ambient kind="map" />
       {worlds.map((w: World, i) => {
         const spot = SPOTS[JOURNEY_SPOTS[journey][i] ?? i] ?? SPOTS[0];
         const info = worldInfo(w, progress);

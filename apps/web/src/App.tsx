@@ -34,6 +34,14 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
 
   useEffect(() => saveProgress(progress), [progress]);
 
+  // Every new screen or tab starts at the top (not halfway down the previous page).
+  const screenKey =
+    screen.name === 'world' ? `world:${screen.worldId}` : screen.name === 'level' ? `level:${screen.key}` : 'map';
+  useEffect(() => {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [screenKey, activeTab, intro]);
+
   const prefersReduced =
     typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const reducedMotion = progress.settings.reducedMotion ?? prefersReduced;

@@ -84,6 +84,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
   const nudgeShown = useRef(false);
   const committed = useRef(false);
   const stageRef = useRef<Stage>('discover');
+  const sceneRef = useRef<HTMLDivElement>(null);
   stageRef.current = stage;
 
   const soundOn = progress.settings.sound;
@@ -153,6 +154,11 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     const id = window.setInterval(() => runFocusRef.current(), 1000);
     return () => window.clearInterval(id);
   }, [stage, breakOpen]);
+
+  // Each step of the level starts at the top of the scrollable scene.
+  useEffect(() => {
+    if (sceneRef.current) sceneRef.current.scrollTop = 0;
+  }, [stage]);
 
   function touch() {
     lastInteraction.current = Date.now();
@@ -252,6 +258,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
   return (
     <div
+      ref={sceneRef}
       className="level level-scene"
       onPointerDownCapture={touch}
       onKeyDownCapture={touch}

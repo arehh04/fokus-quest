@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { JourneyId, LevelDef, Progress } from '@fokus-quest/shared/types';
 import { isLevelUnlocked } from '@fokus-quest/shared/progress';
 import { LEVELS } from '@fokus-quest/shared/data/content';
+import Ambient from './art/Ambient';
 import { JOURNEYS } from '@fokus-quest/shared/data/worlds';
 
 /**
@@ -61,6 +62,7 @@ function Scene({
       {!inline && <div className="photo-backdrop" style={{ backgroundImage: `url(${sceneUrl(src)})` }} aria-hidden="true" />}
       <div className="photo-frame">
         <img src={sceneUrl(src)} alt="" draggable={false} />
+        <Ambient kind="scene" />
         {children}
       </div>
     </div>
@@ -279,6 +281,7 @@ export function FaithVillageMap({
   return (
     <div className="world-photo-map" role="group" aria-label="Faith Village map">
       <img src={sceneUrl('scenes/prayer-garden.jpg')} alt="" draggable={false} />
+      <Ambient kind="village" />
       {levels.map((level, i) => {
         const [x, y] = STONES[i] ?? STONES[STONES.length - 1];
         const unlocked = isLevelUnlocked(progress, level, LEVELS);

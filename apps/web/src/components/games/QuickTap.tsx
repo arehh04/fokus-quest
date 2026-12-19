@@ -4,6 +4,7 @@ import { orderedOptions } from '@fokus-quest/shared/agents/contentAgent';
 import { coachMessage } from '@fokus-quest/shared/agents/coachAgent';
 import { sceneUrl } from '../SceneScreens';
 import { PendingBadge } from '../Bits';
+import Ambient from '../art/Ambient';
 
 interface Props {
   concepts: Concept[];
@@ -110,6 +111,7 @@ export default function QuickTap({
       <div className="photo-backdrop" style={{ backgroundImage: `url(${sceneUrl('scenes/quiz.jpg')})` }} aria-hidden="true" />
       <div className="photo-frame">
         <img src={sceneUrl('scenes/quiz.jpg')} alt="" draggable={false} />
+        <Ambient kind="scene" />
 
         {onPause && (
           <button type="button" className="hotspot q-pause" aria-label="Take a break" onClick={onPause} />
