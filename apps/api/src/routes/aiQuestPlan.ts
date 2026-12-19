@@ -13,8 +13,7 @@ import { buildQuestPlanMessages } from '../ai/questPlanPrompt';
 import { runAiTask } from '../ai/runAiTask';
 import type { Db } from '../db';
 import type { Env } from '../env';
-import { ApiError, errorBody } from '../errors';
-import { createRateLimiter } from '../rateLimit';
+import { ApiError } from '../errors';
 import { recordAiDecision } from '../repo/aiDecisions';
 import { parseBody } from '../validate';
 
@@ -60,12 +59,7 @@ export interface QuestPlanRouteDeps {
 }
 
 export function aiQuestPlanRoutes(app: FastifyInstance, deps: QuestPlanRouteDeps): void {
-  const limited = createRateLimiter(30);
-
-  app.post('/api/v1/ai/quest-plan', async (request, reply) => {
-    if (limited(request.ip)) {
-      return reply.code(429).send(errorBody('RATE_LIMITED', 'Too many requests'));
-    }
+  app.post('/api/v1/ai/quest-plan', async (request) => {
     const body = parseBody(questPlanBody, request.body);
     if (!levelById(body.levelId)) throw new ApiError(400, 'VALIDATION_ERROR', 'Unknown level');
 

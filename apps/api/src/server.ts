@@ -53,13 +53,14 @@ export function buildServer(opts: BuildOptions): FastifyInstance {
   const db = opts.db ?? createDb(env.DATABASE_URL);
   const gateway = opts.gateway ?? createNebiusGateway(llmConfigFromEnv(env));
 
+  // Fastify accepts a hop count at runtime but its types omit number, hence the cast above.
   const app = Fastify({
     bodyLimit: 64 * 1024,
     // Behind nginx every connection comes from the web container, so req.ip would be one shared
     // address and the AI rate limit would throttle all players together. Only trust
     // X-Forwarded-For when the operator says a trusted proxy is in front (TRUST_PROXY).
     // Never set it when the API is exposed directly: clients could spoof their address.
-    ...(parseTrustProxy(env.TRUST_PROXY) !== undefined ? { trustProxy: parseTrustProxy(env.TRUST_PROXY) } : {}),
+    ...(parseTrustProxy(env.TRUST_PROXY) !== undefined ? { trustProxy: parseTrustProxy(env.TRUST_PROXY) as boolean | string } : {}),
     logger:
       opts.logger === false
         ? false
