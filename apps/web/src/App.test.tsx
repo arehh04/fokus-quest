@@ -286,4 +286,23 @@ describe('adventure shell', () => {
     expect(screen.getByRole('heading', { name: 'Aisyah' })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.avatar).toBe(1);
   });
+
+  it('shows the Faith Village stones with the real level state and opens a level from its stone', () => {
+    seed();
+    render(<App skipIntro />);
+    click(btn(/Journey A: Islamic Studies/));
+    click(btn('Faith Village. Playable'));
+
+    const map = screen.getByRole('group', { name: 'Faith Village map' });
+    const stone = (n: number) => within(map).getByRole('button', { name: new RegExp(`^Level ${n}:`) });
+    expect(stone(1).getAttribute('aria-label')).toContain('Completed, 3 of 3 stars');
+    expect(stone(2).getAttribute('aria-label')).toContain('Completed, 2 of 3 stars');
+    expect(stone(3).getAttribute('aria-label')).toContain('Ready to play');
+    expect(stone(3).className).toContain('s-next');
+    expect((stone(4) as HTMLButtonElement).disabled).toBe(true);
+    expect((stone(5) as HTMLButtonElement).disabled).toBe(true);
+
+    click(stone(3));
+    expect(screen.getByRole('heading', { name: 'Level 3: Discover the Six Pillars of Faith' })).toBeTruthy();
+  });
 });

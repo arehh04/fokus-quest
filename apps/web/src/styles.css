@@ -1528,6 +1528,29 @@ button {
 .sneak-peek li { display: grid; gap: 5px; font-size: 0.78rem; font-weight: 800; text-align: center; }
 .sneak-peek img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border: 3px solid var(--outline, #3b2d5e); border-radius: 16px; }
 .celebrate-banner { width: min(100%, 420px); aspect-ratio: 420 / 200; border: 3px solid var(--outline, #3b2d5e); border-radius: 24px; background-size: 100% auto; background-position: center 46%; box-shadow: var(--shadow-md, 0 6px 16px rgba(0, 0, 0, 0.15)); }
+/* ---------- Faith Village photo map ---------- */
+.world-photo-map { position: relative; container-type: inline-size; width: min(100%, 540px); aspect-ratio: 720 / 960; margin: 0 auto; overflow: hidden; border: 3px solid var(--outline, #3b2d5e); border-radius: 30px; box-shadow: var(--shadow-lg, 0 12px 30px rgba(42, 31, 67, 0.22)); background: #bfe4b0; }
+.world-photo-map > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; user-select: none; }
+.world-photo-map + .world-sheet { margin-top: 14px; }
+.stone-token { position: absolute; display: grid; width: 15cqw; height: 9.5cqw; place-items: center; padding: 0; transform: translate(-50%, -62%); border: 0.7cqw solid #6b4a2b; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #fbf3dc 0 45%, #e2cfa3 100%); box-shadow: 0 1.2cqw 0 #b99a68, 0 2cqw 2.4cqw rgba(42, 31, 67, 0.28); color: #6b4a2b; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease; }
+.stone-token:hover:not(:disabled) { transform: translate(-50%, -70%); }
+.stone-token:focus-visible { outline: 4px solid #1b6fd1; outline-offset: 4px; }
+.stone-token:disabled { cursor: not-allowed; }
+.stone-face { font-size: 5.6cqw; font-weight: 900; line-height: 1; }
+.stone-token.s-next { border-color: #c98a12; background: radial-gradient(ellipse at 50% 30%, #fff6c2 0 40%, #f6c445 100%); box-shadow: 0 1.2cqw 0 #c98a12, 0 0 0 1.4cqw rgba(255, 214, 92, 0.55), 0 2cqw 3cqw rgba(201, 138, 18, 0.45); animation: stone-glow 2.4s ease-in-out infinite; }
+.stone-token.s-done { border-color: #2f8f6b; background: radial-gradient(ellipse at 50% 30%, #e6fbef 0 40%, #9fdcb8 100%); box-shadow: 0 1.2cqw 0 #2f8f6b, 0 2cqw 2.4cqw rgba(42, 31, 67, 0.25); color: #1f5d45; }
+.stone-token.s-locked { background: radial-gradient(ellipse at 50% 30%, #f1efea 0 40%, #c9c4bb 100%); border-color: #8a8478; box-shadow: 0 1.2cqw 0 #9a9488, 0 2cqw 2.4cqw rgba(42, 31, 67, 0.2); color: #8a8478; }
+.stone-lock { position: absolute; top: -5.2cqw; left: 50%; width: 5.6cqw; height: 5cqw; transform: translateX(-50%); border: 0.6cqw solid #5e584e; border-radius: 1.2cqw; background: #f3d675; }
+.stone-lock::before { position: absolute; bottom: 100%; left: 50%; width: 3.4cqw; height: 3cqw; transform: translateX(-50%); border: 0.6cqw solid #5e584e; border-bottom: 0; border-radius: 3cqw 3cqw 0 0; content: ''; }
+.stone-stars { position: absolute; top: -4.6cqw; left: 50%; display: flex; gap: 0.6cqw; transform: translateX(-50%); }
+.stone-stars i { width: 4.2cqw; height: 4.2cqw; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); background: #d9d3c5; }
+.stone-stars i.on { background: #ffc934; }
+.stone-go { position: absolute; top: 100%; left: 50%; margin-top: 2.2cqw; padding: 0.8cqw 2.4cqw; transform: translateX(-50%); border: 0.5cqw solid #c98a12; border-radius: 99px; background: #ffd65c; color: #5a3d00; font-size: 3.2cqw; font-weight: 900; white-space: nowrap; }
+@keyframes stone-glow { 0%, 100% { box-shadow: 0 1.2cqw 0 #c98a12, 0 0 0 1.4cqw rgba(255, 214, 92, 0.55), 0 2cqw 3cqw rgba(201, 138, 18, 0.45); } 50% { box-shadow: 0 1.2cqw 0 #c98a12, 0 0 0 2.6cqw rgba(255, 214, 92, 0.25), 0 2cqw 3cqw rgba(201, 138, 18, 0.45); } }
+@media (min-width: 880px) {
+  .world-screen > .world-photo-map { align-self: start; margin: 0; }
+  .world-photo-map + .world-sheet { margin-top: 0; }
+}
 /* Reduced motion: honour the setting and the device preference */
 .app[data-reduced='true'] *,
 .app[data-reduced='true'] *::before,

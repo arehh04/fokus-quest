@@ -6,7 +6,7 @@ import { worldById } from '@fokus-quest/shared/data/worlds';
 import { worldInfo } from '@fokus-quest/shared/worldState';
 import { Stars, WorldArt } from './Bits';
 import { Icon, Landmark } from './art/Art';
-import { SneakPeek, WORLD_PHOTOS, sceneUrl } from './SceneScreens';
+import { FaithVillageMap, SneakPeek, WORLD_PHOTOS, sceneUrl } from './SceneScreens';
 
 const TYPE_LABEL = { 'quick-tap': 'Quick Tap', 'match-pair': 'Match the Pair', sort: 'Sort into Groups' } as const;
 
@@ -38,6 +38,9 @@ export default function WorldScreen({ worldId, progress, onBack, onPlay }: Props
         ['--world-ink' as string]: world.palette.ink,
       }}
     >
+      {world.id === 'faith-village' ? (
+        <FaithVillageMap levels={levels} progress={progress} onPlay={onPlay} />
+      ) : (
       <div
         className={`world-scene${photo ? ' has-photo' : ''}`}
         aria-hidden="true"
@@ -48,6 +51,7 @@ export default function WorldScreen({ worldId, progress, onBack, onPlay }: Props
         <span className="world-cloud two" />
         <div className="world-landmark"><Landmark icon={world.icon} accent={world.palette.accent} ground={world.palette.ground} /></div>
       </div>
+      )}
       <section className="world-sheet" aria-labelledby="world-title">
         <button type="button" className="round-button world-close" onClick={onBack} aria-label="Back to map">
           <Icon name="close" size={23} />

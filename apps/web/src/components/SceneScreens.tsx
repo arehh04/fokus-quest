@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import type { JourneyId } from '@fokus-quest/shared/types';
+import type { JourneyId, LevelDef, Progress } from '@fokus-quest/shared/types';
+import { isLevelUnlocked } from '@fokus-quest/shared/progress';
+import { LEVELS } from '@fokus-quest/shared/data/content';
 import { JOURNEYS } from '@fokus-quest/shared/data/worlds';
 
 /**
@@ -216,4 +218,74 @@ export function SneakPeek({ worldId }: { worldId: string }) {
 /** Two adventurers celebrating. Cropped so drawn numbers and stars never show. */
 export function CelebrateBanner() {
   return <div className="celebrate-banner" style={{ backgroundImage: `url(${sceneUrl('scenes/celebrate.jpg')})` }} aria-hidden="true" />;
+}
+
+/* ---------- Faith Village: the illustrated map with the five level stones ---------- */
+
+/**
+ * The village artwork is cropped to the band between its drawn HUD (top 11%) and its
+ * drawn menu bar (bottom 14%), so only the village shows. Each stone gets a real
+ * token that shows the player's true state and covers the drawn lock or star.
+ */
+const CROP_TOP = 11; // percent of the 1280 px artwork hidden at the top
+const CROP_BAND = 75; // percent of the artwork height that stays visible
+
+/** Stone centres in percent of the full 720x1280 artwork, level 1 to 5. */
+const STONES: [x: number, y: number][] = [
+  [38.6, 80.8],
+  [57.6, 72.6],
+  [86.1, 63.6],
+  [70.1, 54.4],
+  [32.0, 49.8],
+];
+
+function bandTop(yPercent: number): string {
+  return `${((yPercent - CROP_TOP) / CROP_BAND) * 100}%`;
+}
+
+export function FaithVillageMap({
+  levels,
+  progress,
+  onPlay,
+}: {
+  levels: LevelDef[];
+  progress: Progress;
+  onPlay: (levelId: string) => void;
+}) {
+  const next = levels.find((l) => isLevelUnlocked(progress, l, LEVELS) && !progress.completed.includes(l.id));
+  return (
+    <div className="world-photo-map" role="group" aria-label="Faith Village map">
+      <img src={sceneUrl('scenes/prayer-garden.jpg')} alt="" draggable={false} />
+      {levels.map((level, i) => {
+        const [x, y] = STONES[i] ?? STONES[STONES.length - 1];
+        const unlocked = isLevelUnlocked(progress, level, LEVELS);
+        const done = progress.completed.includes(level.id);
+        const stars = progress.stars[level.id] ?? 0;
+        const state = done ? 'done' : next?.id === level.id ? 'next' : unlocked ? 'open' : 'locked';
+        const status = done ? `Completed, ${stars} of 3 stars` : unlocked ? 'Ready to play' : 'Locked. Finish the previous level first';
+        return (
+          <button
+            key={level.id}
+            type="button"
+            className={`stone-token s-${state}`}
+            style={{ left: `${x}%`, top: bandTop(y) }}
+            disabled={!unlocked}
+            aria-label={`Level ${level.order}: ${level.title}. ${status}`}
+            onClick={() => onPlay(level.id)}
+          >
+            <span className="stone-face">{level.order}</span>
+            {state === 'locked' && <span className="stone-lock" aria-hidden="true" />}
+            {done && (
+              <span className="stone-stars" aria-hidden="true">
+                {[0, 1, 2].map((n) => (
+                  <i key={n} className={n < stars ? 'on' : ''} />
+                ))}
+              </span>
+            )}
+            {state === 'next' && <span className="stone-go" aria-hidden="true">Play</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
