@@ -4,7 +4,7 @@ import { isLevelUnlocked, levelStars } from '@fokus-quest/shared/progress';
 import { LEVELS } from '@fokus-quest/shared/data/content';
 import { worldById } from '@fokus-quest/shared/data/worlds';
 import { worldInfo } from '@fokus-quest/shared/worldState';
-import { Stars, WorldArt } from './Bits';
+import { PendingBadge, Stars, WorldArt } from './Bits';
 import { Icon, Landmark } from './art/Art';
 import { FaithVillageMap, SneakPeek, WORLD_PHOTOS, sceneUrl } from './SceneScreens';
 
@@ -86,6 +86,7 @@ export default function WorldScreen({ worldId, progress, onBack, onPlay }: Props
               </section>
             )}
             <h2 className="level-list-title">World levels</h2>
+            <PendingBadge />
             <ol className="level-list">
               {levels.map((level) => {
                 const unlocked = isLevelUnlocked(progress, level, LEVELS);

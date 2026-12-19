@@ -168,10 +168,12 @@ describe('player journey', () => {
     expect(screen.getByText(/Something is stirring in the mist/)).toBeTruthy();
     click(btn('Back to map'));
 
-    expect(screen.getByRole('dialog', { name: /A new region appears/ })).toBeTruthy();
-    expect(screen.getByText('Prayer Garden', { selector: 'strong' })).toBeTruthy();
-    click(btn('Skip and continue'));
+    // The reveal happens on the map itself (no full-screen dialog) and can be skipped.
     expect(screen.queryByRole('dialog', { name: /A new region appears/ })).toBeNull();
+    expect(screen.getByRole('status', { name: '' }).textContent).toMatch(/A new region appears.*Prayer Garden/);
+    expect(document.querySelector('.photo-mist.parting')).toBeTruthy();
+    click(btn('Skip'));
+    expect(document.querySelector('.map-reveal')).toBeNull();
     expect(screen.getByRole('button', { name: 'Prayer Garden. Preview' })).toBeTruthy();
 
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!);

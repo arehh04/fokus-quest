@@ -146,19 +146,19 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
 
 - [~] 9. Checkpoint: owner runs `npm test` and an offline test (stop the API, play a level, restart, confirm sync) and reports results
 
-- [ ] 10. Visual experience (CP7)
-  - [~] 10.1 Build the animated Pipit companion component
+- [x] 10. Visual experience (CP7)
+  - [x] 10.1 Build the animated Pipit companion component
     - SVG with four moods, speech bubble, speak control (tap only, sound setting, text-only fallback, English only)
     - _Requirements: 1.3, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5_
-  - [~] 10.2 Implement the on-map cloud reveal and Pipit flight to the next quest
+  - [x] 10.2 Implement the on-map cloud reveal and Pipit flight to the next quest
     - _Requirements: 16.3, 16.4, 16.6_
-  - [~] 10.3 Build the read-only Learning Report page
+  - [x] 10.3 Build the read-only Learning Report page
     - Route by report token, fixed facts layout, AI or template intro, the required assessment statement, no player ID in the URL
     - _Requirements: 5.3, 5.4, 7.3, 7.5_
-  - [~] 10.4 Complete the world map, HUD, navigation and gameplay visual pass
+  - [x] 10.4 Complete the world map, HUD, navigation and gameplay visual pass
     - Eleven distinct worlds and states, HUD, bottom navigation, three mini-games, pending-review labels, no dead controls
     - _Requirements: 16.1, 16.2, 16.5, 17.1, 17.2, 17.3, 17.4, 17.5_
-  - [~] 10.5 Responsive pass at 390, 820 and 1280 pixels
+  - [x] 10.5 Responsive pass at 390, 820 and 1280 pixels
     - _Requirements: 18.1, 18.2, 18.3_
 
 - [ ] 11. Integration (CP8)

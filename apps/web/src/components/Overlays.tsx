@@ -1,37 +1,5 @@
-import type { Progress, SessionStats, World } from '@fokus-quest/shared/types';
+import type { Progress, SessionStats } from '@fokus-quest/shared/types';
 import { sessionSummaryLines } from '@fokus-quest/shared/agents/coachAgent';
-
-export function CloudReveal({
-  world,
-  reducedMotion,
-  onDone,
-}: {
-  world: World;
-  reducedMotion: boolean;
-  onDone: () => void;
-}) {
-  return (
-    <div
-      className={`reveal${reducedMotion ? ' still' : ''}`}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="reveal-title"
-    >
-      <div className="cloud cloud-left" aria-hidden="true" />
-      <div className="cloud cloud-right" aria-hidden="true" />
-      <div className="reveal-card">
-        <h2 id="reveal-title">A new region appears!</h2>
-        <p>
-          The mist clears to show <strong>{world.name}</strong>: {world.topics}.
-        </p>
-        <p className="note">It is a preview in this demo.</p>
-        <button type="button" className="btn primary" onClick={onDone}>
-          {reducedMotion ? 'Continue' : 'Skip and continue'}
-        </button>
-      </div>
-    </div>
-  );
-}
 
 export function SettingsPanel({
   progress,

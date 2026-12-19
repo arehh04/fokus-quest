@@ -7,7 +7,7 @@ import { nextQuest } from '@fokus-quest/shared/worldState';
 import MapScreen from './components/MapScreen';
 import WorldScreen from './components/WorldScreen';
 import LevelFlow from './components/LevelFlow';
-import { CloudReveal, SettingsPanel, SummaryPanel } from './components/Overlays';
+import { SettingsPanel, SummaryPanel } from './components/Overlays';
 import Hud from './components/Hud';
 import BottomNav, { type ShellTab } from './components/BottomNav';
 import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/ShellScreens';
@@ -66,6 +66,8 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
     setProgress(out.progress);
     setSession((s) => ({ ...s, levelsCompleted: s.levelsCompleted + 1 }));
   }
+
+  const clearReveal = useCallback(() => setProgress((p) => ({ ...p, pendingReveal: null })), []);
 
   function changeSettings(partial: Partial<Progress['settings']>) {
     setProgress((p) => ({ ...p, settings: { ...p.settings, ...partial } }));
@@ -129,6 +131,8 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           progress={progress}
           journey={journey}
           justRevealed={pendingWorld?.id ?? null}
+          reducedMotion={reducedMotion}
+          onRevealDone={clearReveal}
           onChooseJourney={chooseJourney}
           onOpenWorld={(worldId) => setScreen({ name: 'world', worldId })}
           onPlay={(levelId) => setScreen({ name: 'level', levelId, key: Date.now() })}
@@ -178,13 +182,6 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
         />
       )}
 
-      {screen.name === 'map' && activeTab === 'map' && pendingWorld && (
-        <CloudReveal
-          world={pendingWorld}
-          reducedMotion={reducedMotion}
-          onDone={() => setProgress((p) => ({ ...p, pendingReveal: null }))}
-        />
-      )}
       {showSettings && (
         <SettingsPanel
           progress={progress}

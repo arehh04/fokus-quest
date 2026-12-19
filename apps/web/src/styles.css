@@ -2075,3 +2075,110 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 .sync-status::before { content: '\25CF'; margin-right: 6px; color: #d99a2b; }
 .sync-status[data-status='saved_server']::before { color: #2f9e5b; }
 .sync-status[data-status='rejected']::before { color: #c0392b; }
+
+/* Pipit: moods, speech bubble and the tap-to-hear control. */
+.pipit-row .coach { padding-right: 52px; }
+.pipit-speak {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 10px -48px;
+  border: 3px solid var(--wood, #9a6440);
+  border-radius: 50%;
+  background: #fffaf0;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.pipit-speak:disabled { opacity: 0.45; cursor: not-allowed; }
+.pipit-speak:focus-visible { outline: 3px solid #3b2d5e; outline-offset: 2px; }
+.pipit-body { transform-origin: 50% 90%; }
+.pipit-cheer .pipit-body { animation: pipit-hop 0.9s ease-in-out infinite; }
+.pipit-proud .pipit-body { animation: pipit-puff 2.4s ease-in-out infinite; }
+.pipit-calm .pipit-body { animation: pipit-breathe 3.6s ease-in-out infinite; }
+.pipit-gentle .pipit-body { animation: pipit-sway 3.2s ease-in-out infinite; }
+@keyframes pipit-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes pipit-puff { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes pipit-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02, 0.99); } }
+@keyframes pipit-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.app[data-reduced='true'] .pipit-body { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pipit-body { animation: none; } }
+
+/* On-map cloud reveal (Req 16.3): the mist over the new world parts, then the label pops in. */
+.photo-mist.parting i { animation: mist-part 2.4s ease-in forwards; }
+.photo-mist.parting i:nth-child(2) { animation-name: mist-part-b; }
+@keyframes mist-part { to { transform: translateX(-70%) scale(1.5); opacity: 0; } }
+@keyframes mist-part-b { to { transform: translateX(70%) scale(1.5); opacity: 0; } }
+.map-reveal {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 3%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 3px solid var(--outline, #3b2d5e);
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
+}
+.map-reveal p { margin: 0; flex: 1; }
+.map-reveal .btn { min-width: 44px; min-height: 44px; }
+
+/* Pipit flies to the next quest (Req 16.4). */
+.map-pipit {
+  position: absolute;
+  z-index: 5;
+  width: 54px;
+  height: 54px;
+  /* Beside the label, so the world name and Play chip stay readable. */
+  transform: translate(calc(-50% - 58px), -70%);
+  pointer-events: none;
+  transition: left 1.8s cubic-bezier(0.45, 0, 0.25, 1), top 1.8s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.map-pipit:not(.landed) { animation: pipit-flap 0.35s ease-in-out infinite alternate; }
+.map-pipit-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: max-content;
+  max-width: 150px;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border: 2px solid var(--outline, #3b2d5e);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  animation: bubble-in 0.4s ease-out both;
+}
+@keyframes pipit-flap { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes bubble-in { from { opacity: 0; transform: translateX(-50%) scale(0.8); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+.app[data-reduced='true'] .map-pipit { transition: none; animation: none; }
+.app[data-reduced='true'] .photo-mist.parting i { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .map-pipit { transition: none; animation: none; }
+  .photo-mist.parting i { animation: none; opacity: 0; }
+}
+
+/* Learning report page (read-only). */
+.report-page { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; color: var(--ink-brown, #3b2d5e); }
+.report h1 { margin: 0 0 8px; }
+.report h2 { margin: 18px 0 6px; font-size: 1.05rem; }
+.report-intro { font-size: 1.05rem; line-height: 1.5; margin: 0 0 4px; }
+.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.report-stat { padding: 10px 12px; border: 3px solid var(--outline, #3b2d5e); border-radius: 16px; background: #fffaf0; }
+.report-stat dt { font-size: 0.78rem; color: var(--soft-ink, #6b5e8a); }
+.report-stat dd { margin: 4px 0 0; font-size: 1.15rem; font-weight: 700; }
+.report-list ul { margin: 0; padding-left: 20px; }
+.report-disclaimer { margin-top: 22px; padding: 10px 12px; border-radius: 12px; background: #fff8e1; font-size: 0.85rem; }
+
+/* Touch targets (Req 18.2): never smaller than 32 px, whatever the container width. */
+.photo-map .photo-node { min-height: 34px; }
+.stone-token { width: max(15cqw, 44px); height: max(9.5cqw, 32px); }

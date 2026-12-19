@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { chooseLine } from '@fokus-quest/shared/agents/companion';
 import type { JourneyId, Progress, World } from '@fokus-quest/shared/types';
 import { WORLDS } from '@fokus-quest/shared/data/worlds';
 import { worldDisplay } from '@fokus-quest/shared/progress';
@@ -6,6 +7,7 @@ import { worldInfo, type WorldState } from '@fokus-quest/shared/worldState';
 import { Icon } from './art/Art';
 import { sceneUrl } from './SceneScreens';
 import Ambient from './art/Ambient';
+import { PipitBird } from './Pipit';
 
 /**
  * The illustrated "learning adventure" artwork as the journey map.
@@ -42,20 +44,49 @@ interface Props {
   progress: Progress;
   questWorldId?: string;
   justRevealed: string | null;
+  reducedMotion?: boolean;
+  /** Called when the mist has parted (or the player skipped). The caller then clears the pending reveal. */
+  onRevealDone?: () => void;
   onOpenWorld: (worldId: string) => void;
 }
 
-export default function PhotoJourneyMap({ journey, progress, questWorldId, justRevealed, onOpenWorld }: Props) {
+/** How long the mist takes to part. */
+export const REVEAL_MS = 2600;
+
+export default function PhotoJourneyMap({
+  journey,
+  progress,
+  questWorldId,
+  justRevealed,
+  reducedMotion = false,
+  onRevealDone,
+  onOpenWorld,
+}: Props) {
   const worlds = WORLDS.filter((w) => w.journey === journey);
   const mirror = journey === 'B';
   const x = (v: number) => `${mirror ? 100 - v : v}%`;
+  const spotOf = (i: number) => SPOTS[JOURNEY_SPOTS[journey][i] ?? i] ?? SPOTS[0]!;
+
+  const revealing = worlds.find((w) => w.id === justRevealed);
+  // Reduced motion shows the final state at once. Otherwise the mist parts, then the label pops in.
+  useEffect(() => {
+    if (!revealing || !onRevealDone) return;
+    if (reducedMotion) {
+      onRevealDone();
+      return;
+    }
+    const t = window.setTimeout(onRevealDone, REVEAL_MS);
+    return () => window.clearTimeout(t);
+  }, [revealing, reducedMotion, onRevealDone]);
+
+  const questIndex = worlds.findIndex((w) => w.id === questWorldId);
 
   return (
     <div className={`photo-map j-${journey}`} role="group" aria-label={`${journey === 'A' ? 'Islamic Studies' : 'Quran Reading'} map`}>
       <img src={sceneUrl('scenes/adventure-map.jpg')} alt="" draggable={false} />
       <Ambient kind="map" />
       {worlds.map((w: World, i) => {
-        const spot = SPOTS[JOURNEY_SPOTS[journey][i] ?? i] ?? SPOTS[0];
+        const spot = spotOf(i);
         const info = worldInfo(w, progress);
         const display = worldDisplay(w, progress);
         const quest = questWorldId === w.id;
@@ -63,7 +94,7 @@ export default function PhotoJourneyMap({ journey, progress, questWorldId, justR
         return (
           <div key={w.id} className="photo-spot">
             {info.state === 'locked' && (
-              <span className="photo-mist" style={{ left: x(spot.art[0]), top: inBand(spot.art[1]) }} aria-hidden="true">
+              <span className={`photo-mist${justRevealed === w.id && !reducedMotion ? ' parting' : ''}`} style={{ left: x(spot.art[0]), top: inBand(spot.art[1]) }} aria-hidden="true">
                 <i />
                 <i />
               </span>
@@ -94,6 +125,67 @@ export default function PhotoJourneyMap({ journey, progress, questWorldId, justR
           </div>
         );
       })}
+      {questIndex >= 0 && (
+        <PipitFlight
+          from={questIndex > 0 ? spotOf(questIndex - 1).label : [50, BAND_TOP + BAND_HEIGHT]}
+          to={spotOf(questIndex).label}
+          mirror={mirror}
+          reducedMotion={reducedMotion}
+          worldName={worlds[questIndex]!.name}
+          // A new target (after a level) makes Pipit fly again.
+          key={`${journey}:${questWorldId}`}
+        />
+      )}
+      {revealing && (
+        <div className="map-reveal" role="status">
+          <p>
+            <strong>A new region appears!</strong> The mist clears to show {revealing.name}: {revealing.topics}. It is a
+            preview in this demo.
+          </p>
+          <button type="button" className="btn ghost" onClick={onRevealDone}>
+            Skip
+          </button>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** Pipit flies from the previous location to the next quest, then lands with a speech bubble (Req 16.4, 16.6). */
+function PipitFlight({
+  from,
+  to,
+  mirror,
+  reducedMotion,
+  worldName,
+}: {
+  from: [number, number];
+  to: [number, number];
+  mirror: boolean;
+  reducedMotion: boolean;
+  worldName: string;
+}) {
+  const [landed, setLanded] = useState(reducedMotion);
+  useEffect(() => {
+    if (reducedMotion) {
+      setLanded(true);
+      return;
+    }
+    // One frame at the start position, so the browser has something to animate from.
+    const id = window.requestAnimationFrame(() => setLanded(true));
+    return () => window.cancelAnimationFrame(id);
+  }, [reducedMotion]);
+
+  const at = landed ? to : from;
+  const line = chooseLine({ event: 'level_intro', facts: {}, locale: 'en' }, undefined, worldName.length);
+  const style = {
+    left: `${mirror ? 100 - at[0] : at[0]}%`,
+    top: inBand(at[1]),
+  } as CSSProperties;
+  return (
+    <span className={`map-pipit${landed ? ' landed' : ''}`} style={style} data-landing={landed ? 'true' : 'false'}>
+      <PipitBird mood="cheer" size={54} />
+      {landed && <span className="map-pipit-bubble" role="note">{line.text}</span>}
+    </span>
   );
 }

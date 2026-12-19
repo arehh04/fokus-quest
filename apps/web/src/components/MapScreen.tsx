@@ -150,12 +150,23 @@ interface Props {
   progress: Progress;
   journey: JourneyId | null;
   justRevealed: string | null;
+  reducedMotion?: boolean;
+  onRevealDone?: () => void;
   onChooseJourney: (j: JourneyId) => void;
   onOpenWorld: (worldId: string) => void;
   onPlay: (levelId: string) => void;
 }
 
-export default function MapScreen({ progress, journey, justRevealed, onChooseJourney, onOpenWorld, onPlay }: Props) {
+export default function MapScreen({
+  progress,
+  journey,
+  justRevealed,
+  reducedMotion,
+  onRevealDone,
+  onChooseJourney,
+  onOpenWorld,
+  onPlay,
+}: Props) {
   if (!journey) {
     return <JourneyScene onChoose={onChooseJourney} />;
   }
@@ -256,6 +267,8 @@ export default function MapScreen({ progress, journey, justRevealed, onChooseJou
           progress={progress}
           questWorldId={questWorld?.id}
           justRevealed={justRevealed}
+          {...(reducedMotion !== undefined ? { reducedMotion } : {})}
+          {...(onRevealDone ? { onRevealDone } : {})}
           onOpenWorld={onOpenWorld}
         />
       ) : (

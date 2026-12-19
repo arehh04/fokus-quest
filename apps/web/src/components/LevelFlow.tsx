@@ -20,7 +20,8 @@ import QuickTap from './games/QuickTap';
 import MatchPair from './games/MatchPair';
 import SortGroups from './games/SortGroups';
 import { PendingBadge } from './Bits';
-import { Guide, Icon } from './art/Art';
+import { Icon } from './art/Art';
+import Pipit from './Pipit';
 import { BreakOfferScene, LevelCompleteScene, RestScene, sceneUrl } from './SceneScreens';
 import { celebrate, feelAnswer } from '../lib/feedback';
 import { rewordCoachLine } from '../lib/coachLLM';
@@ -240,10 +241,11 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       )}
 
       {stage !== 'progress' && !quizStage && (
-        <div className="guide-row">
-          <span className="guide-character" aria-hidden="true"><Guide size={76} /></span>
-          <p className="coach" aria-live="polite">{shownCoach || STAGE_GUIDE[stage]}</p>
-        </div>
+        <Pipit
+          mood={shownCoach ? (state.coach?.line.mood ?? 'calm') : 'calm'}
+          text={shownCoach || STAGE_GUIDE[stage]}
+          soundOn={soundOn}
+        />
       )}
       {state.nudge && !quizStage && (
         <div className="banner" role="status">
