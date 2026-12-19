@@ -6,6 +6,12 @@ import { openOfflineStore, type OfflineStore } from './store';
 export interface OfflineRuntime {
   store: OfflineStore;
   engine: SyncEngine;
+  /** The anonymous server player, once created. */
+  playerId(): Promise<string | undefined>;
+  /** Fetches the confirmed snapshot and caches it. Best effort, never throws. */
+  refreshSnapshot(): Promise<void>;
+  /** Player reset: erases the server player and every local queue. Local data is erased even if the server is unreachable. */
+  erase(): Promise<void>;
 }
 
 let runtime: Promise<OfflineRuntime | null> | undefined;
@@ -40,7 +46,28 @@ export function getOfflineRuntime(): Promise<OfflineRuntime | null> {
           await store.setMeta('legacyImported', true);
         }
       }
-      return { store, engine };
+      const knownPlayer = () => store.getMeta<string>('playerId');
+      const refreshSnapshot = async () => {
+        try {
+          const pid = await knownPlayer();
+          if (pid) await store.saveSnapshot(await transport.getProgress(pid));
+        } catch {
+          // Offline: the cached snapshot (if any) stays.
+        }
+      };
+      void refreshSnapshot();
+      return {
+        store,
+        engine,
+        playerId: knownPlayer,
+        refreshSnapshot,
+        async erase() {
+          const pid = await knownPlayer();
+          await store.clear();
+          await engine.refresh();
+          if (pid) await transport.deletePlayer(pid).catch(() => {});
+        },
+      };
     } catch {
       return null;
     }

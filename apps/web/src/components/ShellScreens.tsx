@@ -57,10 +57,13 @@ interface ProfileProps {
   onSettings: () => void;
   onSummary: () => void;
   onReset: () => void;
+  /** Present only when the server is reachable for reports. */
+  onReport?: () => void;
+  report?: 'idle' | 'busy' | 'error' | { link: string };
   onHome: () => void;
 }
 
-export function ProfileScreen({ progress, session, onAvatar, onSettings, onSummary, onReset, onHome }: ProfileProps) {
+export function ProfileScreen({ progress, session, onAvatar, onSettings, onSummary, onReset, onReport, report, onHome }: ProfileProps) {
   const name = AVATARS[progress.settings.avatar]?.name ?? 'Explorer';
   return (
     <main className="destination-screen photo-destination profile-screen">
@@ -113,6 +116,19 @@ export function ProfileScreen({ progress, session, onAvatar, onSettings, onSumma
             <strong>{session.breaks}</strong>
           </div>
         </div>
+        {onReport && (
+          <div className="report-card">
+            <button type="button" className="btn" onClick={onReport} disabled={report === 'busy'}>
+              {report === 'busy' ? 'Creating report' : 'Learning report for a grown-up'}
+            </button>
+            {report === 'error' && <p role="alert">The report could not be created. It needs a connection to the server.</p>}
+            {typeof report === 'object' && (
+              <p role="status">
+                Share this link: <a href={report.link}>{report.link}</a>
+              </p>
+            )}
+          </div>
+        )}
         <div className="profile-actions">
           <button type="button" className="btn" onClick={onSummary}>
             Session summary

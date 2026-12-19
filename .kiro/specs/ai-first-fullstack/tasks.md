@@ -161,12 +161,12 @@ The assistant's shell cannot currently run `npm`, `node`, `git` or `docker`. Eac
   - [x] 10.5 Responsive pass at 390, 820 and 1280 pixels
     - _Requirements: 18.1, 18.2, 18.3_
 
-- [ ] 11. Integration (CP8)
-  - [~] 11.1 Connect the orchestrator to the API: companion wording, quest plans, report creation
+- [x] 11. Integration (CP8)
+  - [x] 11.1 Connect the orchestrator to the API: companion wording, quest plans, report creation
     - _Requirements: 1.4, 4.1, 6.2_
-  - [~] 11.2 Connect progress to the server snapshot with offline fallback
+  - [x] 11.2 Connect progress to the server snapshot with offline fallback
     - _Requirements: 11.1, 12.3_
-  - [ ]* 11.3 Write web integration tests with MSW
+  - [x]* 11.3 Write web integration tests with MSW
     - Director swap at round boundaries, sync states, report page, AI disabled and enabled paths
     - _Requirements: 4.4, 13.1 to 13.5, 7.3_
 

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { LEVELS } from './data/content';
 import { WORLDS } from './data/worlds';
+import type { Progress } from './types';
 
 /** Pure rules shared by the sync engine, the API and their tests. */
 
@@ -179,4 +180,53 @@ export function snapshotMatchesLegacy(snapshot: ServerSnapshot, payload: LegacyP
     if (!w || w.state === 'hidden') return false;
   }
   return true;
+}
+
+// ---------------------------------------------------------------------------
+// Server snapshot into local progress (Req 11.1, 12.3)
+// ---------------------------------------------------------------------------
+
+/**
+ * Folds the confirmed server snapshot into the local progress. It only ever adds: XP and stars take
+ * the larger value, completed and revealed levels and worlds are unioned. A stale or partial snapshot
+ * therefore cannot take anything away, and the game stays playable from local data when offline.
+ * Returns the same object when nothing changes.
+ */
+export function mergeServerSnapshot(local: Progress, snap: ServerSnapshot): Progress {
+  const levelIds = new Set(LEVELS.map((l) => l.id));
+  const stars = { ...local.stars };
+  const completed = new Set(local.completed);
+  let changed = false;
+
+  for (const l of snap.levels) {
+    if (!levelIds.has(l.levelId)) continue;
+    if (l.bestStars > (stars[l.levelId] ?? 0)) {
+      stars[l.levelId] = Math.min(3, l.bestStars);
+      changed = true;
+    }
+    if (l.completions > 0 && !completed.has(l.levelId)) {
+      completed.add(l.levelId);
+      changed = true;
+    }
+  }
+
+  const revealed = new Set(local.revealed);
+  for (const w of WORLDS) {
+    const s = snap.worlds.find((x) => x.worldId === w.id);
+    if (s && w.initial === 'clouded' && s.state !== 'hidden' && !revealed.has(w.id)) {
+      revealed.add(w.id);
+      changed = true;
+    }
+  }
+
+  const xp = Math.max(local.xp, snap.xpTotal);
+  if (xp !== local.xp) changed = true;
+  if (!changed) return local;
+  return {
+    ...local,
+    xp,
+    stars,
+    completed: LEVELS.map((l) => l.id).filter((id) => completed.has(id)),
+    revealed: [...revealed],
+  };
 }

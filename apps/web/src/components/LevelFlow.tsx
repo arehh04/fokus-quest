@@ -4,6 +4,7 @@ import { LEVELS } from '@fokus-quest/shared/data/content';
 import { WORLDS, worldById } from '@fokus-quest/shared/data/worlds';
 import { conceptsFor } from '@fokus-quest/shared/agents/contentAgent';
 import { initialFocusState } from '@fokus-quest/shared/agents/focusAgent';
+import type { CompanionEvent } from '@fokus-quest/shared/agents/companion';
 import { completeLevel, type Outcome } from '@fokus-quest/shared/progress';
 import {
   currentOptionCount,
@@ -13,6 +14,7 @@ import {
   missedItems,
   objectiveResult,
   reviewUsesMatch,
+  type CoachKind,
   type Stage,
 } from '@fokus-quest/shared/levelMachine';
 import { playTone } from '../lib/sound';
@@ -24,7 +26,22 @@ import { Icon } from './art/Art';
 import Pipit from './Pipit';
 import { BreakOfferScene, LevelCompleteScene, RestScene, sceneUrl } from './SceneScreens';
 import { celebrate, feelAnswer } from '../lib/feedback';
-import { rewordCoachLine } from '../lib/coachLLM';
+import { sessionIdentity, fetchQuestPlan, rewordCompanion } from '../lib/aiApi';
+import { answerDraft } from '../lib/events';
+import { recorder } from '../offline/record';
+import { sessionId } from '../offline/session';
+
+/** Version of the content pack the attempt was played on. */
+const CATALOG_VERSION = 1;
+
+const COMPANION_EVENT: Record<CoachKind, CompanionEvent> = {
+  nudge: 'adapted',
+  simplified: 'adapted',
+  break: 'break_offer',
+  resume: 'resume',
+  review: 'review_start',
+  levelComplete: 'level_complete',
+};
 
 const STAGES: { id: Stage; label: string }[] = [
   { id: 'discover', label: 'Discover' },
@@ -71,6 +88,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
   const [aiLine, setAiLine] = useState<{ base: string; text: string } | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
+  const attemptId = useRef(crypto.randomUUID());
   const committed = useRef(false);
   const sceneRef = useRef<HTMLDivElement>(null);
   const loggedAdaptations = useRef(0);
@@ -93,6 +111,13 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     const fresh = state.adaptations.slice(loggedAdaptations.current);
     if (fresh.length === 0) return;
     loggedAdaptations.current = state.adaptations.length;
+    for (const a of fresh) {
+      recorder.record({
+        sessionId: sessionId(),
+        type: 'adaptation',
+        payload: { attemptId: attemptId.current, kind: a.kind, signal: {}, reasonKey: a.kind },
+      });
+    }
     onSessionUpdate((s) => ({
       ...s,
       adaptations: [...s.adaptations, ...fresh.map((a) => ({ at: Date.now(), kind: a.kind, text: a.reason }))],
@@ -105,10 +130,37 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     if (!state.coach || state.coachSeq === seenCoachSeq.current) return;
     seenCoachSeq.current = state.coachSeq;
     const { kind, line } = state.coach;
-    void rewordCoachLine(kind, line.text).then((r) => {
-      if (r.source === 'llm') setAiLine({ base: line.text, text: r.text });
-    });
+    void sessionIdentity().then((ids) =>
+      rewordCompanion(line, COMPANION_EVENT[kind], ids).then((text) => {
+        if (text) setAiLine({ base: line.text, text });
+      }),
+    );
   }, [state.coach, state.coachSeq]);
+
+  // The attempt starts now. The AI round plan is requested during Discover and only used at the Play boundary.
+  useEffect(() => {
+    recorder.record({
+      sessionId: sessionId(),
+      type: 'attempt_started',
+      payload: { attemptId: attemptId.current, levelId: level.id, catalogVersion: CATALOG_VERSION },
+    });
+    let live = true;
+    void sessionIdentity().then((ids) =>
+      fetchQuestPlan({
+        levelId: level.id,
+        stage: 'play',
+        stats: Object.entries(state.stats).map(([itemId, v]) => ({ itemId, ...v })),
+        constraints: state.constraints,
+        ...ids,
+      }).then((plan) => {
+        if (live && plan) dispatch({ type: 'PLAN_ARRIVED', plan });
+      }),
+    );
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Idle check. Pauses are never penalised: they only make a hint or break available.
   useEffect(() => {
@@ -128,6 +180,18 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       onSessionUpdate((s) => ({ ...s, firstTryCorrect: s.firstTryCorrect + 1 }));
     }
     feelAnswer(correct);
+    recorder.record(
+      answerDraft({
+        sessionId: sessionId(),
+        attemptId: attemptId.current,
+        itemId: conceptId,
+        correct,
+        stage: stage === 'review' ? 'review' : 'play',
+        activityType: state.plan.activityType,
+        responseMs: Date.now() - state.questionStartAt,
+        levelItemIds: level.playConceptIds,
+      }),
+    );
     if (correct) {
       celebrate('small');
       playTone('good', soundOn);
@@ -139,6 +203,11 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
   function openBreak() {
     onSessionUpdate((s) => ({ ...s, breaks: s.breaks + 1 }));
+    recorder.record({
+      sessionId: sessionId(),
+      type: 'break_started',
+      payload: { attemptId: attemptId.current, trigger: 'player' },
+    });
     dispatch({ type: 'OPEN_BREAK', now: Date.now() });
   }
 
@@ -156,6 +225,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
     const out = completeLevel(progress, level, result, session.levelsCompleted, LEVELS, WORLDS);
     setOutcome(out);
     onCommit(out);
+    recorder.record({ sessionId: sessionId(), type: 'attempt_completed', payload: { attemptId: attemptId.current } });
     playTone('done', soundOn);
     celebrate('big');
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -368,7 +438,10 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       {breakView === 'rest' && (
         <RestScene
           resting={state.restingLonger}
-          onReady={() => dispatch({ type: 'RESUME', now: Date.now() })}
+          onReady={() => {
+            recorder.record({ sessionId: sessionId(), type: 'break_ended', payload: {} });
+            dispatch({ type: 'RESUME', now: Date.now() });
+          }}
           onKeepResting={() => dispatch({ type: 'KEEP_RESTING' })}
         />
       )}

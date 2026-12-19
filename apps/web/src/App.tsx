@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { JourneyId, Progress, SessionStats } from '@fokus-quest/shared/types';
 import { levelById } from '@fokus-quest/shared/agents/contentAgent';
 import { clearProgress, defaultProgress, loadProgress, saveProgress, type Outcome } from '@fokus-quest/shared/progress';
@@ -14,6 +14,12 @@ import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/Shell
 import { AdventurerScene, TitleScene, preloadScenes } from './components/SceneScreens';
 import Confetti from './components/Confetti';
 import SyncStatus from './components/SyncStatus';
+import { recorder } from './offline/record';
+import { getOfflineRuntime } from './offline/runtime';
+import { newSession as newSessionId, sessionId } from './offline/session';
+import { useServerProgress } from './offline/useServerProgress';
+import { createSessionReport } from './lib/aiApi';
+import { reportLink } from './lib/reportApi';
 
 type Intro = 'title' | 'adventurer' | null;
 
@@ -35,6 +41,14 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
   const [intro, setIntro] = useState<Intro>(skipIntro ? null : 'title');
 
   useEffect(() => saveProgress(progress), [progress]);
+  useServerProgress(setProgress);
+  const [report, setReport] = useState<'idle' | 'busy' | 'error' | { link: string }>('idle');
+
+  const [hasServer, setHasServer] = useState(false);
+  useEffect(() => {
+    recorder.record({ sessionId: sessionId(), type: 'session_started', payload: {} });
+    void getOfflineRuntime().then((rt) => setHasServer(!!rt));
+  }, []);
 
   // Load the scene pictures in the background so later screens never appear blank on phones.
   useEffect(() => {
@@ -67,13 +81,41 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
     setSession((s) => ({ ...s, levelsCompleted: s.levelsCompleted + 1 }));
   }
 
-  const clearReveal = useCallback(() => setProgress((p) => ({ ...p, pendingReveal: null })), []);
+  const pendingRef = useRef<string | null>(null);
+  pendingRef.current = progress.pendingReveal;
+  const clearReveal = useCallback(() => {
+    // Recorded outside the state updater, which React may run twice.
+    if (pendingRef.current) {
+      recorder.record({ sessionId: sessionId(), type: 'reveal_seen', payload: { worldId: pendingRef.current } });
+      pendingRef.current = null;
+    }
+    setProgress((p) => ({ ...p, pendingReveal: null }));
+  }, []);
 
   function changeSettings(partial: Partial<Progress['settings']>) {
+    recorder.record({ sessionId: sessionId(), type: 'settings_changed', payload: { settings: partial } });
     setProgress((p) => ({ ...p, settings: { ...p.settings, ...partial } }));
   }
 
+  /** Syncs what is queued, then asks the server for a report of this session and shows its link. */
+  async function makeReport() {
+    setReport('busy');
+    try {
+      const rt = await getOfflineRuntime();
+      await recorder.idle();
+      await rt?.engine.syncNow();
+      const token = rt ? await createSessionReport(sessionId()) : null;
+      setReport(token ? { link: reportLink(token) } : 'error');
+    } catch {
+      setReport('error');
+    }
+  }
+
   function resetAll() {
+    // Erase the server player and the local queue as well, then start a new session.
+    void getOfflineRuntime().then((rt) => rt?.erase());
+    newSessionId();
+    setReport('idle');
     clearProgress();
     setProgress(defaultProgress());
     setSession(newSession());
@@ -158,6 +200,8 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           onSettings={() => setShowSettings(true)}
           onSummary={() => setShowSummary(true)}
           onReset={confirmReset}
+          {...(hasServer ? { onReport: makeReport } : {})}
+          report={report}
           onHome={() => openTab('map')}
         />
       )}

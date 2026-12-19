@@ -6,6 +6,7 @@ import {
   canonicalJson,
   legacyPayloadHash,
   legacyPayloadSchema,
+  mergeServerSnapshot,
   sanitizeLegacyProgress,
   snapshotMatchesLegacy,
   syncStatus,
@@ -124,5 +125,40 @@ describe('Property 15: legacy import', () => {
     expect(snapshotMatchesLegacy({ ...snap, worlds: [{ ...snap.worlds[0]!, state: 'hidden' }] }, payload)).toBe(false);
     // More on the server than imported is fine: rewards never shrink.
     expect(snapshotMatchesLegacy({ ...snap, xpTotal: 500 }, payload)).toBe(true);
+  });
+});
+
+describe('mergeServerSnapshot (Req 11.1, 12.3)', () => {
+  const lv = LEVELS[0]!.id;
+  const lv2 = LEVELS[1]!.id;
+  const clouded = WORLDS.find((w) => w.initial === 'clouded')!.id;
+  const base = {
+    version: 1 as const,
+    xp: 30,
+    stars: { [lv]: 2 },
+    completed: [lv],
+    revealed: [],
+    pendingReveal: null,
+    settings: { reducedMotion: null, sound: false, avatar: 1 },
+  };
+  const snap = (over: Partial<ServerSnapshot> = {}): ServerSnapshot => ({ playerId: 'p', asOfSeq: 1, xpTotal: 0, levels: [], worlds: [], ...over });
+
+  it('adds what the server knows and keeps settings', () => {
+    const out = mergeServerSnapshot(base, snap({
+      xpTotal: 80,
+      levels: [
+        { levelId: lv, unlocked: true, bestStars: 3, completions: 2 },
+        { levelId: lv2, unlocked: true, bestStars: 1, completions: 1 },
+      ],
+      worlds: [{ worldId: clouded, state: 'preview', pendingReveal: true }],
+    }));
+    expect(out).toMatchObject({ xp: 80, stars: { [lv]: 3, [lv2]: 1 }, completed: [lv, lv2], revealed: [clouded], pendingReveal: null });
+    expect(out.settings).toEqual(base.settings);
+  });
+
+  it('never takes anything away and returns the same object when nothing changes', () => {
+    const behind = snap({ xpTotal: 5, levels: [{ levelId: lv, unlocked: true, bestStars: 1, completions: 0 }, { levelId: 'ghost', unlocked: true, bestStars: 3, completions: 1 }] });
+    expect(mergeServerSnapshot(base, behind)).toBe(base);
+    expect(mergeServerSnapshot(base, snap())).toBe(base);
   });
 });

@@ -1,4 +1,4 @@
-import type { LegacyImportResponse, LegacyPayload, SyncResponse } from '@fokus-quest/shared';
+import type { LegacyImportResponse, LegacyPayload, ServerSnapshot, SyncResponse } from '@fokus-quest/shared';
 import type { GameEvent } from '@fokus-quest/shared';
 import { HttpError, type SyncTransport } from './syncEngine';
 
@@ -27,6 +27,7 @@ async function request<T>(method: string, path: string, body?: unknown, fetchFn:
 export function createHttpTransport(fetchFn?: typeof fetch): SyncTransport & {
   importLegacy(playerId: string, payload: LegacyPayload, payloadHash: string): Promise<LegacyImportResponse>;
   deletePlayer(playerId: string): Promise<void>;
+  getProgress(playerId: string): Promise<ServerSnapshot>;
 } {
   return {
     async createPlayer() {
@@ -37,6 +38,9 @@ export function createHttpTransport(fetchFn?: typeof fetch): SyncTransport & {
     },
     importLegacy(playerId, payload, payloadHash) {
       return request<LegacyImportResponse>('POST', '/imports/legacy', { playerId, payload, payloadHash }, fetchFn);
+    },
+    getProgress(playerId) {
+      return request<ServerSnapshot>('GET', `/players/${playerId}/progress`, undefined, fetchFn);
     },
     async deletePlayer(playerId) {
       await request<void>('DELETE', `/players/${playerId}`, undefined, fetchFn);
