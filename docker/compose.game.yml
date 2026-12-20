@@ -1,0 +1,9 @@
+# Isolated game stack, used with: docker compose -f docker-compose.yml -f docker/compose.game.yml -p conf-game ...
+# The project name conf-game keeps containers, network and volume apart from the owner's `conf` stack (port 8080).
+name: conf-game
+
+services:
+  db:
+    # Published on loopback only, so apps/api/scripts/migration-check.sh can reach it. The base file publishes nothing.
+    ports:
+      - '127.0.0.1:${GAME_DB_PORT:-55432}:5432'

@@ -1,3 +1,5 @@
+import { BANNED_PREFIXES } from '@fokus-quest/shared/agents/safetyWords';
+
 // Safety rules for anything an LLM writes in Fokus Quest.
 // The LLM may only re-word an approved, generic encouragement sentence.
 // Anything that fails these checks is thrown away and the approved sentence is used instead.
@@ -18,13 +20,7 @@ const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFE
 
 // Religious, clinical and negative words. The LLM must never add religious content,
 // rulings or medical language, and must never sound negative about a child.
-const BANNED = [
-  'adhd', 'diagnos', 'disorder', 'deficit', 'symptom', 'therap', 'treat', 'medic', 'doctor', 'patient',
-  'distract', 'lazy', 'stupid', 'dumb', 'slow', 'wrong', 'fail', 'bad', 'punish', 'mistake', 'careless',
-  'allah', 'god', 'prophet', 'muhammad', 'quran', 'koran', 'surah', 'ayah', 'ayat', 'verse', 'hadith',
-  'sunnah', 'fatwa', 'ruling', 'haram', 'halal', 'sin', 'heaven', 'hell', 'jannah', 'angel', 'pray',
-  'worship', 'faith', 'holy', 'sacred', 'reward from', 'blessing', 'bless',
-];
+const BANNED = BANNED_PREFIXES;
 
 const MAX_BASE = 160;
 const MAX_OUT = 140;

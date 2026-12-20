@@ -1,4 +1,4 @@
-import { LEVELS } from '@fokus-quest/shared';
+import { activityTypeSchema, ALL_LEVELS } from '@fokus-quest/shared';
 import { z } from 'zod';
 import { withTransaction, type Queryable } from '../db';
 import { ApiError } from '../errors';
@@ -8,7 +8,7 @@ import { computeAttemptOutcome, type AnswerPayload, type AttemptOutcome } from '
 const answerPayloadSchema = z.object({
   itemId: z.string().min(1),
   stage: z.enum(['play', 'review']),
-  activityType: z.enum(['quick-tap', 'match-pair', 'sort']),
+  activityType: activityTypeSchema,
   chosenItemId: z.string().min(1).optional(),
   chosenGroupKey: z.string().min(1).optional(),
 });
@@ -59,7 +59,7 @@ export function applyAttemptCompleted(
     if (typeof levelId !== 'string') {
       throw new ApiError(400, 'VALIDATION_ERROR', 'attempt_completed has no matching attempt_started');
     }
-    const level = LEVELS.find((l) => l.id === levelId);
+    const level = ALL_LEVELS.find((l) => l.id === levelId);
     if (!level) throw new ApiError(400, 'VALIDATION_ERROR', `Unknown level: ${levelId}`);
 
     // Create the row if absent, then lock it so concurrent syncs serialise on this attempt.

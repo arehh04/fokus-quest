@@ -76,6 +76,24 @@ describe('POST /api/v1/ai/quest-plan', () => {
     expect(res.json.plan.source).toBe('deterministic');
   });
 
+  it('accepts a match-board plan for a board level', async () => {
+    const plan = { ...validPlan, activityType: 'match-board', itemIds: ['syahadah', 'solat', 'zakat'] };
+    const { app } = setup([{ raw: JSON.stringify(plan) }]);
+    const res = await post(app, body({ levelId: 'faith-village-6' }));
+    expect(res.status).toBe(200);
+    expect(res.json.source).toBe('llm');
+    expect(res.json.plan.activityType).toBe('match-board');
+  });
+
+  it('rejects a match-board plan for a legacy level and accepts the activity in constraints', async () => {
+    const plan = { ...validPlan, activityType: 'match-board' };
+    const { app } = setup([{ raw: JSON.stringify(plan) }]);
+    const res = await post(app, body({ constraints: { ...constraints, nextActivityType: 'match-board' } }));
+    expect(res.status).toBe(200);
+    expect(res.json.source).toBe('fallback');
+    expect(res.json.plan.source).toBe('deterministic');
+  });
+
   it('falls back on non-JSON output', async () => {
     const { app } = setup([{ raw: 'sure, here you go' }]);
     const res = await post(app, body());

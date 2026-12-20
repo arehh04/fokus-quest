@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
+import { activityTypeSchema } from '@fokus-quest/shared/schemas';
 import { levelById } from '@fokus-quest/shared/agents/contentAgent';
 import {
   directorInputFor,
@@ -22,7 +23,7 @@ const constraintsSchema = z.strictObject({
   hintsEnabled: z.boolean(),
   breakOffered: z.boolean(),
   maxItemsNextRound: z.number().int().min(1).max(50).optional(),
-  nextActivityType: z.enum(['quick-tap', 'match-pair', 'sort']).optional(),
+  nextActivityType: activityTypeSchema.optional(),
 });
 
 const statSchema = z.strictObject({

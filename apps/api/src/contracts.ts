@@ -9,7 +9,7 @@ export const catalogQuerySchema = z.object({ since: z.coerce.number().int().nonn
 
 export const createPlayerResponseSchema = z.object({ playerId: uuidSchema }).strict();
 
-const activity = z.enum(['quick_tap', 'match_pair', 'sort']);
+const activity = z.enum(['quick_tap', 'match_pair', 'sort', 'match_board']);
 const reviewStatus = z.enum(['pending_review', 'reviewed', 'rejected']);
 
 export const catalogResponseSchema = z

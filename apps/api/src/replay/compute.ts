@@ -3,7 +3,7 @@ import {
   defaultProgress,
   evaluateObjective,
   findConcept,
-  LEVELS,
+  ALL_LEVELS,
   WORLDS,
   type ActivityType,
   type AttemptEvidence,
@@ -64,13 +64,17 @@ export interface AttemptOutcome {
 
 const normaliseGroup = (g: string | undefined): string | undefined => g?.replace(/_/g, '-');
 
-/** Server-side grading. Quick Tap and Match the Pair compare ids. Sort compares the item's group. */
+/**
+ * Server-side grading. Quick Tap, Match the Pair and Match Board compare ids. Sort compares the item's group.
+ * Match Board grading reads only `chosenItemId`: the server does not replay the board.
+ */
 export function gradeAnswer(a: AnswerPayload): boolean {
   if (a.activityType === 'sort') {
     const expected = normaliseGroup(findConcept(a.itemId)?.group);
     const chosen = normaliseGroup(a.chosenGroupKey);
     return expected !== undefined && chosen !== undefined && chosen === expected;
   }
+  if (a.activityType === 'match-board') return a.chosenItemId !== undefined && a.chosenItemId === a.itemId;
   return a.chosenItemId !== undefined && a.chosenItemId === a.itemId;
 }
 
@@ -121,7 +125,7 @@ export function computeAttemptOutcome(input: AttemptInput): AttemptOutcome {
     level,
     { firstTryCorrect, total: evidence.items.length, objectiveMet: objective.met, neededReview },
     input.sessionLevelsCompletedBefore,
-    LEVELS,
+    ALL_LEVELS,
     WORLDS,
   );
 

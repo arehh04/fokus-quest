@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { BANNED_PREFIXES } from '@fokus-quest/shared/agents/safetyWords';
 import { checkBase, checkOutput } from './safety';
 
 describe('safety filter', () => {
@@ -27,5 +28,13 @@ describe('safety filter', () => {
     expect(checkBase('somethingElse', 'Hi')).toBeTruthy();
     expect(checkBase('correct', 'x'.repeat(200))).toBeTruthy();
     expect(checkBase('correct', 'Email me@example.com')).toBeTruthy();
+  });
+});
+
+describe('shared banned list', () => {
+  it('rejects text that contains any exported prefix', () => {
+    for (const word of BANNED_PREFIXES) {
+      expect(checkOutput(`Nice ${word}ing today!`).ok, word).toBe(false);
+    }
   });
 });

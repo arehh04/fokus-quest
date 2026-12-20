@@ -1,6 +1,6 @@
 // Pure row builder for the catalog seed. No database access here.
 // All text comes from packages/shared (content pack, worlds, companion catalog). Nothing is authored here.
-import { CONCEPTS, LEVELS } from '@fokus-quest/shared/data/content';
+import { ALL_LEVELS, CONCEPTS } from '@fokus-quest/shared/data/content';
 import { JOURNEYS, WORLDS } from '@fokus-quest/shared/data/worlds';
 import { companionCatalog } from '@fokus-quest/shared/agents/companion';
 import type { ActivityType } from '@fokus-quest/shared/types';
@@ -8,10 +8,11 @@ import type { ActivityType } from '@fokus-quest/shared/types';
 export const CATALOG_VERSION = 1;
 export const SOURCE_ID = 'intro-rukun-topic-list';
 
-const ACTIVITY: Record<ActivityType, 'quick_tap' | 'match_pair' | 'sort'> = {
+const ACTIVITY: Record<ActivityType, 'quick_tap' | 'match_pair' | 'sort' | 'match_board'> = {
   'quick-tap': 'quick_tap',
   'match-pair': 'match_pair',
   sort: 'sort',
+  'match-board': 'match_board',
 };
 
 export interface SeedRows {
@@ -36,7 +37,7 @@ export interface SeedRows {
     sort_order: number;
     title: string;
     objective_text: string;
-    activity_type: 'quick_tap' | 'match_pair' | 'sort';
+    activity_type: 'quick_tap' | 'match_pair' | 'sort' | 'match_board';
     min_items: number;
     max_items: number;
     no_review_star: boolean;
@@ -89,7 +90,7 @@ export function buildSeedRows(): SeedRows {
     map_y: w.y,
   }));
 
-  const levels = LEVELS.map((l) => ({
+  const levels = ALL_LEVELS.map((l) => ({
     id: l.id,
     world_id: l.worldId,
     sort_order: l.order,
@@ -114,7 +115,7 @@ export function buildSeedRows(): SeedRows {
   }));
 
   const levelItems: SeedRows['levelItems'] = [];
-  for (const l of LEVELS) {
+  for (const l of ALL_LEVELS) {
     l.discoverConceptIds.forEach((id, i) =>
       levelItems.push({ level_id: l.id, item_id: id, role: 'discover', position: i + 1 }),
     );

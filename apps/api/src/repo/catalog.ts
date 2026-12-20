@@ -34,7 +34,7 @@ export async function loadCatalog(q: Queryable, version: number): Promise<Catalo
       sort_order: number;
       title: string;
       objective_text: string;
-      activity_type: 'quick_tap' | 'match_pair' | 'sort';
+      activity_type: 'quick_tap' | 'match_pair' | 'sort' | 'match_board';
       min_items: number;
       max_items: number;
       no_review_star: boolean;

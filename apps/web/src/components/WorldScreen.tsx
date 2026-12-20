@@ -1,4 +1,4 @@
-import type { Progress } from '@fokus-quest/shared/types';
+import type { ActivityType, Progress } from '@fokus-quest/shared/types';
 import { levelsForWorld } from '@fokus-quest/shared/agents/contentAgent';
 import { isLevelUnlocked, levelStars } from '@fokus-quest/shared/progress';
 import { LEVELS } from '@fokus-quest/shared/data/content';
@@ -10,7 +10,12 @@ import SceneBackdrop from '../scenes/SceneBackdrop';
 import VillageTrail from '../screens/VillageTrail';
 import ConceptCards from '../screens/ConceptCards';
 
-const TYPE_LABEL = { 'quick-tap': 'Quick Tap', 'match-pair': 'Match the Pair', sort: 'Sort into Groups' } as const;
+const TYPE_LABEL: Record<ActivityType, string> = {
+  'quick-tap': 'Quick Tap',
+  'match-pair': 'Match the Pair',
+  sort: 'Sort into Groups',
+  'match-board': 'Match Board',
+};
 
 interface Props {
   worldId: string;
