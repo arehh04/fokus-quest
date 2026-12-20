@@ -43,3 +43,12 @@ Radix Dialog and motion bring in their own MIT-licensed dependencies (other `@ra
 | `eslint`, `typescript-eslint` | 9.39.5, 8.76.0 | MIT | https://github.com/eslint/eslint, https://github.com/typescript-eslint/typescript-eslint |
 | `prettier` | 3.10.3 | MIT | https://github.com/prettier/prettier |
 | `tsx` | 4.23.16 | MIT | https://github.com/privatenumber/tsx |
+
+## Godot game tooling (game/, not shipped from apps/web)
+
+| Component | Version | Licence | Source | Use |
+| --- | --- | --- | --- | --- |
+| Godot Engine and export templates | 4.8-stable | MIT | https://github.com/godotengine/godot | Game engine, exported into the web, Linux and Android builds |
+| GUT (Godot Unit Test), vendored in `game/addons/gut` | 9.7.1 | MIT | https://github.com/bitwes/Gut | Headless tests, excluded from exports |
+| Temurin OpenJDK | 17.0.21.1+2 | GPL-2.0 with Classpath Exception | https://adoptium.net | Build tool only (keytool, apksigner), installed in `.tools/` |
+| Android SDK (platform-tools, build-tools 36.1.0, platform 36, NDK 29.0.14206865, CMake 3.22.1, cmdline-tools) | as listed | Android SDK licence (accepted via `sdkmanager --licenses`) | https://developer.android.com/studio | Build tool only, installed in `.tools/`, not redistributed |
