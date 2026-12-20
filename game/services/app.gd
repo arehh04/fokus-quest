@@ -20,6 +20,8 @@ var pack: ContentPack = null
 var boot_issues: Array = []
 var progress: Dictionary = Progress.default_progress()
 var player_id: String = ""
+## False until the child (or a grown-up) has seen the first-run settings screen once. Kept in save.json under local.setupDone.
+var setup_done: bool = false
 var _started: bool = false
 
 
@@ -68,6 +70,7 @@ func _load_save() -> void:
 	player_id = data.get("playerId", "")
 	var local: Dictionary = data.get("local", {})
 	settings.load_from(progress["settings"], local)
+	setup_done = local.get("setupDone", false) == true
 	event_log.restore(save_store.load_queue(), int(local.get("seq", 0)), local.get("rejected", []))
 	sync.player_id = player_id
 	sync.refresh()
@@ -88,7 +91,7 @@ func save_now() -> void:
 	d["settings"] = settings.synced_values()
 	if not player_id.is_empty():
 		d["playerId"] = player_id
-	d["local"] = {"textSize": settings.text_size, "seq": event_log.seq, "rejected": event_log.rejected}
+	d["local"] = {"textSize": settings.text_size, "seq": event_log.seq, "rejected": event_log.rejected, "setupDone": setup_done}
 	save_store.save(d)
 	save_store.save_queue(event_log.queue)
 

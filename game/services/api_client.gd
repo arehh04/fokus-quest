@@ -60,6 +60,9 @@ func _send(method: int, path: String, body_text: String, timeout_override_s: flo
 
 
 func _http_transport(method: int, url: String, body_text: String, t: float) -> ApiResult:
+	# Native builds have no origin to resolve a relative path against; without a configured server the game plays offline.
+	if not OS.has_feature("web") and not url.begins_with("http"):
+		return ApiResult.failure("no server configured")
 	var req := HTTPRequest.new()
 	req.timeout = t
 	add_child(req)
