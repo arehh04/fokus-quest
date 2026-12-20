@@ -1,0 +1,209 @@
+[
+ {
+  "name": "invalid_swap_no_answer",
+  "rows": [
+   "0 1 2 3 4 0 1",
+   "2 3 4 0 1 2 3",
+   "4 0 1 2 3 4 0",
+   "1 2 3 4 0 1 2",
+   "3 4 0 1 2 3 4"
+  ],
+  "a": [
+   0,
+   0
+  ],
+  "b": [
+   1,
+   0
+  ],
+  "target": 0,
+  "specials": true,
+  "expect": {
+   "valid": false,
+   "answer": null
+  }
+ },
+ {
+  "name": "filler_only_no_answer",
+  "rows": [
+   "3 3 0 3 4 0 1",
+   "2 3 4 0 1 2 3",
+   "4 0 1 2 3 4 0",
+   "1 2 3 4 0 1 2",
+   "3 4 0 1 2 3 4"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   3,
+   0
+  ],
+  "target": 0,
+  "specials": true,
+  "expect": {
+   "valid": true,
+   "answer": null,
+   "score_delta": 30
+  }
+ },
+ {
+  "name": "target_with_larger_wrong_is_one_correct",
+  "rows": [
+   "0 0 1 3 4 0 1",
+   "1 1 0 1 4 2 3",
+   "4 0 1 2 3 4 0",
+   "1 2 3 4 0 1 2",
+   "3 4 0 1 2 3 4"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   2,
+   1
+  ],
+  "target": 0,
+  "specials": true,
+  "expect": {
+   "valid": true,
+   "answer": {
+    "correct": true,
+    "concept_kind": 0
+   }
+  }
+ },
+ {
+  "name": "wrong_is_largest_group",
+  "rows": [
+   "0 0 1 3 4 0 1",
+   "1 1 0 1 4 2 3",
+   "4 0 1 2 3 4 0",
+   "1 2 3 4 0 1 2",
+   "3 4 0 1 2 3 4"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   2,
+   1
+  ],
+  "target": 2,
+  "specials": true,
+  "expect": {
+   "valid": true,
+   "answer": {
+    "correct": false,
+    "concept_kind": 1
+   }
+  }
+ },
+ {
+  "name": "two_wrong_groups_tie_goes_to_earliest",
+  "rows": [
+   "0 0 1 3 4 0 1",
+   "1 1 0 3 4 2 3",
+   "4 0 1 2 3 4 0",
+   "1 2 3 4 0 1 2",
+   "3 4 0 1 2 3 4"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   2,
+   1
+  ],
+  "target": 2,
+  "specials": true,
+  "expect": {
+   "valid": true,
+   "answer": {
+    "correct": false,
+    "concept_kind": 0
+   }
+  }
+ },
+ {
+  "name": "cascade_never_answers",
+  "rows": [
+   "1 2 0 1 2",
+   "3 3 4 0 0",
+   "2 1 3 2 1"
+  ],
+  "a": [
+   2,
+   1
+  ],
+  "b": [
+   2,
+   2
+  ],
+  "target": 0,
+  "specials": false,
+  "expect": {
+   "valid": true,
+   "answer": null,
+   "first_wave_kind": 3,
+   "second_wave_kind": 0
+  }
+ },
+ {
+  "name": "special_swap_without_group_no_answer",
+  "rows": [
+   "0 1 2 3 4",
+   "2 3 4 0 1",
+   "4 0 0h 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   2,
+   2
+  ],
+  "b": [
+   2,
+   1
+  ],
+  "target": 0,
+  "specials": true,
+  "expect": {
+   "valid": true,
+   "answer": null,
+   "specials_fired": 1,
+   "first_delta": 70
+  }
+ },
+ {
+  "name": "group_containing_special_counts_for_its_kind",
+  "rows": [
+   "0 0 1 3 4 0 1",
+   "1 1 0p 3 4 2 3",
+   "4 0 1 2 3 4 0",
+   "1 2 3 4 0 1 2",
+   "3 4 0 1 2 3 4"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   2,
+   1
+  ],
+  "target": 0,
+  "specials": true,
+  "expect": {
+   "valid": true,
+   "answer": {
+    "correct": true,
+    "concept_kind": 0
+   }
+  }
+ }
+]

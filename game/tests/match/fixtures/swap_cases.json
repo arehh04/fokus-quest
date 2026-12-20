@@ -1,0 +1,222 @@
+[
+ {
+  "name": "valid_horizontal",
+  "rows": [
+   "0 0 2 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   3,
+   0
+  ],
+  "valid": true,
+  "reason": ""
+ },
+ {
+  "name": "valid_reversed_pair",
+  "rows": [
+   "0 0 2 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   3,
+   0
+  ],
+  "b": [
+   2,
+   0
+  ],
+  "valid": true,
+  "reason": ""
+ },
+ {
+  "name": "no_match",
+  "rows": [
+   "0 1 2 3 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   0,
+   0
+  ],
+  "b": [
+   1,
+   0
+  ],
+  "valid": false,
+  "reason": "no_match"
+ },
+ {
+  "name": "not_adjacent_diagonal",
+  "rows": [
+   "0 0 2 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   3,
+   1
+  ],
+  "valid": false,
+  "reason": "not_adjacent"
+ },
+ {
+  "name": "not_adjacent_far",
+  "rows": [
+   "0 0 2 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   0,
+   0
+  ],
+  "b": [
+   2,
+   0
+  ],
+  "valid": false,
+  "reason": "not_adjacent"
+ },
+ {
+  "name": "outside_board",
+  "rows": [
+   "0 0 2 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   4,
+   0
+  ],
+  "b": [
+   5,
+   0
+  ],
+  "valid": false,
+  "reason": "not_adjacent"
+ },
+ {
+  "name": "same_cell",
+  "rows": [
+   "0 0 2 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   1,
+   1
+  ],
+  "b": [
+   1,
+   1
+  ],
+  "valid": false,
+  "reason": "not_adjacent"
+ },
+ {
+  "name": "void_blocked",
+  "rows": [
+   "0 0 . 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   1,
+   0
+  ],
+  "b": [
+   2,
+   0
+  ],
+  "valid": false,
+  "reason": "blocked"
+ },
+ {
+  "name": "cloud_blocked",
+  "rows": [
+   "0 0 2* 0 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   3,
+   0
+  ],
+  "valid": false,
+  "reason": "blocked"
+ },
+ {
+  "name": "special_swap_valid_without_match",
+  "rows": [
+   "0h 1 2 3 4",
+   "2 3 4 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   0,
+   0
+  ],
+  "b": [
+   1,
+   0
+  ],
+  "valid": true,
+  "reason": ""
+ },
+ {
+  "name": "vertical_valid",
+  "rows": [
+   "0 0 2 3 4",
+   "2 3 0 0 1",
+   "4 0 1 2 3",
+   "1 2 3 4 0",
+   "3 4 0 1 2"
+  ],
+  "a": [
+   2,
+   0
+  ],
+  "b": [
+   2,
+   1
+  ],
+  "valid": true,
+  "reason": ""
+ }
+]
