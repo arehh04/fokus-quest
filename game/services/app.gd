@@ -82,6 +82,7 @@ func start() -> void:
 		return
 	_started = true
 	api.base_url = ApiClient.resolve_base_url(OS.get_environment("FOKUS_API_URL"), "", "", OS.is_debug_build())
+	api.web_origin = web.origin()
 	event_log.emit("session_started", {})
 	sync.sync_now()
 

@@ -38,6 +38,30 @@ func test_transport_seam_and_url_building() -> void:
 	assert_eq(seen[1][3], ApiClient.DEFAULT_TIMEOUT_S)
 
 
+## Regression (debug-log D-1): on web the base URL is empty and HTTPRequest failed with "Error parsing URL: '/api/v1/players'".
+func test_empty_base_url_on_web_uses_the_page_origin() -> void:
+	var api: ApiClient = autofree(ApiClient.new())
+	api.web_origin = "http://localhost:8090"
+	var seen: Array = []
+	api.transport = func(_m: int, url: String, _b: String, _t: float) -> ApiResult:
+		seen.append(url)
+		return ApiResult.make(true, 200, {})
+	await api.post("/api/v1/players", {})
+	assert_eq(seen[0], "http://localhost:8090/api/v1/players")
+	api.base_url = "https://q.example"
+	await api.post("/api/v1/players", {})
+	assert_eq(seen[1], "https://q.example/api/v1/players", "a configured base URL wins")
+
+
+## Regression (debug-log D-2): gzip responses were decoded twice in the browser and the sync never acknowledged.
+func test_requests_do_not_decode_gzip_a_second_time() -> void:
+	var api: ApiClient = autofree(ApiClient.new())
+	var req: HTTPRequest = api.make_request(3.0)
+	autofree(req)
+	assert_false(req.accept_gzip)
+	assert_eq(req.timeout, 3.0)
+
+
 func test_a_bad_transport_result_is_a_failure_not_an_error() -> void:
 	var api: ApiClient = autofree(ApiClient.new())
 	api.transport = func(_m: int, _u: String, _b: String, _t: float) -> Variant: return "nonsense"

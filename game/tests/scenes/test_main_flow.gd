@@ -45,3 +45,11 @@ func test_gate_and_report_screens_build() -> void:
 	m.show_gate()
 	m.show_report()
 	assert_not_null(m.screen)
+
+
+## Regression (debug-log D-3): the sync badge sat at a fixed y and covered the answer buttons in a 360x800 window.
+func test_sync_badge_is_anchored_to_the_bottom_of_the_window() -> void:
+	var m := _main()
+	assert_eq(m.sync_badge.anchor_top, 1.0)
+	assert_eq(m.sync_badge.anchor_bottom, 1.0)
+	assert_eq(m.sync_badge.anchor_left, 0.0)

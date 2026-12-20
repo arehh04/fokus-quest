@@ -13,6 +13,16 @@ These apply to the planned full stack in `docs/codebase-audit.md`. Where they di
 - Nebius (LLM-1) is optional and server side only. The key never reaches the browser. No identifiers or free text are sent. The LLM never produces Arabic, Quranic text, rulings, pronunciation or religious explanations. Output passes a safety filter or the approved catalog text is used. The Focus and Content Agents never use the LLM (LLM-2, PROPOSED).
 - Retention and deletion follow the privacy policy, which is still UNRESOLVED. Until then, `DELETE /players/:id` must remove all of a player's rows.
 
+## Godot game boundaries (planned migration, owner decision OD-12)
+
+These apply to the work in `game/`. `apps/web` stays the shipped app until the owner accepts the accessibility outcome (`game/docs/accessibility.md`).
+
+- The educational rules are unchanged: first-try evidence, deterministic rewards, no effect of response time on correctness or rewards, Focus Agent limits, Quest Director validation.
+- One answer in a match-board level is one valid swap whose first resolution wave contains a concept group. Invalid swaps, filler-only matches and cascades are not answers and never count towards the wrong-answer streak.
+- Trust boundary: the server validates the learning answer, the client enforces the board mechanics, the server does not replay the board. The game is not tamper-proof and makes no such claim.
+- No new Arabic script or religious text. New text (match-level titles, hub NPC lines) is non-religious, marked pending review, and needs owner sign-off.
+- Accessibility is a hard gate for retiring `apps/web`. Today the web export exposes no screen reader semantics and small portrait windows show tiny text; both are recorded, not hidden.
+
 ## Final MVP position (v5)
 
 Where this section differs from later sections, this section applies to the built MVP.

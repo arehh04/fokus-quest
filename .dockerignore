@@ -23,3 +23,10 @@ docs
 
 # Build inputs that are required are NOT listed here:
 # apps/, packages/, db/, docker/, package.json, package-lock.json, tsconfig.base.json
+
+# Game exports other than the web build are not needed in an image
+build/linux
+build/windows
+build/android-debug
+.tools
+game/.godot

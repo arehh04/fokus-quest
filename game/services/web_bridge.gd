@@ -14,7 +14,9 @@ func is_web() -> bool:
 func read_legacy() -> Dictionary:
 	if not is_web():
 		return {}
-	var text: Variant = JavaScriptBridge.eval("window.localStorage.getItem('%s')" % LEGACY_KEY, true)
+	# No JavaScriptBridge.eval here: the page CSP has no 'unsafe-eval', so eval throws in the hosted export.
+	var win: JavaScriptObject = JavaScriptBridge.get_interface("window")
+	var text: Variant = win.localStorage.getItem(LEGACY_KEY)
 	if typeof(text) != TYPE_STRING or String(text).is_empty():
 		return {}
 	var parsed: Variant = JsonUtil.parse(text)
@@ -24,4 +26,14 @@ func read_legacy() -> Dictionary:
 func prefers_reduced_motion() -> bool:
 	if not is_web():
 		return false
-	return JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches", true) == true
+	var win: JavaScriptObject = JavaScriptBridge.get_interface("window")
+	var query: Variant = win.matchMedia("(prefers-reduced-motion: reduce)")
+	return query != null and query.matches == true
+
+
+## The page origin (for example http://localhost:8090). HTTPRequest cannot take a relative URL, so same-origin calls need it.
+func origin() -> String:
+	if not is_web():
+		return ""
+	var loc: Variant = JavaScriptBridge.get_interface("location")
+	return String(loc.origin) if loc != null else ""

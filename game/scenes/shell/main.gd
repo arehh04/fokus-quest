@@ -29,9 +29,11 @@ func _ready() -> void:
 	_holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_holder)
 	sync_badge = UI.label("", false)
-	sync_badge.position = Vector2(16, 690)
 	sync_badge.z_index = 10
 	add_child(sync_badge)
+	# Bottom-left of the real window, not a fixed y: on a tall phone window a fixed y lands on top of the answers.
+	sync_badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE, 16)
+	sync_badge.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	apply_settings()
 	App.settings.changed.connect(func(_k: String) -> void: apply_settings())
 	App.sync.state_changed.connect(_on_sync_state)

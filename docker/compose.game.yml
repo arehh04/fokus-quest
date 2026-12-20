@@ -1,5 +1,6 @@
-# Isolated game stack, used with: docker compose -f docker-compose.yml -f docker/compose.game.yml -p conf-game ...
+# Isolated game stack, used only with: docker compose -f docker-compose.yml -f docker/compose.game.yml -p conf-game ...
 # The project name conf-game keeps containers, network and volume apart from the owner's `conf` stack (port 8080).
+# Image names are overridden so a build never retags the owner's fokus-quest-api:latest or fokus-quest:latest.
 name: conf-game
 
 services:
@@ -7,3 +8,33 @@ services:
     # Published on loopback only, so apps/api/scripts/migration-check.sh can reach it. The base file publishes nothing.
     ports:
       - '127.0.0.1:${GAME_DB_PORT:-55432}:5432'
+
+  migrate:
+    image: fokus-quest-api-game:dev
+
+  api:
+    image: fokus-quest-api-game:dev
+    # The base file reads .env (provider keys). Compose appends lists across files, so reset it: the game stack
+    # runs the AI gateway on its deterministic fallback.
+    env_file: !reset []
+
+  game:
+    build:
+      context: .
+      dockerfile: docker/game.Dockerfile
+      args:
+        EXPORT_DIR: ${GAME_EXPORT_DIR:-build/web}
+    image: fokus-quest-game:dev
+    ports:
+      - '127.0.0.1:${GAME_PORT:-8090}:8080'
+    depends_on:
+      api:
+        condition: service_started
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

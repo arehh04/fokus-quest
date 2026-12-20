@@ -40,7 +40,7 @@ static func _dpr(web: bool) -> float:
 	if not web:
 		return 1.0
 	if _web_dpr <= 0.0:
-		var v: Variant = JavaScriptBridge.eval("window.devicePixelRatio", true)
+		var v: Variant = JavaScriptBridge.get_interface("window").devicePixelRatio
 		_web_dpr = float(v) if (typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT) and float(v) > 0.0 else 1.0
 	return _web_dpr
 

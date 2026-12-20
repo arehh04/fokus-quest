@@ -20,6 +20,39 @@ npm run format:check
 
 The game works with no backend: progress is saved in the browser and the static build can be hosted anywhere. The full stack adds an API, PostgreSQL, offline sync and the AI features (see "Full-stack mode").
 
+## Godot game (`game/`)
+
+The Godot 4.8 version of Fokus Quest lives in `game/`. It reuses the shared rules through exported data (`game/data/content_pack.json`, golden vectors in `game/tests/vectors/`) and adds five clue-driven match-board levels (6 to 10). `apps/web` is still the shipped app and is **not retired**.
+
+```bash
+bash game/tools/install_tools.sh          # Godot, export templates, JDK 17, Android SDK into .tools/ (ignored by git)
+bash game/tools/run_tests.sh              # GUT, vector staleness, asset licences, Arabic scan, smoke run, compose isolation
+bash game/tools/export.sh web             # also: web-debug, linux, windows, android-debug  -> build/<target>/
+bash game/tools/smoke_linux.sh            # Linux export starts headless and logs no error
+bash game/tools/serve_web.sh up           # isolated stack (compose project conf-game) on http://localhost:8090
+node game/tools/web_acceptance.mjs        # plays level 1 and level 6 in Chrome, checks stars and XP on the API
+node game/tools/web_accessibility.mjs     # keyboard, accessibility tree, large text, reduced motion; writes build/a11y/
+bash game/tools/serve_web.sh down         # remove the conf-game stack and its two images
+```
+
+The game stack never touches the `conf` stack on port 8080, its images, or `.env`. `docker/compose.game.yml` renames the images, resets `env_file`, and `run_tests.sh` compares the owner's stack before and after.
+
+Android is a debug APK signed with a debug keystore created under `.tools/` (never committed). It is exported and verified with `apksigner`; see `game/docs/architecture-notes.md` for what was and was not run on a device.
+
+### Trust boundary
+
+The server grades the learning answer (`chosenItemId` against the expected item) and recomputes stars, XP and unlocks from raw events. The client enforces the board mechanics. The server does not replay the match board, so the board is **not tamper-proof** and this is acceptable for a non-competitive learning game.
+
+### Retirement of `apps/web` (pending, needs the owner)
+
+Not started. It requires the owner to accept `game/docs/accessibility.md` and to play the Godot web build. Then:
+
+- [ ] Owner accepts the accessibility outcome (screen reader and small-window text are open findings).
+- [ ] Owner plays the web build and signs off the new NPC lines and match levels (pending review).
+- [ ] Remove `apps/web`, keep workspaces consistent, regenerate `package-lock.json`.
+- [ ] Remove the `preview`, `perf` and `lighthouse` scripts and the credits test.
+- [ ] Replace the root `Dockerfile`, `nginx.conf`, `docker/web.Dockerfile` and `docker/nginx.conf` with the game image (`docker/game.Dockerfile`, `docker/nginx.game.conf`).
+
 ## Full-stack mode
 
 ```bash

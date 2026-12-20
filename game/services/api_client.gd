@@ -8,6 +8,8 @@ const DEFAULT_TIMEOUT_S: float = 10.0
 const LOCAL_HOSTS: Array = ["localhost", "127.0.0.1", "10.0.2.2"]
 
 var base_url: String = ""
+## Web only: the page origin. Used when base_url is empty, because HTTPRequest rejects a relative URL.
+var web_origin: String = ""
 var timeout_s: float = DEFAULT_TIMEOUT_S
 var transport: Callable = Callable()
 
@@ -47,7 +49,7 @@ func get_json(path: String, timeout_override_s: float = -1.0) -> ApiResult:
 
 
 func _send(method: int, path: String, body_text: String, timeout_override_s: float) -> ApiResult:
-	var url: String = base_url.trim_suffix("/") + path
+	var url: String = (base_url if not base_url.is_empty() else web_origin).trim_suffix("/") + path
 	var t: float = timeout_s if timeout_override_s <= 0.0 else timeout_override_s
 	var result: Variant
 	if transport.is_valid():
@@ -59,12 +61,19 @@ func _send(method: int, path: String, body_text: String, timeout_override_s: flo
 	return ApiResult.failure("bad transport result")
 
 
+## The browser decodes gzip itself. With accept_gzip on, Godot decodes a second time on web and logs a StreamPeerGzip error.
+func make_request(t: float) -> HTTPRequest:
+	var req := HTTPRequest.new()
+	req.timeout = t
+	req.accept_gzip = false
+	return req
+
+
 func _http_transport(method: int, url: String, body_text: String, t: float) -> ApiResult:
 	# Native builds have no origin to resolve a relative path against; without a configured server the game plays offline.
 	if not OS.has_feature("web") and not url.begins_with("http"):
 		return ApiResult.failure("no server configured")
-	var req := HTTPRequest.new()
-	req.timeout = t
+	var req: HTTPRequest = make_request(t)
 	add_child(req)
 	var headers: PackedStringArray = ["Accept: application/json"]
 	if method == HTTPClient.METHOD_POST:

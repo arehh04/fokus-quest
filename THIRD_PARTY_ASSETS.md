@@ -51,6 +51,8 @@ Radix Dialog and motion bring in their own MIT-licensed dependencies (other `@ra
 | Godot Engine and export templates | 4.8-stable | MIT | https://github.com/godotengine/godot | Game engine, exported into the web, Linux and Android builds |
 | GUT (Godot Unit Test), vendored in `game/addons/gut` | 9.7.1 | MIT | https://github.com/bitwes/Gut | Headless tests, excluded from exports |
 | Temurin OpenJDK | 17.0.21.1+2 | GPL-2.0 with Classpath Exception | https://adoptium.net | Build tool only (keytool, apksigner), installed in `.tools/` |
+| nginx-unprivileged (container image for the web export) | 1.27-alpine | BSD-2-Clause | https://hub.docker.com/r/nginxinc/nginx-unprivileged | Hosts the web export in `docker/game.Dockerfile`; not redistributed |
+| Playwright and Chrome (acceptance scripts) | playwright from `package-lock.json`; system Chrome | Apache-2.0 (Playwright), Chrome per Google terms | https://playwright.dev | `game/tools/web_acceptance.mjs`, `web_accessibility.mjs`; test only |
 | Android SDK (platform-tools, build-tools 36.1.0, platform 36, NDK 29.0.14206865, CMake 3.22.1, cmdline-tools) | as listed | Android SDK licence (accepted via `sdkmanager --licenses`) | https://developer.android.com/studio | Build tool only, installed in `.tools/`, not redistributed |
 
 ## Godot game assets (game/assets)

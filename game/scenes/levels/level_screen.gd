@@ -94,6 +94,9 @@ func _update_chrome() -> void:
 
 
 func render() -> void:
+	# A board view that is replaced mid-timeline (a break opens) never reports "finished", so tell the controller or the board
+	# stays locked after the break (debug-log D-4).
+	var orphaned_timeline: bool = view is BoardPanel and ctrl.busy
 	UI.clear_children(body)
 	view = null
 	var s: LevelState = ctrl.state
@@ -112,6 +115,8 @@ func render() -> void:
 			"progress": view = _progress_view()
 	body.add_child(view)
 	_update_chrome_light()
+	if orphaned_timeline:
+		ctrl.timeline_finished()
 
 
 func _update_chrome_light() -> void:
