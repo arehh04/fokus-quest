@@ -1,0 +1,1227 @@
+{
+  "version": 1,
+  "journeys": [
+    {
+      "id": "A",
+      "name": "Journey A: Islamic Studies",
+      "subtitle": "Faith, prayer, Ramadan, Eid, Hajj and good manners"
+    },
+    {
+      "id": "B",
+      "name": "Journey B: Quran Reading",
+      "subtitle": "Letters, sounds, reading and short surahs"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "faith-village",
+      "journey": "A",
+      "name": "Faith Village",
+      "topics": "Rukun Islam and Rukun Iman",
+      "initial": "playable",
+      "icon": "village",
+      "palette": {
+        "sky": "#cdeedd",
+        "ground": "#4fb286",
+        "accent": "#f2b84b",
+        "ink": "#16543a"
+      },
+      "x": 28,
+      "y": 11
+    },
+    {
+      "id": "prayer-garden",
+      "journey": "A",
+      "name": "Prayer Garden",
+      "topics": "Wuduk, Rukun Solat and bacaan solat",
+      "initial": "clouded",
+      "revealedBy": "faith-village-5",
+      "icon": "garden",
+      "palette": {
+        "sky": "#d9f1f2",
+        "ground": "#3aa7a7",
+        "accent": "#f08fb0",
+        "ink": "#14535a"
+      },
+      "x": 70,
+      "y": 26
+    },
+    {
+      "id": "ramadan-valley",
+      "journey": "A",
+      "name": "Ramadan Valley",
+      "topics": "Fasting and Ramadan practices",
+      "initial": "clouded",
+      "icon": "valley",
+      "palette": {
+        "sky": "#dcdcf7",
+        "ground": "#6c6bd1",
+        "accent": "#f6d15b",
+        "ink": "#2b2a7a"
+      },
+      "x": 30,
+      "y": 42
+    },
+    {
+      "id": "eid-village",
+      "journey": "A",
+      "name": "Eid Village",
+      "topics": "Hari Raya, zakat and appropriate practices",
+      "initial": "clouded",
+      "icon": "lantern",
+      "palette": {
+        "sky": "#ffe5d0",
+        "ground": "#f08a4b",
+        "accent": "#e8576b",
+        "ink": "#7a3410"
+      },
+      "x": 72,
+      "y": 58
+    },
+    {
+      "id": "hajj-journey",
+      "journey": "A",
+      "name": "Hajj Journey",
+      "topics": "Introduction to Hajj and Umrah",
+      "initial": "clouded",
+      "icon": "journey",
+      "palette": {
+        "sky": "#f5ead2",
+        "ground": "#c9a15a",
+        "accent": "#5a8fb0",
+        "ink": "#664a15"
+      },
+      "x": 28,
+      "y": 74
+    },
+    {
+      "id": "kindness-kingdom",
+      "journey": "A",
+      "name": "Kindness Kingdom",
+      "topics": "Islamic manners, values and daily behaviour",
+      "initial": "clouded",
+      "icon": "kingdom",
+      "palette": {
+        "sky": "#f2dcf2",
+        "ground": "#b866c4",
+        "accent": "#f7a8c4",
+        "ink": "#5a1d66"
+      },
+      "x": 62,
+      "y": 88
+    },
+    {
+      "id": "letter-island",
+      "journey": "B",
+      "name": "Letter Island",
+      "topics": "Iqra 1",
+      "initial": "preview",
+      "icon": "island",
+      "palette": {
+        "sky": "#d3ecfb",
+        "ground": "#4aa3d8",
+        "accent": "#ffd36b",
+        "ink": "#10456b"
+      },
+      "x": 30,
+      "y": 11
+    },
+    {
+      "id": "sound-forest",
+      "journey": "B",
+      "name": "Sound Forest",
+      "topics": "Iqra 2 to 3",
+      "initial": "clouded",
+      "icon": "forest",
+      "palette": {
+        "sky": "#d8efd3",
+        "ground": "#58a65a",
+        "accent": "#e9a23b",
+        "ink": "#1f5224"
+      },
+      "x": 70,
+      "y": 30
+    },
+    {
+      "id": "reading-mountain",
+      "journey": "B",
+      "name": "Reading Mountain",
+      "topics": "Iqra 4 to 6",
+      "initial": "clouded",
+      "icon": "mountain",
+      "palette": {
+        "sky": "#e0e3ef",
+        "ground": "#7d86b3",
+        "accent": "#f08a8a",
+        "ink": "#2b3159"
+      },
+      "x": 30,
+      "y": 50
+    },
+    {
+      "id": "juz-amma-garden",
+      "journey": "B",
+      "name": "Juz Amma Garden",
+      "topics": "Introduction to reading short surahs",
+      "initial": "clouded",
+      "icon": "bloom",
+      "palette": {
+        "sky": "#f1f5cf",
+        "ground": "#a3c24a",
+        "accent": "#f26b8a",
+        "ink": "#46550f"
+      },
+      "x": 70,
+      "y": 70
+    },
+    {
+      "id": "quran-journey",
+      "journey": "B",
+      "name": "Quran Journey",
+      "topics": "Progressive Quran reading",
+      "initial": "clouded",
+      "icon": "path",
+      "palette": {
+        "sky": "#d2dcf2",
+        "ground": "#3f5fb0",
+        "accent": "#ffd36b",
+        "ink": "#142a63"
+      },
+      "x": 40,
+      "y": 88
+    }
+  ],
+  "concepts": [
+    {
+      "id": "syahadah",
+      "title": "Syahadah",
+      "prompt": "Which pillar is about declaring belief in One God and in Prophet Muhammad (peace be upon him) as His messenger?",
+      "meaning": "Declaring belief in One God and in Prophet Muhammad (peace be upon him) as His messenger",
+      "text": "Syahadah: Declaring belief in One God and in Prophet Muhammad (peace be upon him) as His messenger.",
+      "hint": "It is the first pillar and a declaration of faith.",
+      "group": "rukun-islam",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "solat",
+      "title": "Solat",
+      "prompt": "Which pillar is about praying five times every day?",
+      "meaning": "Performing the five daily prayers",
+      "text": "Solat: Performing the five daily prayers.",
+      "hint": "Muslims do this at set times each day.",
+      "group": "rukun-islam",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "zakat",
+      "title": "Zakat",
+      "prompt": "Which pillar is about giving a part of your wealth to people in need?",
+      "meaning": "Giving a set part of wealth to those in need",
+      "text": "Zakat: Giving a set part of wealth to those in need.",
+      "hint": "It is about sharing with others.",
+      "group": "rukun-islam",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "puasa",
+      "title": "Puasa",
+      "prompt": "Which pillar is about not eating or drinking from dawn to sunset during Ramadan?",
+      "meaning": "Fasting during the month of Ramadan",
+      "text": "Puasa: Fasting during the month of Ramadan.",
+      "hint": "It happens during one special month each year.",
+      "group": "rukun-islam",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "haji",
+      "title": "Haji",
+      "prompt": "Which pillar is a journey to Mecca for those who are able?",
+      "meaning": "Making the pilgrimage to Mecca for those who are able",
+      "text": "Haji: Making the pilgrimage to Mecca for those who are able.",
+      "hint": "It is a special journey to Mecca.",
+      "group": "rukun-islam",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "allah",
+      "title": "Beriman kepada Allah",
+      "prompt": "Which pillar of faith is about believing in Allah, the One God?",
+      "meaning": "Believing in Allah, the One God",
+      "text": "Beriman kepada Allah: Believing in Allah, the One God.",
+      "hint": "It is the first pillar of faith.",
+      "group": "rukun-iman",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "malaikat",
+      "title": "Malaikat",
+      "prompt": "Which pillar of faith is about believing in the angels?",
+      "meaning": "Believing in the angels created by Allah",
+      "text": "Malaikat: Believing in the angels created by Allah.",
+      "hint": "Think of beings created by Allah to follow His commands.",
+      "group": "rukun-iman",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "kitab",
+      "title": "Kitab",
+      "prompt": "Which pillar of faith is about believing in the holy books sent by Allah?",
+      "meaning": "Believing in the holy books sent by Allah",
+      "text": "Kitab: Believing in the holy books sent by Allah.",
+      "hint": "Think of books that give guidance.",
+      "group": "rukun-iman",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "rasul",
+      "title": "Rasul",
+      "prompt": "Which pillar of faith is about believing in the messengers of Allah?",
+      "meaning": "Believing in the messengers sent by Allah",
+      "text": "Rasul: Believing in the messengers sent by Allah.",
+      "hint": "Think of the prophets who brought guidance.",
+      "group": "rukun-iman",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "akhirat",
+      "title": "Hari Akhirat",
+      "prompt": "Which pillar of faith is about believing in the Last Day?",
+      "meaning": "Believing in the Last Day and the life after this world",
+      "text": "Hari Akhirat: Believing in the Last Day and the life after this world.",
+      "hint": "It is about what comes after this life.",
+      "group": "rukun-iman",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    },
+    {
+      "id": "qada",
+      "title": "Qada dan Qadar",
+      "prompt": "Which pillar of faith is about believing that Allah knows and decrees all things?",
+      "meaning": "Believing in Allah's decree and knowledge of all things",
+      "text": "Qada dan Qadar: Believing in Allah's decree and knowledge of all things.",
+      "hint": "It is the sixth pillar of faith.",
+      "group": "rukun-iman",
+      "source": {
+        "label": "Introductory Rukun Islam and Rukun Iman topic list (candidate source, not checked against a specific text)",
+        "verification": "unverified",
+        "note": "Candidate source only. Not verified. Not reviewed by an ustaz or ustazah."
+      },
+      "reviewStatus": "pending-review"
+    }
+  ],
+  "levels": [
+    {
+      "id": "faith-village-1",
+      "worldId": "faith-village",
+      "order": 1,
+      "title": "Discover the Five Pillars of Islam",
+      "objective": "Name the five pillars of Islam and say what each one is about.",
+      "discoverTitle": "The Five Pillars of Islam",
+      "discoverStyle": "cards",
+      "discoverConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "playType": "quick-tap",
+      "playConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.6
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": false,
+      "minItems": 3,
+      "maxItems": 5
+    },
+    {
+      "id": "faith-village-2",
+      "worldId": "faith-village",
+      "order": 2,
+      "title": "Match the Pillars of Islam",
+      "objective": "Match each pillar of Islam with what it means.",
+      "discoverTitle": "Remember the five pillars",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "playType": "match-pair",
+      "playConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 2
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": true,
+      "minItems": 3,
+      "maxItems": 5
+    },
+    {
+      "id": "faith-village-3",
+      "worldId": "faith-village",
+      "order": 3,
+      "title": "Discover the Six Pillars of Faith",
+      "objective": "Name the six pillars of faith and say what each one is about.",
+      "discoverTitle": "The Six Pillars of Faith",
+      "discoverStyle": "cards",
+      "discoverConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "playType": "quick-tap",
+      "playConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.5
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": false,
+      "minItems": 3,
+      "maxItems": 6
+    },
+    {
+      "id": "faith-village-4",
+      "worldId": "faith-village",
+      "order": 4,
+      "title": "Match the Pillars of Faith",
+      "objective": "Match each pillar of faith with what it means.",
+      "discoverTitle": "Remember the six pillars of faith",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "playType": "match-pair",
+      "playConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 2
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": true,
+      "minItems": 3,
+      "maxItems": 6
+    },
+    {
+      "id": "faith-village-5",
+      "worldId": "faith-village",
+      "order": 5,
+      "title": "Faith Knowledge Challenge",
+      "objective": "Sort pillars into Rukun Islam and Rukun Iman.",
+      "discoverTitle": "Two groups of pillars",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji",
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "playType": "sort",
+      "playConceptIds": [
+        "syahadah",
+        "malaikat",
+        "solat",
+        "kitab",
+        "puasa",
+        "akhirat"
+      ],
+      "groups": [
+        {
+          "id": "rukun-islam",
+          "label": "Rukun Islam"
+        },
+        {
+          "id": "rukun-iman",
+          "label": "Rukun Iman"
+        }
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.6666666666666666
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": true,
+      "minItems": 4,
+      "maxItems": 6
+    },
+    {
+      "id": "faith-village-6",
+      "worldId": "faith-village",
+      "order": 6,
+      "title": "Match the Pillars of Islam on the Board",
+      "objective": "Find each pillar of Islam on the board.",
+      "discoverTitle": "Remember the five pillars",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "playType": "match-board",
+      "playConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.5
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": false,
+      "minItems": 3,
+      "maxItems": 5,
+      "board": {
+        "layout": [
+          "#####",
+          "#####",
+          "#####",
+          "#####",
+          "#####"
+        ],
+        "maxConceptKinds": 2,
+        "fillerKinds": 2,
+        "specials": false,
+        "seed": 1006
+      }
+    },
+    {
+      "id": "faith-village-7",
+      "worldId": "faith-village",
+      "order": 7,
+      "title": "Match the Pillars of Faith on the Board",
+      "objective": "Find each pillar of faith on the board.",
+      "discoverTitle": "Remember the six pillars of faith",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "playType": "match-board",
+      "playConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.5
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": false,
+      "minItems": 3,
+      "maxItems": 6,
+      "board": {
+        "layout": [
+          "######",
+          "######",
+          "######",
+          "######",
+          "######",
+          "######"
+        ],
+        "maxConceptKinds": 2,
+        "fillerKinds": 2,
+        "specials": false,
+        "seed": 1007
+      }
+    },
+    {
+      "id": "faith-village-8",
+      "worldId": "faith-village",
+      "order": 8,
+      "title": "Pillars of Islam Board Challenge",
+      "objective": "Find each pillar of Islam on a board with clouds.",
+      "discoverTitle": "Remember the five pillars",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "playType": "match-board",
+      "playConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 3
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": true,
+      "minItems": 3,
+      "maxItems": 5,
+      "board": {
+        "layout": [
+          "######",
+          "#c##c#",
+          "######",
+          "######",
+          "#c##c#",
+          "######"
+        ],
+        "maxConceptKinds": 3,
+        "fillerKinds": 2,
+        "specials": true,
+        "seed": 1008
+      }
+    },
+    {
+      "id": "faith-village-9",
+      "worldId": "faith-village",
+      "order": 9,
+      "title": "Pillars of Faith Board Challenge",
+      "objective": "Find each pillar of faith on a shaped board.",
+      "discoverTitle": "Remember the six pillars of faith",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "playType": "match-board",
+      "playConceptIds": [
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 3
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": true,
+      "minItems": 3,
+      "maxItems": 6,
+      "board": {
+        "layout": [
+          ".####.",
+          "######",
+          "######",
+          "######",
+          "######",
+          "######",
+          ".####."
+        ],
+        "maxConceptKinds": 3,
+        "fillerKinds": 2,
+        "specials": true,
+        "seed": 1009
+      }
+    },
+    {
+      "id": "faith-village-10",
+      "worldId": "faith-village",
+      "order": 10,
+      "title": "Faith Knowledge Board",
+      "objective": "Find the pillars on the biggest board.",
+      "discoverTitle": "Two groups of pillars",
+      "discoverStyle": "recap",
+      "discoverConceptIds": [
+        "syahadah",
+        "solat",
+        "zakat",
+        "puasa",
+        "haji",
+        "allah",
+        "malaikat",
+        "kitab",
+        "rasul",
+        "akhirat",
+        "qada"
+      ],
+      "playType": "match-board",
+      "playConceptIds": [
+        "syahadah",
+        "malaikat",
+        "solat",
+        "kitab",
+        "puasa",
+        "akhirat"
+      ],
+      "objectiveRule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.6666666666666666
+          }
+        ]
+      },
+      "objectiveProvisional": true,
+      "noReviewStar": true,
+      "minItems": 4,
+      "maxItems": 6,
+      "board": {
+        "layout": [
+          ".#####.",
+          "#######",
+          "##c#c##",
+          "#######",
+          "##c#c##",
+          "#######",
+          ".#####."
+        ],
+        "maxConceptKinds": 3,
+        "fillerKinds": 2,
+        "specials": true,
+        "seed": 1010
+      }
+    }
+  ],
+  "companion": {
+    "version": 1,
+    "locale": "en",
+    "reviewStatus": "pending-review",
+    "lines": {
+      "level_intro": [
+        {
+          "key": "level_intro.1",
+          "text": "Welcome! Let us explore this level together.",
+          "mood": "cheer"
+        },
+        {
+          "key": "level_intro.2",
+          "text": "Ready when you are. Take your time.",
+          "mood": "calm"
+        },
+        {
+          "key": "level_intro.3",
+          "text": "A new level is waiting for you. Let us begin!",
+          "mood": "cheer"
+        },
+        {
+          "key": "level_intro.4",
+          "text": "I am right here with you. Let us have a look.",
+          "mood": "gentle"
+        }
+      ],
+      "correct": [
+        {
+          "key": "correct.1",
+          "text": "Well done!",
+          "mood": "cheer"
+        },
+        {
+          "key": "correct.2",
+          "text": "Nice thinking!",
+          "mood": "cheer"
+        },
+        {
+          "key": "correct.3",
+          "text": "You got it!",
+          "mood": "proud"
+        },
+        {
+          "key": "correct.4",
+          "text": "Great effort!",
+          "mood": "proud"
+        }
+      ],
+      "try_again": [
+        {
+          "key": "try_again.1",
+          "text": "Good try. Have another look.",
+          "mood": "gentle"
+        },
+        {
+          "key": "try_again.2",
+          "text": "Almost there. You can try again.",
+          "mood": "gentle"
+        },
+        {
+          "key": "try_again.3",
+          "text": "Thank you for trying. Take another look.",
+          "mood": "calm"
+        },
+        {
+          "key": "try_again.4",
+          "text": "Keep going. You are learning with every try.",
+          "mood": "gentle"
+        }
+      ],
+      "streak": [
+        {
+          "key": "streak.1",
+          "text": "You are on a roll. Keep it up!",
+          "mood": "cheer"
+        },
+        {
+          "key": "streak.2",
+          "text": "Look at you go. Lovely work!",
+          "mood": "proud"
+        },
+        {
+          "key": "streak.3",
+          "text": "One after another. You are doing so well!",
+          "mood": "cheer"
+        },
+        {
+          "key": "streak.4",
+          "text": "What a great run. I am proud of you!",
+          "mood": "proud"
+        }
+      ],
+      "adapted": [
+        {
+          "key": "adapted.1",
+          "text": "I made a small change to help you along.",
+          "mood": "gentle"
+        },
+        {
+          "key": "adapted.2",
+          "text": "Let us try it a slightly different way together.",
+          "mood": "calm"
+        },
+        {
+          "key": "adapted.3",
+          "text": "Here is a little help. You are doing fine.",
+          "mood": "gentle"
+        }
+      ],
+      "break_offer": [
+        {
+          "key": "break_offer.1",
+          "text": "A short rest is a good idea. Come back whenever you like.",
+          "mood": "calm"
+        },
+        {
+          "key": "break_offer.2",
+          "text": "Stretch, breathe and have a sip of water if you like.",
+          "mood": "calm"
+        },
+        {
+          "key": "break_offer.3",
+          "text": "You have worked hard. A little break is here for you.",
+          "mood": "gentle"
+        },
+        {
+          "key": "break_offer.4",
+          "text": "Rest for a moment. Your progress will wait for you.",
+          "mood": "gentle"
+        }
+      ],
+      "resume": [
+        {
+          "key": "resume.1",
+          "text": "Welcome back. Let us carry on when you are ready.",
+          "mood": "calm"
+        },
+        {
+          "key": "resume.2",
+          "text": "Ready again. Your progress is safe.",
+          "mood": "cheer"
+        },
+        {
+          "key": "resume.3",
+          "text": "Good to see you again. Let us keep going.",
+          "mood": "cheer"
+        },
+        {
+          "key": "resume.4",
+          "text": "Take a breath and carry on at your own pace.",
+          "mood": "calm"
+        }
+      ],
+      "review_start": [
+        {
+          "key": "review_start.1",
+          "text": "Let us look at these ideas once more.",
+          "mood": "calm"
+        },
+        {
+          "key": "review_start.2",
+          "text": "A quick review will help these ideas stick.",
+          "mood": "calm"
+        },
+        {
+          "key": "review_start.3",
+          "text": "Time for a friendly look back at what we met.",
+          "mood": "gentle"
+        },
+        {
+          "key": "review_start.4",
+          "text": "Let us practise these once more together.",
+          "mood": "cheer"
+        }
+      ],
+      "level_complete": [
+        {
+          "key": "level_complete.1",
+          "text": "You finished this level. Well done!",
+          "mood": "proud"
+        },
+        {
+          "key": "level_complete.2",
+          "text": "Level complete. Great learning today!",
+          "mood": "proud"
+        },
+        {
+          "key": "level_complete.3",
+          "text": "You kept going and it paid off!",
+          "mood": "cheer"
+        },
+        {
+          "key": "level_complete.4",
+          "text": "What a wonderful finish. Be proud of yourself!",
+          "mood": "proud"
+        }
+      ],
+      "world_reveal": [
+        {
+          "key": "world_reveal.1",
+          "text": "The mist is clearing. A new place to explore!",
+          "mood": "cheer"
+        },
+        {
+          "key": "world_reveal.2",
+          "text": "Look, a new part of the map has appeared!",
+          "mood": "cheer"
+        },
+        {
+          "key": "world_reveal.3",
+          "text": "The clouds are parting. Let us go and see.",
+          "mood": "calm"
+        },
+        {
+          "key": "world_reveal.4",
+          "text": "A new adventure is opening up for you.",
+          "mood": "proud"
+        }
+      ]
+    },
+    "adapted": {
+      "simplify-choices": [
+        {
+          "key": "adapted.simplify-choices.1",
+          "text": "I made this a little easier for you. Hints are ready if you want them.",
+          "mood": "gentle"
+        },
+        {
+          "key": "adapted.simplify-choices.2",
+          "text": "Here is a calmer version. You are doing fine.",
+          "mood": "calm"
+        },
+        {
+          "key": "adapted.simplify-choices.3",
+          "text": "Let's try with fewer choices together.",
+          "mood": "gentle"
+        }
+      ],
+      "offer-hint": [
+        {
+          "key": "adapted.offer-hint.1",
+          "text": "A hint is ready whenever you want it.",
+          "mood": "gentle"
+        },
+        {
+          "key": "adapted.offer-hint.2",
+          "text": "Tap the hint if you would like a little help.",
+          "mood": "calm"
+        },
+        {
+          "key": "adapted.offer-hint.3",
+          "text": "Hints are here for you. There is no rush.",
+          "mood": "gentle"
+        }
+      ],
+      "switch-activity": [
+        {
+          "key": "adapted.switch-activity.1",
+          "text": "Let's try a different game for a little while.",
+          "mood": "cheer"
+        },
+        {
+          "key": "adapted.switch-activity.2",
+          "text": "A new way to practise is coming up.",
+          "mood": "calm"
+        },
+        {
+          "key": "adapted.switch-activity.3",
+          "text": "Let us change the game and see the ideas again.",
+          "mood": "cheer"
+        }
+      ],
+      "offer-break": [
+        {
+          "key": "adapted.offer-break.1",
+          "text": "A little rest is here if you would like one.",
+          "mood": "calm"
+        },
+        {
+          "key": "adapted.offer-break.2",
+          "text": "You can take a short break whenever you like.",
+          "mood": "gentle"
+        },
+        {
+          "key": "adapted.offer-break.3",
+          "text": "Rest for a moment. I will wait for you.",
+          "mood": "gentle"
+        }
+      ],
+      "gentle-nudge": [
+        {
+          "key": "adapted.gentle-nudge.1",
+          "text": "Take your time. There is no rush.",
+          "mood": "calm"
+        },
+        {
+          "key": "adapted.gentle-nudge.2",
+          "text": "Whenever you are ready. A hint is there if you want it.",
+          "mood": "gentle"
+        },
+        {
+          "key": "adapted.gentle-nudge.3",
+          "text": "I am here. Go at your own pace.",
+          "mood": "calm"
+        }
+      ]
+    }
+  },
+  "bannedPrefixes": [
+    "adhd",
+    "diagnos",
+    "disorder",
+    "deficit",
+    "symptom",
+    "therap",
+    "treat",
+    "medic",
+    "doctor",
+    "patient",
+    "distract",
+    "lazy",
+    "stupid",
+    "dumb",
+    "slow",
+    "wrong",
+    "fail",
+    "bad",
+    "punish",
+    "mistake",
+    "careless",
+    "allah",
+    "god",
+    "prophet",
+    "muhammad",
+    "quran",
+    "koran",
+    "surah",
+    "ayah",
+    "ayat",
+    "verse",
+    "hadith",
+    "sunnah",
+    "fatwa",
+    "ruling",
+    "haram",
+    "halal",
+    "sin",
+    "heaven",
+    "hell",
+    "jannah",
+    "angel",
+    "pray",
+    "worship",
+    "faith",
+    "holy",
+    "sacred",
+    "reward from",
+    "blessing",
+    "bless"
+  ]
+}

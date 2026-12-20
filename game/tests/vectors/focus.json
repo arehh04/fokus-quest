@@ -1,0 +1,620 @@
+{
+  "evaluate": [
+    {
+      "name": "calm",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 0,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "quick-tap"
+      },
+      "expected": []
+    },
+    {
+      "name": "two wrong",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 2,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "quick-tap"
+      },
+      "expected": [
+        {
+          "kind": "simplify-choices",
+          "reason": "2 answers in a row needed another try, so there are fewer choices now."
+        },
+        {
+          "kind": "offer-hint",
+          "reason": "2 answers in a row needed another try, so hints are available."
+        }
+      ]
+    },
+    {
+      "name": "three wrong quick-tap",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 3,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "quick-tap"
+      },
+      "expected": [
+        {
+          "kind": "simplify-choices",
+          "reason": "3 answers in a row needed another try, so there are fewer choices now."
+        },
+        {
+          "kind": "offer-hint",
+          "reason": "3 answers in a row needed another try, so hints are available."
+        },
+        {
+          "kind": "switch-activity",
+          "switchTo": "match-pair",
+          "reason": "3 answers in a row needed another try, so the review will use a different activity."
+        },
+        {
+          "kind": "offer-break",
+          "reason": "A short break is available if you would like one."
+        }
+      ]
+    },
+    {
+      "name": "three wrong match-pair",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 3,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "match-pair"
+      },
+      "expected": [
+        {
+          "kind": "simplify-choices",
+          "reason": "3 answers in a row needed another try, so there are fewer choices now."
+        },
+        {
+          "kind": "offer-hint",
+          "reason": "3 answers in a row needed another try, so hints are available."
+        },
+        {
+          "kind": "switch-activity",
+          "switchTo": "quick-tap",
+          "reason": "3 answers in a row needed another try, so the review will use a different activity."
+        },
+        {
+          "kind": "offer-break",
+          "reason": "A short break is available if you would like one."
+        }
+      ]
+    },
+    {
+      "name": "three wrong match-board switches to quick-tap",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 3,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "match-board"
+      },
+      "expected": [
+        {
+          "kind": "simplify-choices",
+          "reason": "3 answers in a row needed another try, so there are fewer choices now."
+        },
+        {
+          "kind": "offer-hint",
+          "reason": "3 answers in a row needed another try, so hints are available."
+        },
+        {
+          "kind": "switch-activity",
+          "switchTo": "quick-tap",
+          "reason": "3 answers in a row needed another try, so the review will use a different activity."
+        },
+        {
+          "kind": "offer-break",
+          "reason": "A short break is available if you would like one."
+        }
+      ]
+    },
+    {
+      "name": "slow average on quick-tap",
+      "input": {
+        "responseTimesMs": [
+          13000,
+          14000,
+          12000
+        ],
+        "consecutiveIncorrect": 0,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "quick-tap"
+      },
+      "expected": [
+        {
+          "kind": "offer-hint",
+          "reason": "The last few answers took a little longer, so hints are available."
+        }
+      ]
+    },
+    {
+      "name": "slow average ignored on match-board",
+      "input": {
+        "responseTimesMs": [
+          13000,
+          14000,
+          12000
+        ],
+        "consecutiveIncorrect": 0,
+        "msSinceLastInteraction": 0,
+        "currentActivity": "match-board"
+      },
+      "expected": []
+    },
+    {
+      "name": "idle nudge",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 0,
+        "msSinceLastInteraction": 20000,
+        "currentActivity": "quick-tap"
+      },
+      "expected": [
+        {
+          "kind": "gentle-nudge",
+          "reason": "There has been a pause, so here is a gentle reminder that there is no rush."
+        }
+      ]
+    },
+    {
+      "name": "idle break",
+      "input": {
+        "responseTimesMs": [],
+        "consecutiveIncorrect": 0,
+        "msSinceLastInteraction": 45000,
+        "currentActivity": "quick-tap"
+      },
+      "expected": [
+        {
+          "kind": "offer-break",
+          "reason": "There has been a pause, so a break is available."
+        }
+      ]
+    }
+  ],
+  "decide": [
+    {
+      "name": "fresh, calm",
+      "input": {
+        "signals": {
+          "responseTimesMs": [],
+          "consecutiveIncorrect": 0,
+          "msSinceLastInteraction": 0,
+          "currentActivity": "quick-tap"
+        },
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "adaptations": [],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "nextState": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      }
+    },
+    {
+      "name": "fresh, three wrong",
+      "input": {
+        "signals": {
+          "responseTimesMs": [],
+          "consecutiveIncorrect": 3,
+          "msSinceLastInteraction": 0,
+          "currentActivity": "quick-tap"
+        },
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "adaptations": [
+          {
+            "kind": "simplify-choices",
+            "reason": "3 answers in a row needed another try, so there are fewer choices now."
+          },
+          {
+            "kind": "offer-hint",
+            "reason": "3 answers in a row needed another try, so hints are available."
+          },
+          {
+            "kind": "switch-activity",
+            "switchTo": "match-pair",
+            "reason": "3 answers in a row needed another try, so the review will use a different activity."
+          },
+          {
+            "kind": "offer-break",
+            "reason": "A short break is available if you would like one."
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": true,
+          "breakOffered": true,
+          "nextActivityType": "match-pair",
+          "maxItemsNextRound": 4
+        },
+        "nextState": {
+          "appliedKinds": [
+            "simplify-choices",
+            "offer-hint",
+            "switch-activity",
+            "offer-break"
+          ],
+          "adaptationsThisLevel": 4,
+          "sessionAdaptations": 4,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      }
+    },
+    {
+      "name": "already simplified, three wrong",
+      "input": {
+        "signals": {
+          "responseTimesMs": [],
+          "consecutiveIncorrect": 3,
+          "msSinceLastInteraction": 0,
+          "currentActivity": "quick-tap"
+        },
+        "state": {
+          "appliedKinds": [
+            "simplify-choices"
+          ],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "adaptations": [
+          {
+            "kind": "offer-hint",
+            "reason": "3 answers in a row needed another try, so hints are available."
+          },
+          {
+            "kind": "switch-activity",
+            "switchTo": "match-pair",
+            "reason": "3 answers in a row needed another try, so the review will use a different activity."
+          },
+          {
+            "kind": "offer-break",
+            "reason": "A short break is available if you would like one."
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": true,
+          "breakOffered": true,
+          "nextActivityType": "match-pair",
+          "maxItemsNextRound": 4
+        },
+        "nextState": {
+          "appliedKinds": [
+            "simplify-choices",
+            "offer-hint",
+            "switch-activity",
+            "offer-break"
+          ],
+          "adaptationsThisLevel": 3,
+          "sessionAdaptations": 3,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      }
+    },
+    {
+      "name": "board, three wrong",
+      "input": {
+        "signals": {
+          "responseTimesMs": [],
+          "consecutiveIncorrect": 3,
+          "msSinceLastInteraction": 0,
+          "currentActivity": "match-board"
+        },
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "adaptations": [
+          {
+            "kind": "simplify-choices",
+            "reason": "3 answers in a row needed another try, so there are fewer choices now."
+          },
+          {
+            "kind": "offer-hint",
+            "reason": "3 answers in a row needed another try, so hints are available."
+          },
+          {
+            "kind": "switch-activity",
+            "switchTo": "quick-tap",
+            "reason": "3 answers in a row needed another try, so the review will use a different activity."
+          },
+          {
+            "kind": "offer-break",
+            "reason": "A short break is available if you would like one."
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": true,
+          "breakOffered": true,
+          "nextActivityType": "quick-tap",
+          "maxItemsNextRound": 4
+        },
+        "nextState": {
+          "appliedKinds": [
+            "simplify-choices",
+            "offer-hint",
+            "switch-activity",
+            "offer-break"
+          ],
+          "adaptationsThisLevel": 4,
+          "sessionAdaptations": 4,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      }
+    },
+    {
+      "name": "cap reached",
+      "input": {
+        "signals": {
+          "responseTimesMs": [],
+          "consecutiveIncorrect": 3,
+          "msSinceLastInteraction": 0,
+          "currentActivity": "quick-tap"
+        },
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 4,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "adaptations": [],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4
+        },
+        "nextState": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 4,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      }
+    }
+  ],
+  "startLevel": [
+    {
+      "name": "initial",
+      "input": {
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": null
+        },
+        "levelId": "faith-village-6"
+      },
+      "expected": {
+        "appliedKinds": [],
+        "adaptationsThisLevel": 0,
+        "sessionAdaptations": 0,
+        "consecutiveStrugglingLevels": 0,
+        "levelId": "faith-village-6"
+      }
+    },
+    {
+      "name": "fresh",
+      "input": {
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        },
+        "levelId": "faith-village-6"
+      },
+      "expected": {
+        "appliedKinds": [],
+        "adaptationsThisLevel": 0,
+        "sessionAdaptations": 0,
+        "consecutiveStrugglingLevels": 0,
+        "levelId": "faith-village-6"
+      }
+    },
+    {
+      "name": "simplified",
+      "input": {
+        "state": {
+          "appliedKinds": [
+            "simplify-choices"
+          ],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        },
+        "levelId": "faith-village-6"
+      },
+      "expected": {
+        "appliedKinds": [],
+        "adaptationsThisLevel": 0,
+        "sessionAdaptations": 0,
+        "consecutiveStrugglingLevels": 1,
+        "levelId": "faith-village-6"
+      }
+    },
+    {
+      "name": "struggling carry-over",
+      "input": {
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 1,
+          "levelId": "faith-village-2"
+        },
+        "levelId": "faith-village-6"
+      },
+      "expected": {
+        "appliedKinds": [],
+        "adaptationsThisLevel": 0,
+        "sessionAdaptations": 0,
+        "consecutiveStrugglingLevels": 0,
+        "levelId": "faith-village-6"
+      }
+    },
+    {
+      "name": "hint and break",
+      "input": {
+        "state": {
+          "appliedKinds": [
+            "offer-hint",
+            "offer-break"
+          ],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        },
+        "levelId": "faith-village-6"
+      },
+      "expected": {
+        "appliedKinds": [],
+        "adaptationsThisLevel": 0,
+        "sessionAdaptations": 0,
+        "consecutiveStrugglingLevels": 0,
+        "levelId": "faith-village-6"
+      }
+    }
+  ],
+  "constraintsFromState": [
+    {
+      "name": "initial",
+      "input": {
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": null
+        }
+      },
+      "expected": {
+        "maxOptions": 3,
+        "hintsEnabled": false,
+        "breakOffered": false
+      }
+    },
+    {
+      "name": "fresh",
+      "input": {
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "maxOptions": 3,
+        "hintsEnabled": false,
+        "breakOffered": false
+      }
+    },
+    {
+      "name": "simplified",
+      "input": {
+        "state": {
+          "appliedKinds": [
+            "simplify-choices"
+          ],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "maxOptions": 2,
+        "hintsEnabled": false,
+        "breakOffered": false
+      }
+    },
+    {
+      "name": "struggling carry-over",
+      "input": {
+        "state": {
+          "appliedKinds": [],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 1,
+          "levelId": "faith-village-2"
+        }
+      },
+      "expected": {
+        "maxOptions": 2,
+        "hintsEnabled": false,
+        "breakOffered": false
+      }
+    },
+    {
+      "name": "hint and break",
+      "input": {
+        "state": {
+          "appliedKinds": [
+            "offer-hint",
+            "offer-break"
+          ],
+          "adaptationsThisLevel": 0,
+          "sessionAdaptations": 0,
+          "consecutiveStrugglingLevels": 0,
+          "levelId": "faith-village-1"
+        }
+      },
+      "expected": {
+        "maxOptions": 3,
+        "hintsEnabled": true,
+        "breakOffered": true
+      }
+    }
+  ]
+}

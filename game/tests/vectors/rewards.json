@@ -1,0 +1,464 @@
+{
+  "stars": [
+    {
+      "name": "stars {\"objectiveMet\":true,\"neededReview\":false,\"noReviewStar\":true}",
+      "input": {
+        "objectiveMet": true,
+        "neededReview": false,
+        "noReviewStar": true
+      },
+      "expected": 3
+    },
+    {
+      "name": "stars {\"objectiveMet\":true,\"neededReview\":true,\"noReviewStar\":true}",
+      "input": {
+        "objectiveMet": true,
+        "neededReview": true,
+        "noReviewStar": true
+      },
+      "expected": 2
+    },
+    {
+      "name": "stars {\"objectiveMet\":true,\"neededReview\":false,\"noReviewStar\":false}",
+      "input": {
+        "objectiveMet": true,
+        "neededReview": false,
+        "noReviewStar": false
+      },
+      "expected": 2
+    },
+    {
+      "name": "stars {\"objectiveMet\":false,\"neededReview\":false,\"noReviewStar\":true}",
+      "input": {
+        "objectiveMet": false,
+        "neededReview": false,
+        "noReviewStar": true
+      },
+      "expected": 1
+    },
+    {
+      "name": "stars {\"objectiveMet\":false,\"neededReview\":true,\"noReviewStar\":false}",
+      "input": {
+        "objectiveMet": false,
+        "neededReview": true,
+        "noReviewStar": false
+      },
+      "expected": 1
+    }
+  ],
+  "completeLevel": [
+    {
+      "name": "first level 1, perfect",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 0,
+          "stars": {},
+          "completed": [],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-1",
+        "result": {
+          "firstTryCorrect": 5,
+          "total": 5,
+          "objectiveMet": true,
+          "neededReview": false
+        },
+        "sessionLevelsDoneBefore": 0
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 45,
+          "stars": {
+            "faith-village-1": 2
+          },
+          "completed": [
+            "faith-village-1"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 45,
+        "streakBonus": 0,
+        "starsEarned": 2,
+        "firstCompletion": true,
+        "unlockedLevelId": "faith-village-2",
+        "revealWorldId": null
+      }
+    },
+    {
+      "name": "first level 1 reveals a world",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 0,
+          "stars": {},
+          "completed": [],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-1",
+        "result": {
+          "firstTryCorrect": 3,
+          "total": 5,
+          "objectiveMet": true,
+          "neededReview": true
+        },
+        "sessionLevelsDoneBefore": 2
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 45,
+          "stars": {
+            "faith-village-1": 2
+          },
+          "completed": [
+            "faith-village-1"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 45,
+        "streakBonus": 10,
+        "starsEarned": 2,
+        "firstCompletion": true,
+        "unlockedLevelId": "faith-village-2",
+        "revealWorldId": null
+      }
+    },
+    {
+      "name": "streak bonus capped at 15",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 0,
+          "stars": {},
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-4",
+        "result": {
+          "firstTryCorrect": 5,
+          "total": 5,
+          "objectiveMet": true,
+          "neededReview": false
+        },
+        "sessionLevelsDoneBefore": 5
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 60,
+          "stars": {
+            "faith-village-4": 3
+          },
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 60,
+        "streakBonus": 15,
+        "starsEarned": 3,
+        "firstCompletion": true,
+        "unlockedLevelId": "faith-village-5",
+        "revealWorldId": null
+      }
+    },
+    {
+      "name": "replay gives 5 XP and keeps best stars",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 40,
+          "stars": {
+            "faith-village-1": 3
+          },
+          "completed": [
+            "faith-village-1"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-1",
+        "result": {
+          "firstTryCorrect": 1,
+          "total": 5,
+          "objectiveMet": false,
+          "neededReview": true
+        },
+        "sessionLevelsDoneBefore": 1
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 45,
+          "stars": {
+            "faith-village-1": 3
+          },
+          "completed": [
+            "faith-village-1"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 5,
+        "streakBonus": 0,
+        "starsEarned": 1,
+        "firstCompletion": false,
+        "unlockedLevelId": null,
+        "revealWorldId": null
+      }
+    },
+    {
+      "name": "level 6 board, perfect (no third star)",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 0,
+          "stars": {},
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-6",
+        "result": {
+          "firstTryCorrect": 5,
+          "total": 5,
+          "objectiveMet": true,
+          "neededReview": false
+        },
+        "sessionLevelsDoneBefore": 1
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 50,
+          "stars": {
+            "faith-village-6": 2
+          },
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 50,
+        "streakBonus": 5,
+        "starsEarned": 2,
+        "firstCompletion": true,
+        "unlockedLevelId": "faith-village-7",
+        "revealWorldId": null
+      }
+    },
+    {
+      "name": "level 8 board, three stars",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 0,
+          "stars": {},
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-8",
+        "result": {
+          "firstTryCorrect": 5,
+          "total": 5,
+          "objectiveMet": true,
+          "neededReview": false
+        },
+        "sessionLevelsDoneBefore": 0
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 45,
+          "stars": {
+            "faith-village-8": 3
+          },
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 45,
+        "streakBonus": 0,
+        "starsEarned": 3,
+        "firstCompletion": true,
+        "unlockedLevelId": "faith-village-9",
+        "revealWorldId": null
+      }
+    },
+    {
+      "name": "level 10 unlocks nothing after it",
+      "input": {
+        "progress": {
+          "version": 1,
+          "xp": 0,
+          "stars": {},
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "levelId": "faith-village-10",
+        "result": {
+          "firstTryCorrect": 3,
+          "total": 5,
+          "objectiveMet": true,
+          "neededReview": true
+        },
+        "sessionLevelsDoneBefore": 3
+      },
+      "expected": {
+        "progress": {
+          "version": 1,
+          "xp": 50,
+          "stars": {
+            "faith-village-10": 2
+          },
+          "completed": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "revealed": [],
+          "pendingReveal": null,
+          "settings": {
+            "reducedMotion": null,
+            "sound": false,
+            "avatar": 0
+          }
+        },
+        "xpGained": 50,
+        "streakBonus": 15,
+        "starsEarned": 2,
+        "firstCompletion": true,
+        "unlockedLevelId": null,
+        "revealWorldId": null
+      }
+    }
+  ]
+}

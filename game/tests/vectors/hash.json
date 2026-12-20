@@ -1,0 +1,502 @@
+[
+  {
+    "text": "",
+    "hash": 0
+  },
+  {
+    "text": "a",
+    "hash": 97
+  },
+  {
+    "text": "solat",
+    "hash": 109618627
+  },
+  {
+    "text": "syahadah",
+    "hash": 1449551383
+  },
+  {
+    "text": "solatzakat",
+    "hash": 1313053324
+  },
+  {
+    "text": "zakatsolat",
+    "hash": 607978804
+  },
+  {
+    "text": "faith-village-6",
+    "hash": 576587082
+  },
+  {
+    "text": "hwgeaqad",
+    "hash": 2147483648
+  },
+  {
+    "text": "zakat",
+    "hash": 115665239
+  },
+  {
+    "text": "puasa",
+    "hash": 107016778
+  },
+  {
+    "text": "haji",
+    "hash": 3194872
+  },
+  {
+    "text": "allah",
+    "hash": 92905864
+  },
+  {
+    "text": "malaikat",
+    "hash": 66073182
+  },
+  {
+    "text": "kitab",
+    "hash": 102059383
+  },
+  {
+    "text": "rasul",
+    "hash": 108285371
+  },
+  {
+    "text": "akhirat",
+    "hash": 943850086
+  },
+  {
+    "text": "qada",
+    "hash": 3462797
+  },
+  {
+    "text": "syahadahsolat",
+    "hash": 177113588
+  },
+  {
+    "text": "syahadahzakat",
+    "hash": 171066976
+  },
+  {
+    "text": "syahadahpuasa",
+    "hash": 179715437
+  },
+  {
+    "text": "syahadahhaji",
+    "hash": 1379418767
+  },
+  {
+    "text": "syahadahallah",
+    "hash": 193826351
+  },
+  {
+    "text": "syahadahmalaikat",
+    "hash": 716607861
+  },
+  {
+    "text": "syahadahkitab",
+    "hash": 184672832
+  },
+  {
+    "text": "syahadahrasul",
+    "hash": 178446844
+  },
+  {
+    "text": "syahadahakhirat",
+    "hash": 1615601757
+  },
+  {
+    "text": "syahadahqada",
+    "hash": 1379686692
+  },
+  {
+    "text": "solatsyahadah",
+    "hash": 1620744410
+  },
+  {
+    "text": "solatpuasa",
+    "hash": 1321701785
+  },
+  {
+    "text": "solathaji",
+    "hash": 1566913477
+  },
+  {
+    "text": "solatallah",
+    "hash": 1335812699
+  },
+  {
+    "text": "solatmalaikat",
+    "hash": 237266209
+  },
+  {
+    "text": "solatkitab",
+    "hash": 1326659180
+  },
+  {
+    "text": "solatrasul",
+    "hash": 1320433192
+  },
+  {
+    "text": "solatakhirat",
+    "hash": 447145591
+  },
+  {
+    "text": "solatqada",
+    "hash": 1566645552
+  },
+  {
+    "text": "zakatsyahadah",
+    "hash": 443283346
+  },
+  {
+    "text": "zakatpuasa",
+    "hash": 610580653
+  },
+  {
+    "text": "zakathaji",
+    "hash": 851237425
+  },
+  {
+    "text": "zakatallah",
+    "hash": 624691567
+  },
+  {
+    "text": "zakatmalaikat",
+    "hash": 1826761547
+  },
+  {
+    "text": "zakatkitab",
+    "hash": 615538048
+  },
+  {
+    "text": "zakatrasul",
+    "hash": 609312060
+  },
+  {
+    "text": "zakatakhirat",
+    "hash": 934753379
+  },
+  {
+    "text": "zakatqada",
+    "hash": 850969500
+  },
+  {
+    "text": "puasasyahadah",
+    "hash": 1988268447
+  },
+  {
+    "text": "puasasolat",
+    "hash": 1865781689
+  },
+  {
+    "text": "puasazakat",
+    "hash": 1871828301
+  },
+  {
+    "text": "puasahaji",
+    "hash": 752581954
+  },
+  {
+    "text": "puasaallah",
+    "hash": 1849068926
+  },
+  {
+    "text": "puasamalaikat",
+    "hash": 923220648
+  },
+  {
+    "text": "puasakitab",
+    "hash": 1858222445
+  },
+  {
+    "text": "puasarasul",
+    "hash": 1864448433
+  },
+  {
+    "text": "puasaakhirat",
+    "hash": 1193294832
+  },
+  {
+    "text": "puasaqada",
+    "hash": 752849879
+  },
+  {
+    "text": "hajisyahadah",
+    "hash": 676090353
+  },
+  {
+    "text": "hajisolat",
+    "hash": 958996683
+  },
+  {
+    "text": "hajizakat",
+    "hash": 965043295
+  },
+  {
+    "text": "hajipuasa",
+    "hash": 956394834
+  },
+  {
+    "text": "hajiallah",
+    "hash": 942283920
+  },
+  {
+    "text": "hajimalaikat",
+    "hash": 2059568554
+  },
+  {
+    "text": "hajikitab",
+    "hash": 951437439
+  },
+  {
+    "text": "hajirasul",
+    "hash": 957663427
+  },
+  {
+    "text": "hajiakhirat",
+    "hash": 735324510
+  },
+  {
+    "text": "hajiqada",
+    "hash": 107685243
+  },
+  {
+    "text": "allahsyahadah",
+    "hash": 1860567137
+  },
+  {
+    "text": "allahsolat",
+    "hash": 1292977861
+  },
+  {
+    "text": "allahzakat",
+    "hash": 1286931249
+  },
+  {
+    "text": "allahpuasa",
+    "hash": 1295579710
+  },
+  {
+    "text": "allahhaji",
+    "hash": 42050176
+  },
+  {
+    "text": "allahmalaikat",
+    "hash": 1050921958
+  },
+  {
+    "text": "allahkitab",
+    "hash": 1300537105
+  },
+  {
+    "text": "allahrasul",
+    "hash": 1294311117
+  },
+  {
+    "text": "allahakhirat",
+    "hash": 219344110
+  },
+  {
+    "text": "allahqada",
+    "hash": 41782251
+  },
+  {
+    "text": "malaikatsyahadah",
+    "hash": 958749301
+  },
+  {
+    "text": "malaikatsolat",
+    "hash": 347128283
+  },
+  {
+    "text": "malaikatzakat",
+    "hash": 341081671
+  },
+  {
+    "text": "malaikatpuasa",
+    "hash": 349730132
+  },
+  {
+    "text": "malaikathaji",
+    "hash": 1373934422
+  },
+  {
+    "text": "malaikatallah",
+    "hash": 363841046
+  },
+  {
+    "text": "malaikatkitab",
+    "hash": 354687527
+  },
+  {
+    "text": "malaikatrasul",
+    "hash": 348461539
+  },
+  {
+    "text": "malaikatakhirat",
+    "hash": 1790966404
+  },
+  {
+    "text": "malaikatqada",
+    "hash": 1374202347
+  },
+  {
+    "text": "kitabsyahadah",
+    "hash": 122794866
+  },
+  {
+    "text": "kitabsolat",
+    "hash": 1244910932
+  },
+  {
+    "text": "kitabzakat",
+    "hash": 1238864320
+  },
+  {
+    "text": "kitabpuasa",
+    "hash": 1247512781
+  },
+  {
+    "text": "kitabhaji",
+    "hash": 929331695
+  },
+  {
+    "text": "kitaballah",
+    "hash": 1261623695
+  },
+  {
+    "text": "kitabmalaikat",
+    "hash": 1506273067
+  },
+  {
+    "text": "kitabrasul",
+    "hash": 1246244188
+  },
+  {
+    "text": "kitabakhirat",
+    "hash": 1271665597
+  },
+  {
+    "text": "kitabqada",
+    "hash": 929599620
+  },
+  {
+    "text": "rasulsyahadah",
+    "hash": 1942304558
+  },
+  {
+    "text": "rasulsolat",
+    "hash": 1932086040
+  },
+  {
+    "text": "rasulzakat",
+    "hash": 1926039428
+  },
+  {
+    "text": "rasulpuasa",
+    "hash": 1934687889
+  },
+  {
+    "text": "rasulhaji",
+    "hash": 201213901
+  },
+  {
+    "text": "rasulallah",
+    "hash": 1948798803
+  },
+  {
+    "text": "rasulmalaikat",
+    "hash": 969184537
+  },
+  {
+    "text": "rasulkitab",
+    "hash": 1939645284
+  },
+  {
+    "text": "rasulakhirat",
+    "hash": 221980801
+  },
+  {
+    "text": "rasulqada",
+    "hash": 200945976
+  },
+  {
+    "text": "akhiratsyahadah",
+    "hash": 469620303
+  },
+  {
+    "text": "akhiratsolat",
+    "hash": 1305155689
+  },
+  {
+    "text": "akhiratzakat",
+    "hash": 1311202301
+  },
+  {
+    "text": "akhiratpuasa",
+    "hash": 1302553840
+  },
+  {
+    "text": "akhirathaji",
+    "hash": 1759354734
+  },
+  {
+    "text": "akhiratallah",
+    "hash": 1288442926
+  },
+  {
+    "text": "akhiratmalaikat",
+    "hash": 1853098504
+  },
+  {
+    "text": "akhiratkitab",
+    "hash": 1297596445
+  },
+  {
+    "text": "akhiratrasul",
+    "hash": 1303822433
+  },
+  {
+    "text": "akhiratqada",
+    "hash": 1759086809
+  },
+  {
+    "text": "qadasyahadah",
+    "hash": 1055498332
+  },
+  {
+    "text": "qadasolat",
+    "hash": 612687702
+  },
+  {
+    "text": "qadazakat",
+    "hash": 618734314
+  },
+  {
+    "text": "qadapuasa",
+    "hash": 610085853
+  },
+  {
+    "text": "qadahaji",
+    "hash": 1781692411
+  },
+  {
+    "text": "qadaallah",
+    "hash": 595974939
+  },
+  {
+    "text": "qadamalaikat",
+    "hash": 1855990763
+  },
+  {
+    "text": "qadakitab",
+    "hash": 605128458
+  },
+  {
+    "text": "qadarasul",
+    "hash": 611354446
+  },
+  {
+    "text": "qadaakhirat",
+    "hash": 1469193837
+  }
+]

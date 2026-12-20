@@ -1,0 +1,741 @@
+{
+  "policy": [
+    {
+      "name": "faith-village-1",
+      "input": {
+        "levelId": "faith-village-1"
+      },
+      "expected": {
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "discover": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-2",
+      "input": {
+        "levelId": "faith-village-2"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "play": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "discover": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-3",
+      "input": {
+        "levelId": "faith-village-3"
+      },
+      "expected": {
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "discover": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-4",
+      "input": {
+        "levelId": "faith-village-4"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "play": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "discover": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-5",
+      "input": {
+        "levelId": "faith-village-5"
+      },
+      "expected": {
+        "allowedActivities": [
+          "sort",
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "syahadah",
+          "malaikat",
+          "solat",
+          "kitab",
+          "puasa",
+          "akhirat"
+        ],
+        "discover": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji",
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-6",
+      "input": {
+        "levelId": "faith-village-6"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "discover": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-7",
+      "input": {
+        "levelId": "faith-village-7"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "discover": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-8",
+      "input": {
+        "levelId": "faith-village-8"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "discover": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-9",
+      "input": {
+        "levelId": "faith-village-9"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "discover": [
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "faith-village-10",
+      "input": {
+        "levelId": "faith-village-10"
+      },
+      "expected": {
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "play": [
+          "syahadah",
+          "malaikat",
+          "solat",
+          "kitab",
+          "puasa",
+          "akhirat"
+        ],
+        "discover": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa",
+          "haji",
+          "allah",
+          "malaikat",
+          "kitab",
+          "rasul",
+          "akhirat",
+          "qada"
+        ],
+        "reviewedOnly": []
+      }
+    },
+    {
+      "name": "unknown level",
+      "input": {
+        "levelId": "nope"
+      },
+      "expected": {
+        "allowedActivities": [],
+        "play": [],
+        "discover": [],
+        "reviewedOnly": []
+      }
+    }
+  ],
+  "options": [
+    {
+      "name": "faith-village-1 syahadah n=2",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "syahadah",
+        "optionCount": 2
+      },
+      "expected": [
+        "zakat",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-1 syahadah n=3",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "syahadah",
+        "optionCount": 3
+      },
+      "expected": [
+        "zakat",
+        "solat",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-1 solat n=2",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "solat",
+        "optionCount": 2
+      },
+      "expected": [
+        "zakat",
+        "solat"
+      ]
+    },
+    {
+      "name": "faith-village-1 solat n=3",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "solat",
+        "optionCount": 3
+      },
+      "expected": [
+        "zakat",
+        "solat",
+        "puasa"
+      ]
+    },
+    {
+      "name": "faith-village-1 zakat n=2",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "zakat",
+        "optionCount": 2
+      },
+      "expected": [
+        "syahadah",
+        "zakat"
+      ]
+    },
+    {
+      "name": "faith-village-1 zakat n=3",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "zakat",
+        "optionCount": 3
+      },
+      "expected": [
+        "syahadah",
+        "zakat",
+        "solat"
+      ]
+    },
+    {
+      "name": "faith-village-1 puasa n=2",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "puasa",
+        "optionCount": 2
+      },
+      "expected": [
+        "haji",
+        "puasa"
+      ]
+    },
+    {
+      "name": "faith-village-1 puasa n=3",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "puasa",
+        "optionCount": 3
+      },
+      "expected": [
+        "haji",
+        "solat",
+        "puasa"
+      ]
+    },
+    {
+      "name": "faith-village-1 haji n=2",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "haji",
+        "optionCount": 2
+      },
+      "expected": [
+        "haji",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-1 haji n=3",
+      "input": {
+        "levelId": "faith-village-1",
+        "targetId": "haji",
+        "optionCount": 3
+      },
+      "expected": [
+        "haji",
+        "puasa",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-3 allah n=2",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "allah",
+        "optionCount": 2
+      },
+      "expected": [
+        "qada",
+        "allah"
+      ]
+    },
+    {
+      "name": "faith-village-3 allah n=3",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "allah",
+        "optionCount": 3
+      },
+      "expected": [
+        "qada",
+        "akhirat",
+        "allah"
+      ]
+    },
+    {
+      "name": "faith-village-3 malaikat n=2",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "malaikat",
+        "optionCount": 2
+      },
+      "expected": [
+        "malaikat",
+        "rasul"
+      ]
+    },
+    {
+      "name": "faith-village-3 malaikat n=3",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "malaikat",
+        "optionCount": 3
+      },
+      "expected": [
+        "malaikat",
+        "rasul",
+        "kitab"
+      ]
+    },
+    {
+      "name": "faith-village-3 kitab n=2",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "kitab",
+        "optionCount": 2
+      },
+      "expected": [
+        "qada",
+        "kitab"
+      ]
+    },
+    {
+      "name": "faith-village-3 kitab n=3",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "kitab",
+        "optionCount": 3
+      },
+      "expected": [
+        "qada",
+        "kitab",
+        "rasul"
+      ]
+    },
+    {
+      "name": "faith-village-3 rasul n=2",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "rasul",
+        "optionCount": 2
+      },
+      "expected": [
+        "qada",
+        "rasul"
+      ]
+    },
+    {
+      "name": "faith-village-3 rasul n=3",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "rasul",
+        "optionCount": 3
+      },
+      "expected": [
+        "qada",
+        "akhirat",
+        "rasul"
+      ]
+    },
+    {
+      "name": "faith-village-3 akhirat n=2",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "akhirat",
+        "optionCount": 2
+      },
+      "expected": [
+        "allah",
+        "akhirat"
+      ]
+    },
+    {
+      "name": "faith-village-3 akhirat n=3",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "akhirat",
+        "optionCount": 3
+      },
+      "expected": [
+        "allah",
+        "akhirat",
+        "kitab"
+      ]
+    },
+    {
+      "name": "faith-village-3 qada n=2",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "qada",
+        "optionCount": 2
+      },
+      "expected": [
+        "allah",
+        "qada"
+      ]
+    },
+    {
+      "name": "faith-village-3 qada n=3",
+      "input": {
+        "levelId": "faith-village-3",
+        "targetId": "qada",
+        "optionCount": 3
+      },
+      "expected": [
+        "allah",
+        "kitab",
+        "qada"
+      ]
+    },
+    {
+      "name": "faith-village-5 syahadah n=2",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "syahadah",
+        "optionCount": 2
+      },
+      "expected": [
+        "solat",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-5 syahadah n=3",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "syahadah",
+        "optionCount": 3
+      },
+      "expected": [
+        "solat",
+        "puasa",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-5 malaikat n=2",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "malaikat",
+        "optionCount": 2
+      },
+      "expected": [
+        "solat",
+        "malaikat"
+      ]
+    },
+    {
+      "name": "faith-village-5 malaikat n=3",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "malaikat",
+        "optionCount": 3
+      },
+      "expected": [
+        "solat",
+        "malaikat",
+        "puasa"
+      ]
+    },
+    {
+      "name": "faith-village-5 solat n=2",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "solat",
+        "optionCount": 2
+      },
+      "expected": [
+        "malaikat",
+        "solat"
+      ]
+    },
+    {
+      "name": "faith-village-5 solat n=3",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "solat",
+        "optionCount": 3
+      },
+      "expected": [
+        "malaikat",
+        "akhirat",
+        "solat"
+      ]
+    },
+    {
+      "name": "faith-village-5 kitab n=2",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "kitab",
+        "optionCount": 2
+      },
+      "expected": [
+        "syahadah",
+        "kitab"
+      ]
+    },
+    {
+      "name": "faith-village-5 kitab n=3",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "kitab",
+        "optionCount": 3
+      },
+      "expected": [
+        "syahadah",
+        "kitab",
+        "solat"
+      ]
+    },
+    {
+      "name": "faith-village-5 puasa n=2",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "puasa",
+        "optionCount": 2
+      },
+      "expected": [
+        "malaikat",
+        "puasa"
+      ]
+    },
+    {
+      "name": "faith-village-5 puasa n=3",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "puasa",
+        "optionCount": 3
+      },
+      "expected": [
+        "malaikat",
+        "akhirat",
+        "puasa"
+      ]
+    },
+    {
+      "name": "faith-village-5 akhirat n=2",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "akhirat",
+        "optionCount": 2
+      },
+      "expected": [
+        "akhirat",
+        "syahadah"
+      ]
+    },
+    {
+      "name": "faith-village-5 akhirat n=3",
+      "input": {
+        "levelId": "faith-village-5",
+        "targetId": "akhirat",
+        "optionCount": 3
+      },
+      "expected": [
+        "akhirat",
+        "kitab",
+        "syahadah"
+      ]
+    }
+  ]
+}

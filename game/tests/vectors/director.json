@@ -1,0 +1,3275 @@
+{
+  "directorInputFor": [
+    {
+      "name": "faith-village-1 play, no stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-1",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      }
+    },
+    {
+      "name": "faith-village-2 play, no stats",
+      "input": {
+        "levelId": "faith-village-2",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-2",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-pair"
+      }
+    },
+    {
+      "name": "faith-village-3 play, no stats",
+      "input": {
+        "levelId": "faith-village-3",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-3",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "quick-tap"
+      }
+    },
+    {
+      "name": "faith-village-4 play, no stats",
+      "input": {
+        "levelId": "faith-village-4",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-4",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-pair"
+      }
+    },
+    {
+      "name": "faith-village-5 play, no stats",
+      "input": {
+        "levelId": "faith-village-5",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-5",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "sort",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 4,
+        "maxItems": 6,
+        "defaultActivity": "sort"
+      }
+    },
+    {
+      "name": "faith-village-6 play, no stats",
+      "input": {
+        "levelId": "faith-village-6",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-6",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      }
+    },
+    {
+      "name": "faith-village-7 play, no stats",
+      "input": {
+        "levelId": "faith-village-7",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-7",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      }
+    },
+    {
+      "name": "faith-village-8 play, no stats",
+      "input": {
+        "levelId": "faith-village-8",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-8",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      }
+    },
+    {
+      "name": "faith-village-9 play, no stats",
+      "input": {
+        "levelId": "faith-village-9",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-9",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      }
+    },
+    {
+      "name": "faith-village-10 play, no stats",
+      "input": {
+        "levelId": "faith-village-10",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-10",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 4,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      }
+    },
+    {
+      "name": "level 1 play, stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-1",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      }
+    },
+    {
+      "name": "level 1 review, stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "review"
+      },
+      "expected": {
+        "levelId": "faith-village-1",
+        "stage": "review",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      }
+    },
+    {
+      "name": "level 6 play, struggling",
+      "input": {
+        "levelId": "faith-village-6",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-6",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4,
+          "nextActivityType": "quick-tap"
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      }
+    },
+    {
+      "name": "level 2 play, struggling",
+      "input": {
+        "levelId": "faith-village-2",
+        "stage": "play"
+      },
+      "expected": {
+        "levelId": "faith-village-2",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4,
+          "nextActivityType": "match-pair"
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-pair"
+      }
+    }
+  ],
+  "planDeterministic": [
+    {
+      "name": "faith-village-1 play, no stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "haji",
+          "puasa",
+          "solat",
+          "zakat",
+          "syahadah"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-2 play, no stats",
+      "input": {
+        "levelId": "faith-village-2",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-pair"
+      },
+      "expected": {
+        "activityType": "match-pair",
+        "itemIds": [
+          "haji",
+          "puasa",
+          "solat",
+          "zakat",
+          "syahadah"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-3 play, no stats",
+      "input": {
+        "levelId": "faith-village-3",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "qada",
+          "malaikat",
+          "allah",
+          "kitab",
+          "rasul",
+          "akhirat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-4 play, no stats",
+      "input": {
+        "levelId": "faith-village-4",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-pair"
+      },
+      "expected": {
+        "activityType": "match-pair",
+        "itemIds": [
+          "qada",
+          "malaikat",
+          "allah",
+          "kitab",
+          "rasul",
+          "akhirat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-5 play, no stats",
+      "input": {
+        "levelId": "faith-village-5",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "sort",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 4,
+        "maxItems": 6,
+        "defaultActivity": "sort"
+      },
+      "expected": {
+        "activityType": "sort",
+        "itemIds": [
+          "malaikat",
+          "kitab",
+          "puasa",
+          "solat",
+          "akhirat",
+          "syahadah"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-6 play, no stats",
+      "input": {
+        "levelId": "faith-village-6",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "activityType": "match-board",
+        "itemIds": [
+          "haji",
+          "puasa",
+          "solat",
+          "zakat",
+          "syahadah"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-7 play, no stats",
+      "input": {
+        "levelId": "faith-village-7",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "activityType": "match-board",
+        "itemIds": [
+          "qada",
+          "malaikat",
+          "allah",
+          "kitab",
+          "rasul",
+          "akhirat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-8 play, no stats",
+      "input": {
+        "levelId": "faith-village-8",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "activityType": "match-board",
+        "itemIds": [
+          "haji",
+          "puasa",
+          "solat",
+          "zakat",
+          "syahadah"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-9 play, no stats",
+      "input": {
+        "levelId": "faith-village-9",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "activityType": "match-board",
+        "itemIds": [
+          "qada",
+          "malaikat",
+          "allah",
+          "kitab",
+          "rasul",
+          "akhirat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "faith-village-10 play, no stats",
+      "input": {
+        "levelId": "faith-village-10",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 4,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "activityType": "match-board",
+        "itemIds": [
+          "malaikat",
+          "kitab",
+          "puasa",
+          "solat",
+          "akhirat",
+          "syahadah"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "level 1 play, stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "syahadah",
+          "zakat",
+          "haji",
+          "puasa",
+          "solat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "mix_strong_and_new",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "level 1 review, stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "review",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "haji",
+          "puasa",
+          "syahadah",
+          "zakat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "revisit_missed",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "level 6 play, struggling",
+      "input": {
+        "levelId": "faith-village-6",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4,
+          "nextActivityType": "quick-tap"
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "syahadah",
+          "zakat",
+          "haji",
+          "puasa"
+        ],
+        "optionCount": 2,
+        "reasonKey": "switch_for_variety",
+        "source": "deterministic"
+      }
+    },
+    {
+      "name": "level 2 play, struggling",
+      "input": {
+        "levelId": "faith-village-2",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4,
+          "nextActivityType": "match-pair"
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-pair"
+      },
+      "expected": {
+        "activityType": "match-pair",
+        "itemIds": [
+          "syahadah",
+          "zakat",
+          "haji",
+          "puasa"
+        ],
+        "optionCount": 2,
+        "reasonKey": "mix_strong_and_new",
+        "source": "deterministic"
+      }
+    }
+  ],
+  "countBounds": [
+    {
+      "name": "faith-village-1 play, no stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 5
+      }
+    },
+    {
+      "name": "faith-village-2 play, no stats",
+      "input": {
+        "levelId": "faith-village-2",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-pair"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 5
+      }
+    },
+    {
+      "name": "faith-village-3 play, no stats",
+      "input": {
+        "levelId": "faith-village-3",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 6
+      }
+    },
+    {
+      "name": "faith-village-4 play, no stats",
+      "input": {
+        "levelId": "faith-village-4",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-pair"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 6
+      }
+    },
+    {
+      "name": "faith-village-5 play, no stats",
+      "input": {
+        "levelId": "faith-village-5",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "sort",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 4,
+        "maxItems": 6,
+        "defaultActivity": "sort"
+      },
+      "expected": {
+        "lo": 4,
+        "hi": 6
+      }
+    },
+    {
+      "name": "faith-village-6 play, no stats",
+      "input": {
+        "levelId": "faith-village-6",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 5
+      }
+    },
+    {
+      "name": "faith-village-7 play, no stats",
+      "input": {
+        "levelId": "faith-village-7",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 6
+      }
+    },
+    {
+      "name": "faith-village-8 play, no stats",
+      "input": {
+        "levelId": "faith-village-8",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 5
+      }
+    },
+    {
+      "name": "faith-village-9 play, no stats",
+      "input": {
+        "levelId": "faith-village-9",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "allah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "rasul",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "qada",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 6
+      }
+    },
+    {
+      "name": "faith-village-10 play, no stats",
+      "input": {
+        "levelId": "faith-village-10",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "malaikat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "kitab",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "akhirat",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 4,
+        "maxItems": 6,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "lo": 4,
+        "hi": 6
+      }
+    },
+    {
+      "name": "level 1 play, stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 5
+      }
+    },
+    {
+      "name": "level 1 review, stats",
+      "input": {
+        "levelId": "faith-village-1",
+        "stage": "review",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 3,
+          "hintsEnabled": false,
+          "breakOffered": false
+        },
+        "allowedActivities": [
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "quick-tap"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 5
+      }
+    },
+    {
+      "name": "level 6 play, struggling",
+      "input": {
+        "levelId": "faith-village-6",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4,
+          "nextActivityType": "quick-tap"
+        },
+        "allowedActivities": [
+          "match-board",
+          "quick-tap",
+          "match-pair"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-board"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 4
+      }
+    },
+    {
+      "name": "level 2 play, struggling",
+      "input": {
+        "levelId": "faith-village-2",
+        "stage": "play",
+        "items": [
+          {
+            "itemId": "syahadah",
+            "firstTryRate": 0,
+            "attempts": 2,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "solat",
+            "firstTryRate": 1,
+            "attempts": 1,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "zakat",
+            "firstTryRate": 0.5,
+            "attempts": 2,
+            "lastCorrect": true
+          },
+          {
+            "itemId": "puasa",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          },
+          {
+            "itemId": "haji",
+            "firstTryRate": 0,
+            "attempts": 0,
+            "lastCorrect": false
+          }
+        ],
+        "constraints": {
+          "maxOptions": 2,
+          "hintsEnabled": false,
+          "breakOffered": false,
+          "maxItemsNextRound": 4,
+          "nextActivityType": "match-pair"
+        },
+        "allowedActivities": [
+          "match-pair",
+          "quick-tap"
+        ],
+        "minItems": 3,
+        "maxItems": 5,
+        "defaultActivity": "match-pair"
+      },
+      "expected": {
+        "lo": 3,
+        "hi": 4
+      }
+    }
+  ],
+  "validatePlan": [
+    {
+      "name": "board plan on board level",
+      "input": {
+        "candidate": {
+          "activityType": "match-board",
+          "itemIds": [
+            "syahadah",
+            "solat",
+            "zakat"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-6",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "match-board",
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "match-board"
+        }
+      },
+      "expected": {
+        "activityType": "match-board",
+        "itemIds": [
+          "syahadah",
+          "solat",
+          "zakat"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "llm"
+      }
+    },
+    {
+      "name": "board plan on legacy level",
+      "input": {
+        "candidate": {
+          "activityType": "match-board",
+          "itemIds": [
+            "syahadah",
+            "solat",
+            "zakat"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "quick-tap on board level",
+      "input": {
+        "candidate": {
+          "activityType": "quick-tap",
+          "itemIds": [
+            "syahadah",
+            "solat",
+            "zakat",
+            "puasa"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-6",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "match-board",
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "match-board"
+        }
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "syahadah",
+          "solat",
+          "zakat",
+          "puasa"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "llm"
+      }
+    },
+    {
+      "name": "three of five items",
+      "input": {
+        "candidate": {
+          "activityType": "quick-tap",
+          "itemIds": [
+            "solat",
+            "zakat",
+            "haji"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": {
+        "activityType": "quick-tap",
+        "itemIds": [
+          "solat",
+          "zakat",
+          "haji"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "llm"
+      }
+    },
+    {
+      "name": "two items below minimum",
+      "input": {
+        "candidate": {
+          "activityType": "quick-tap",
+          "itemIds": [
+            "solat",
+            "zakat"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "unknown item",
+      "input": {
+        "candidate": {
+          "activityType": "quick-tap",
+          "itemIds": [
+            "solat",
+            "zakat",
+            "nope"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "duplicate item",
+      "input": {
+        "candidate": {
+          "activityType": "quick-tap",
+          "itemIds": [
+            "solat",
+            "solat",
+            "zakat"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "extra field",
+      "input": {
+        "candidate": {
+          "activityType": "quick-tap",
+          "itemIds": [
+            "solat",
+            "zakat",
+            "haji"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items",
+          "extra": 1
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "sort on level without groups",
+      "input": {
+        "candidate": {
+          "activityType": "sort",
+          "itemIds": [
+            "solat",
+            "zakat",
+            "haji"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "source is replaced",
+      "input": {
+        "candidate": {
+          "activityType": "match-pair",
+          "itemIds": [
+            "solat",
+            "zakat",
+            "haji"
+          ],
+          "optionCount": 3,
+          "reasonKey": "all_items",
+          "source": "deterministic"
+        },
+        "director": {
+          "levelId": "faith-village-1",
+          "stage": "play",
+          "items": [
+            {
+              "itemId": "syahadah",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "solat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "zakat",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "puasa",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            },
+            {
+              "itemId": "haji",
+              "firstTryRate": 0,
+              "attempts": 0,
+              "lastCorrect": false
+            }
+          ],
+          "constraints": {
+            "maxOptions": 3,
+            "hintsEnabled": false,
+            "breakOffered": false
+          },
+          "allowedActivities": [
+            "quick-tap",
+            "match-pair"
+          ],
+          "minItems": 3,
+          "maxItems": 5,
+          "defaultActivity": "quick-tap"
+        }
+      },
+      "expected": {
+        "activityType": "match-pair",
+        "itemIds": [
+          "solat",
+          "zakat",
+          "haji"
+        ],
+        "optionCount": 3,
+        "reasonKey": "all_items",
+        "source": "llm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,946 @@
+[
+  {
+    "name": "fresh",
+    "input": {
+      "progress": {
+        "version": 1,
+        "xp": 0,
+        "stars": {},
+        "completed": [],
+        "revealed": [],
+        "pendingReveal": null,
+        "settings": {
+          "reducedMotion": null,
+          "sound": false,
+          "avatar": 0
+        }
+      }
+    },
+    "expected": {
+      "display": {
+        "faith-village": "playable",
+        "prayer-garden": "clouded",
+        "ramadan-valley": "clouded",
+        "eid-village": "clouded",
+        "hajj-journey": "clouded",
+        "kindness-kingdom": "clouded",
+        "letter-island": "preview",
+        "sound-forest": "clouded",
+        "reading-mountain": "clouded",
+        "juz-amma-garden": "clouded",
+        "quran-journey": "clouded"
+      },
+      "info": {
+        "faith-village": {
+          "state": "available",
+          "levelIds": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "done": 0,
+          "stars": 0
+        },
+        "prayer-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "ramadan-valley": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "eid-village": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "hajj-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "kindness-kingdom": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "letter-island": {
+          "state": "coming-soon",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "sound-forest": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "reading-mountain": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "juz-amma-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "quran-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        }
+      },
+      "nextQuest": {
+        "A": "faith-village-1",
+        "B": null
+      },
+      "totals": {
+        "all": {
+          "done": 0,
+          "total": 10,
+          "stars": 0,
+          "maxStars": 30
+        },
+        "A": {
+          "done": 0,
+          "total": 10,
+          "stars": 0,
+          "maxStars": 30
+        },
+        "B": {
+          "done": 0,
+          "total": 0,
+          "stars": 0,
+          "maxStars": 0
+        }
+      },
+      "unlocked": {
+        "faith-village-1": true,
+        "faith-village-2": false,
+        "faith-village-3": false,
+        "faith-village-4": false,
+        "faith-village-5": false,
+        "faith-village-6": false,
+        "faith-village-7": false,
+        "faith-village-8": false,
+        "faith-village-9": false,
+        "faith-village-10": false
+      }
+    }
+  },
+  {
+    "name": "level 1 done",
+    "input": {
+      "progress": {
+        "version": 1,
+        "xp": 0,
+        "stars": {
+          "faith-village-1": 2
+        },
+        "completed": [
+          "faith-village-1"
+        ],
+        "revealed": [],
+        "pendingReveal": null,
+        "settings": {
+          "reducedMotion": null,
+          "sound": false,
+          "avatar": 0
+        }
+      }
+    },
+    "expected": {
+      "display": {
+        "faith-village": "playable",
+        "prayer-garden": "clouded",
+        "ramadan-valley": "clouded",
+        "eid-village": "clouded",
+        "hajj-journey": "clouded",
+        "kindness-kingdom": "clouded",
+        "letter-island": "preview",
+        "sound-forest": "clouded",
+        "reading-mountain": "clouded",
+        "juz-amma-garden": "clouded",
+        "quran-journey": "clouded"
+      },
+      "info": {
+        "faith-village": {
+          "state": "in-progress",
+          "levelIds": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "done": 1,
+          "stars": 2
+        },
+        "prayer-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "ramadan-valley": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "eid-village": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "hajj-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "kindness-kingdom": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "letter-island": {
+          "state": "coming-soon",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "sound-forest": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "reading-mountain": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "juz-amma-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "quran-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        }
+      },
+      "nextQuest": {
+        "A": "faith-village-2",
+        "B": null
+      },
+      "totals": {
+        "all": {
+          "done": 1,
+          "total": 10,
+          "stars": 2,
+          "maxStars": 30
+        },
+        "A": {
+          "done": 1,
+          "total": 10,
+          "stars": 2,
+          "maxStars": 30
+        },
+        "B": {
+          "done": 0,
+          "total": 0,
+          "stars": 0,
+          "maxStars": 0
+        }
+      },
+      "unlocked": {
+        "faith-village-1": true,
+        "faith-village-2": true,
+        "faith-village-3": false,
+        "faith-village-4": false,
+        "faith-village-5": false,
+        "faith-village-6": false,
+        "faith-village-7": false,
+        "faith-village-8": false,
+        "faith-village-9": false,
+        "faith-village-10": false
+      }
+    }
+  },
+  {
+    "name": "levels 1-5 done",
+    "input": {
+      "progress": {
+        "version": 1,
+        "xp": 0,
+        "stars": {
+          "faith-village-1": 2,
+          "faith-village-2": 2,
+          "faith-village-3": 2,
+          "faith-village-4": 2,
+          "faith-village-5": 2
+        },
+        "completed": [
+          "faith-village-1",
+          "faith-village-2",
+          "faith-village-3",
+          "faith-village-4",
+          "faith-village-5"
+        ],
+        "revealed": [],
+        "pendingReveal": null,
+        "settings": {
+          "reducedMotion": null,
+          "sound": false,
+          "avatar": 0
+        }
+      }
+    },
+    "expected": {
+      "display": {
+        "faith-village": "playable",
+        "prayer-garden": "clouded",
+        "ramadan-valley": "clouded",
+        "eid-village": "clouded",
+        "hajj-journey": "clouded",
+        "kindness-kingdom": "clouded",
+        "letter-island": "preview",
+        "sound-forest": "clouded",
+        "reading-mountain": "clouded",
+        "juz-amma-garden": "clouded",
+        "quran-journey": "clouded"
+      },
+      "info": {
+        "faith-village": {
+          "state": "in-progress",
+          "levelIds": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "done": 5,
+          "stars": 10
+        },
+        "prayer-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "ramadan-valley": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "eid-village": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "hajj-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "kindness-kingdom": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "letter-island": {
+          "state": "coming-soon",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "sound-forest": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "reading-mountain": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "juz-amma-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "quran-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        }
+      },
+      "nextQuest": {
+        "A": "faith-village-6",
+        "B": null
+      },
+      "totals": {
+        "all": {
+          "done": 5,
+          "total": 10,
+          "stars": 10,
+          "maxStars": 30
+        },
+        "A": {
+          "done": 5,
+          "total": 10,
+          "stars": 10,
+          "maxStars": 30
+        },
+        "B": {
+          "done": 0,
+          "total": 0,
+          "stars": 0,
+          "maxStars": 0
+        }
+      },
+      "unlocked": {
+        "faith-village-1": true,
+        "faith-village-2": true,
+        "faith-village-3": true,
+        "faith-village-4": true,
+        "faith-village-5": true,
+        "faith-village-6": true,
+        "faith-village-7": false,
+        "faith-village-8": false,
+        "faith-village-9": false,
+        "faith-village-10": false
+      }
+    }
+  },
+  {
+    "name": "levels 1-6 done",
+    "input": {
+      "progress": {
+        "version": 1,
+        "xp": 0,
+        "stars": {
+          "faith-village-1": 3,
+          "faith-village-2": 3,
+          "faith-village-3": 3,
+          "faith-village-4": 3,
+          "faith-village-5": 3,
+          "faith-village-6": 3
+        },
+        "completed": [
+          "faith-village-1",
+          "faith-village-2",
+          "faith-village-3",
+          "faith-village-4",
+          "faith-village-5",
+          "faith-village-6"
+        ],
+        "revealed": [],
+        "pendingReveal": null,
+        "settings": {
+          "reducedMotion": null,
+          "sound": false,
+          "avatar": 0
+        }
+      }
+    },
+    "expected": {
+      "display": {
+        "faith-village": "playable",
+        "prayer-garden": "clouded",
+        "ramadan-valley": "clouded",
+        "eid-village": "clouded",
+        "hajj-journey": "clouded",
+        "kindness-kingdom": "clouded",
+        "letter-island": "preview",
+        "sound-forest": "clouded",
+        "reading-mountain": "clouded",
+        "juz-amma-garden": "clouded",
+        "quran-journey": "clouded"
+      },
+      "info": {
+        "faith-village": {
+          "state": "in-progress",
+          "levelIds": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "done": 6,
+          "stars": 18
+        },
+        "prayer-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "ramadan-valley": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "eid-village": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "hajj-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "kindness-kingdom": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "letter-island": {
+          "state": "coming-soon",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "sound-forest": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "reading-mountain": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "juz-amma-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "quran-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        }
+      },
+      "nextQuest": {
+        "A": "faith-village-7",
+        "B": null
+      },
+      "totals": {
+        "all": {
+          "done": 6,
+          "total": 10,
+          "stars": 18,
+          "maxStars": 30
+        },
+        "A": {
+          "done": 6,
+          "total": 10,
+          "stars": 18,
+          "maxStars": 30
+        },
+        "B": {
+          "done": 0,
+          "total": 0,
+          "stars": 0,
+          "maxStars": 0
+        }
+      },
+      "unlocked": {
+        "faith-village-1": true,
+        "faith-village-2": true,
+        "faith-village-3": true,
+        "faith-village-4": true,
+        "faith-village-5": true,
+        "faith-village-6": true,
+        "faith-village-7": true,
+        "faith-village-8": false,
+        "faith-village-9": false,
+        "faith-village-10": false
+      }
+    }
+  },
+  {
+    "name": "all ten done",
+    "input": {
+      "progress": {
+        "version": 1,
+        "xp": 0,
+        "stars": {
+          "faith-village-1": 3,
+          "faith-village-2": 3,
+          "faith-village-3": 3,
+          "faith-village-4": 3,
+          "faith-village-5": 3,
+          "faith-village-6": 3,
+          "faith-village-7": 3,
+          "faith-village-8": 3,
+          "faith-village-9": 3,
+          "faith-village-10": 3
+        },
+        "completed": [
+          "faith-village-1",
+          "faith-village-2",
+          "faith-village-3",
+          "faith-village-4",
+          "faith-village-5",
+          "faith-village-6",
+          "faith-village-7",
+          "faith-village-8",
+          "faith-village-9",
+          "faith-village-10"
+        ],
+        "revealed": [],
+        "pendingReveal": null,
+        "settings": {
+          "reducedMotion": null,
+          "sound": false,
+          "avatar": 0
+        }
+      }
+    },
+    "expected": {
+      "display": {
+        "faith-village": "playable",
+        "prayer-garden": "clouded",
+        "ramadan-valley": "clouded",
+        "eid-village": "clouded",
+        "hajj-journey": "clouded",
+        "kindness-kingdom": "clouded",
+        "letter-island": "preview",
+        "sound-forest": "clouded",
+        "reading-mountain": "clouded",
+        "juz-amma-garden": "clouded",
+        "quran-journey": "clouded"
+      },
+      "info": {
+        "faith-village": {
+          "state": "completed",
+          "levelIds": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "done": 10,
+          "stars": 30
+        },
+        "prayer-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "ramadan-valley": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "eid-village": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "hajj-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "kindness-kingdom": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "letter-island": {
+          "state": "coming-soon",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "sound-forest": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "reading-mountain": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "juz-amma-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "quran-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        }
+      },
+      "nextQuest": {
+        "A": null,
+        "B": null
+      },
+      "totals": {
+        "all": {
+          "done": 10,
+          "total": 10,
+          "stars": 30,
+          "maxStars": 30
+        },
+        "A": {
+          "done": 10,
+          "total": 10,
+          "stars": 30,
+          "maxStars": 30
+        },
+        "B": {
+          "done": 0,
+          "total": 0,
+          "stars": 0,
+          "maxStars": 0
+        }
+      },
+      "unlocked": {
+        "faith-village-1": true,
+        "faith-village-2": true,
+        "faith-village-3": true,
+        "faith-village-4": true,
+        "faith-village-5": true,
+        "faith-village-6": true,
+        "faith-village-7": true,
+        "faith-village-8": true,
+        "faith-village-9": true,
+        "faith-village-10": true
+      }
+    }
+  },
+  {
+    "name": "world revealed and pending",
+    "input": {
+      "progress": {
+        "version": 1,
+        "xp": 0,
+        "stars": {},
+        "completed": [
+          "faith-village-1"
+        ],
+        "revealed": [
+          "prayer-garden"
+        ],
+        "pendingReveal": "prayer-garden",
+        "settings": {
+          "reducedMotion": null,
+          "sound": false,
+          "avatar": 0
+        }
+      }
+    },
+    "expected": {
+      "display": {
+        "faith-village": "playable",
+        "prayer-garden": "clouded",
+        "ramadan-valley": "clouded",
+        "eid-village": "clouded",
+        "hajj-journey": "clouded",
+        "kindness-kingdom": "clouded",
+        "letter-island": "preview",
+        "sound-forest": "clouded",
+        "reading-mountain": "clouded",
+        "juz-amma-garden": "clouded",
+        "quran-journey": "clouded"
+      },
+      "info": {
+        "faith-village": {
+          "state": "in-progress",
+          "levelIds": [
+            "faith-village-1",
+            "faith-village-2",
+            "faith-village-3",
+            "faith-village-4",
+            "faith-village-5",
+            "faith-village-6",
+            "faith-village-7",
+            "faith-village-8",
+            "faith-village-9",
+            "faith-village-10"
+          ],
+          "done": 1,
+          "stars": 0
+        },
+        "prayer-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "ramadan-valley": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "eid-village": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "hajj-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "kindness-kingdom": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "letter-island": {
+          "state": "coming-soon",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "sound-forest": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "reading-mountain": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "juz-amma-garden": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        },
+        "quran-journey": {
+          "state": "locked",
+          "levelIds": [],
+          "done": 0,
+          "stars": 0
+        }
+      },
+      "nextQuest": {
+        "A": "faith-village-2",
+        "B": null
+      },
+      "totals": {
+        "all": {
+          "done": 1,
+          "total": 10,
+          "stars": 0,
+          "maxStars": 30
+        },
+        "A": {
+          "done": 1,
+          "total": 10,
+          "stars": 0,
+          "maxStars": 30
+        },
+        "B": {
+          "done": 0,
+          "total": 0,
+          "stars": 0,
+          "maxStars": 0
+        }
+      },
+      "unlocked": {
+        "faith-village-1": true,
+        "faith-village-2": true,
+        "faith-village-3": false,
+        "faith-village-4": false,
+        "faith-village-5": false,
+        "faith-village-6": false,
+        "faith-village-7": false,
+        "faith-village-8": false,
+        "faith-village-9": false,
+        "faith-village-10": false
+      }
+    }
+  }
+]

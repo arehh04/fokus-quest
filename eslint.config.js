@@ -5,7 +5,18 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**', '.codegraph/**', 'apps/web/public/**'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/coverage/**',
+      '**/node_modules/**',
+      '.codegraph/**',
+      'apps/web/public/**',
+      '.tools/**',
+      'build/**',
+      'game/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

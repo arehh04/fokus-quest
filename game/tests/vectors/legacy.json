@@ -1,0 +1,278 @@
+{
+  "sanitize": [
+    {
+      "name": "valid",
+      "input": {
+        "version": 1,
+        "xp": 120,
+        "stars": {
+          "faith-village-2": 2,
+          "faith-village-1": 3
+        },
+        "completed": [
+          "faith-village-2",
+          "faith-village-1"
+        ],
+        "revealed": [
+          "prayer-garden"
+        ]
+      },
+      "expected": {
+        "payload": {
+          "xp": 120,
+          "stars": {
+            "faith-village-2": 2,
+            "faith-village-1": 3
+          },
+          "completed": [
+            "faith-village-1",
+            "faith-village-2"
+          ],
+          "revealed": [
+            "prayer-garden"
+          ]
+        },
+        "canonical": "{\"completed\":[\"faith-village-1\",\"faith-village-2\"],\"revealed\":[\"prayer-garden\"],\"stars\":{\"faith-village-1\":3,\"faith-village-2\":2},\"xp\":120}",
+        "hash": "7f3f7b19e41f88058b012dbaa5a80beb3bca7b88b0977dc1b7d9102dfa6bf78f"
+      }
+    },
+    {
+      "name": "not an object",
+      "input": "text",
+      "expected": {
+        "payload": {
+          "xp": 0,
+          "stars": {},
+          "completed": [],
+          "revealed": []
+        },
+        "canonical": "{\"completed\":[],\"revealed\":[],\"stars\":{},\"xp\":0}",
+        "hash": "1079fa5bf734b977919e46122aa4f8d42cdf5722baca0db150f646d14524c8d6"
+      }
+    },
+    {
+      "name": "null",
+      "input": null,
+      "expected": {
+        "payload": {
+          "xp": 0,
+          "stars": {},
+          "completed": [],
+          "revealed": []
+        },
+        "canonical": "{\"completed\":[],\"revealed\":[],\"stars\":{},\"xp\":0}",
+        "hash": "1079fa5bf734b977919e46122aa4f8d42cdf5722baca0db150f646d14524c8d6"
+      }
+    },
+    {
+      "name": "wrong version",
+      "input": {
+        "version": 2,
+        "xp": 120,
+        "stars": {
+          "faith-village-2": 2,
+          "faith-village-1": 3
+        },
+        "completed": [
+          "faith-village-2",
+          "faith-village-1"
+        ],
+        "revealed": [
+          "prayer-garden"
+        ]
+      },
+      "expected": {
+        "payload": {
+          "xp": 0,
+          "stars": {},
+          "completed": [],
+          "revealed": []
+        },
+        "canonical": "{\"completed\":[],\"revealed\":[],\"stars\":{},\"xp\":0}",
+        "hash": "1079fa5bf734b977919e46122aa4f8d42cdf5722baca0db150f646d14524c8d6"
+      }
+    },
+    {
+      "name": "unknown ids dropped",
+      "input": {
+        "version": 1,
+        "xp": 120,
+        "stars": {
+          "faith-village-2": 2,
+          "faith-village-1": 3,
+          "faith-village-6": 3,
+          "nope": 1
+        },
+        "completed": [
+          "faith-village-2",
+          "faith-village-1",
+          "faith-village-6"
+        ],
+        "revealed": [
+          "prayer-garden"
+        ]
+      },
+      "expected": {
+        "payload": {
+          "xp": 120,
+          "stars": {
+            "faith-village-2": 2,
+            "faith-village-1": 3
+          },
+          "completed": [
+            "faith-village-1",
+            "faith-village-2"
+          ],
+          "revealed": [
+            "prayer-garden"
+          ]
+        },
+        "canonical": "{\"completed\":[\"faith-village-1\",\"faith-village-2\"],\"revealed\":[\"prayer-garden\"],\"stars\":{\"faith-village-1\":3,\"faith-village-2\":2},\"xp\":120}",
+        "hash": "7f3f7b19e41f88058b012dbaa5a80beb3bca7b88b0977dc1b7d9102dfa6bf78f"
+      }
+    },
+    {
+      "name": "bad numbers",
+      "input": {
+        "version": 1,
+        "xp": -1,
+        "stars": {
+          "faith-village-1": 4,
+          "faith-village-2": 1.5
+        },
+        "completed": [
+          "faith-village-1",
+          "faith-village-1",
+          7
+        ],
+        "revealed": []
+      },
+      "expected": {
+        "payload": {
+          "xp": 0,
+          "stars": {},
+          "completed": [
+            "faith-village-1"
+          ],
+          "revealed": []
+        },
+        "canonical": "{\"completed\":[\"faith-village-1\"],\"revealed\":[],\"stars\":{},\"xp\":0}",
+        "hash": "40b087953b89ce42f9526b0c3bc3514143e0ad06472f431a87821f6b738b0374"
+      }
+    },
+    {
+      "name": "xp over limit",
+      "input": {
+        "version": 1,
+        "xp": 2000000,
+        "stars": {},
+        "completed": [],
+        "revealed": []
+      },
+      "expected": {
+        "payload": {
+          "xp": 0,
+          "stars": {},
+          "completed": [],
+          "revealed": []
+        },
+        "canonical": "{\"completed\":[],\"revealed\":[],\"stars\":{},\"xp\":0}",
+        "hash": "1079fa5bf734b977919e46122aa4f8d42cdf5722baca0db150f646d14524c8d6"
+      }
+    },
+    {
+      "name": "stars is an array",
+      "input": {
+        "version": 1,
+        "xp": 5,
+        "stars": [
+          "x"
+        ],
+        "completed": [],
+        "revealed": []
+      },
+      "expected": {
+        "payload": {
+          "xp": 5,
+          "stars": {},
+          "completed": [],
+          "revealed": []
+        },
+        "canonical": "{\"completed\":[],\"revealed\":[],\"stars\":{},\"xp\":5}",
+        "hash": "bc16b9205478ddb807cc161ae65b6be159a50a147a1e0fc456529f5838519baf"
+      }
+    }
+  ],
+  "canonical": [
+    {
+      "name": "sorted keys",
+      "input": {
+        "b": 1,
+        "a": [
+          3,
+          {
+            "d": 1,
+            "c": 2
+          }
+        ]
+      },
+      "expected": {
+        "canonical": "{\"a\":[3,{\"c\":2,\"d\":1}],\"b\":1}",
+        "hash": "428c4dd2745d2dac6debdae82c11ac5aa985bb53f85830ea140b8efcec21a1ca"
+      }
+    },
+    {
+      "name": "escapes",
+      "input": {
+        "s": "quote \" back \\ newline \n tab \t"
+      },
+      "expected": {
+        "canonical": "{\"s\":\"quote \\\" back \\\\ newline \\n tab \\t\"}",
+        "hash": "fc826b7a8aeafc642d4a8492407c917dbfd1e6e3ed4e7927e158409304f549a2"
+      }
+    },
+    {
+      "name": "unicode",
+      "input": {
+        "s": "café ☃"
+      },
+      "expected": {
+        "canonical": "{\"s\":\"café ☃\"}",
+        "hash": "2db347d88d02b0c8709018aecaee71bd9747fc140535835687911dec32964abf"
+      }
+    },
+    {
+      "name": "numbers",
+      "input": {
+        "a": 0,
+        "b": -5,
+        "c": 1.5,
+        "d": 1e+21
+      },
+      "expected": {
+        "canonical": "{\"a\":0,\"b\":-5,\"c\":1.5,\"d\":1e+21}",
+        "hash": "5cc74cecb5f6f7fdccba4659a997db8e4a61f375604fc25ebf04f9ea310d59ab"
+      }
+    },
+    {
+      "name": "nested empty",
+      "input": {
+        "a": [],
+        "b": {},
+        "c": null,
+        "d": true
+      },
+      "expected": {
+        "canonical": "{\"a\":[],\"b\":{},\"c\":null,\"d\":true}",
+        "hash": "29e92270a918d56ddb712e1f75f63ab2eb1ab4a34575e9efa5fced07c25641de"
+      }
+    }
+  ],
+  "levelIds": [
+    "faith-village-1",
+    "faith-village-2",
+    "faith-village-3",
+    "faith-village-4",
+    "faith-village-5"
+  ]
+}

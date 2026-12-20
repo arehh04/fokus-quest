@@ -1,0 +1,360 @@
+[
+  {
+    "name": "eventually, none",
+    "input": {
+      "rule": {
+        "type": "all_items_eventually_correct"
+      },
+      "evidence": {
+        "items": []
+      }
+    },
+    "expected": {
+      "met": false,
+      "reasons": [
+        "no_items"
+      ]
+    }
+  },
+  {
+    "name": "eventually, all",
+    "input": {
+      "rule": {
+        "type": "all_items_eventually_correct"
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "solat",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "zakat",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 2,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": true,
+      "reasons": []
+    }
+  },
+  {
+    "name": "eventually, one missing",
+    "input": {
+      "rule": {
+        "type": "all_items_eventually_correct"
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "solat",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "zakat",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": false,
+            "triesInPlay": 2,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": false,
+      "reasons": [
+        "not_correct:zakat"
+      ]
+    }
+  },
+  {
+    "name": "ratio 0.5 met",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.5
+          }
+        ]
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "a",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "b",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 2,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": true,
+      "reasons": []
+    }
+  },
+  {
+    "name": "ratio 0.6 not met (reason has two decimals)",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.6
+          }
+        ]
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "a",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "b",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 2,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": false,
+      "reasons": [
+        "first_try_ratio:0.50<0.60"
+      ]
+    }
+  },
+  {
+    "name": "ratio 4/6 exactly",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.6666666666666666
+          }
+        ]
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "i1",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "i2",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "i3",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "i4",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "i5",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 2,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "i6",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 2,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": true,
+      "reasons": []
+    }
+  },
+  {
+    "name": "ratio none",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "min_first_try_ratio",
+            "min": 0.5
+          }
+        ]
+      },
+      "evidence": {
+        "items": []
+      }
+    },
+    "expected": {
+      "met": false,
+      "reasons": [
+        "no_items",
+        "no_items"
+      ]
+    }
+  },
+  {
+    "name": "max tries 3 met with 3 tries",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 3
+          }
+        ]
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "a",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 3,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": true,
+      "reasons": []
+    }
+  },
+  {
+    "name": "max tries 2 not met with 3 tries",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 2
+          }
+        ]
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "a",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 3,
+            "triesInReview": 0
+          },
+          {
+            "itemId": "b",
+            "firstTryCorrect": true,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 0
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": false,
+      "reasons": [
+        "too_many_tries:a"
+      ]
+    }
+  },
+  {
+    "name": "max tries, eventually correct in review only",
+    "input": {
+      "rule": {
+        "type": "all_of",
+        "rules": [
+          {
+            "type": "all_items_eventually_correct"
+          },
+          {
+            "type": "max_tries_per_item",
+            "max": 2
+          }
+        ]
+      },
+      "evidence": {
+        "items": [
+          {
+            "itemId": "a",
+            "firstTryCorrect": false,
+            "eventuallyCorrect": true,
+            "triesInPlay": 1,
+            "triesInReview": 1
+          }
+        ]
+      }
+    },
+    "expected": {
+      "met": true,
+      "reasons": []
+    }
+  }
+]

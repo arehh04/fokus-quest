@@ -1,0 +1,1048 @@
+[
+  {
+    "name": "level_intro seed 0",
+    "input": {
+      "input": {
+        "event": "level_intro",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "level_intro.1",
+      "base": "Welcome! Let us explore this level together.",
+      "text": "Welcome! Let us explore this level together.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "level_intro seed 1",
+    "input": {
+      "input": {
+        "event": "level_intro",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "level_intro.2",
+      "base": "Ready when you are. Take your time.",
+      "text": "Ready when you are. Take your time.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "level_intro seed 2",
+    "input": {
+      "input": {
+        "event": "level_intro",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "level_intro.3",
+      "base": "A new level is waiting for you. Let us begin!",
+      "text": "A new level is waiting for you. Let us begin!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "level_intro seed 5",
+    "input": {
+      "input": {
+        "event": "level_intro",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "level_intro.2",
+      "base": "Ready when you are. Take your time.",
+      "text": "Ready when you are. Take your time.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "level_intro seed 17",
+    "input": {
+      "input": {
+        "event": "level_intro",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "level_intro.2",
+      "base": "Ready when you are. Take your time.",
+      "text": "Ready when you are. Take your time.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "correct seed 0",
+    "input": {
+      "input": {
+        "event": "correct",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "correct.1",
+      "base": "Well done!",
+      "text": "Well done!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "correct seed 1",
+    "input": {
+      "input": {
+        "event": "correct",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "correct.2",
+      "base": "Nice thinking!",
+      "text": "Nice thinking!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "correct seed 2",
+    "input": {
+      "input": {
+        "event": "correct",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "correct.3",
+      "base": "You got it!",
+      "text": "You got it!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "correct seed 5",
+    "input": {
+      "input": {
+        "event": "correct",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "correct.2",
+      "base": "Nice thinking!",
+      "text": "Nice thinking!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "correct seed 17",
+    "input": {
+      "input": {
+        "event": "correct",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "correct.2",
+      "base": "Nice thinking!",
+      "text": "Nice thinking!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "try_again seed 0",
+    "input": {
+      "input": {
+        "event": "try_again",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "try_again.1",
+      "base": "Good try. Have another look.",
+      "text": "Good try. Have another look.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "try_again seed 1",
+    "input": {
+      "input": {
+        "event": "try_again",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "try_again.2",
+      "base": "Almost there. You can try again.",
+      "text": "Almost there. You can try again.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "try_again seed 2",
+    "input": {
+      "input": {
+        "event": "try_again",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "try_again.3",
+      "base": "Thank you for trying. Take another look.",
+      "text": "Thank you for trying. Take another look.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "try_again seed 5",
+    "input": {
+      "input": {
+        "event": "try_again",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "try_again.2",
+      "base": "Almost there. You can try again.",
+      "text": "Almost there. You can try again.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "try_again seed 17",
+    "input": {
+      "input": {
+        "event": "try_again",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "try_again.2",
+      "base": "Almost there. You can try again.",
+      "text": "Almost there. You can try again.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "streak seed 0",
+    "input": {
+      "input": {
+        "event": "streak",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "streak.1",
+      "base": "You are on a roll. Keep it up!",
+      "text": "You are on a roll. Keep it up!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "streak seed 1",
+    "input": {
+      "input": {
+        "event": "streak",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "streak.2",
+      "base": "Look at you go. Lovely work!",
+      "text": "Look at you go. Lovely work!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "streak seed 2",
+    "input": {
+      "input": {
+        "event": "streak",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "streak.3",
+      "base": "One after another. You are doing so well!",
+      "text": "One after another. You are doing so well!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "streak seed 5",
+    "input": {
+      "input": {
+        "event": "streak",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "streak.2",
+      "base": "Look at you go. Lovely work!",
+      "text": "Look at you go. Lovely work!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "streak seed 17",
+    "input": {
+      "input": {
+        "event": "streak",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "streak.2",
+      "base": "Look at you go. Lovely work!",
+      "text": "Look at you go. Lovely work!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "break_offer seed 0",
+    "input": {
+      "input": {
+        "event": "break_offer",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "break_offer.1",
+      "base": "A short rest is a good idea. Come back whenever you like.",
+      "text": "A short rest is a good idea. Come back whenever you like.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "break_offer seed 1",
+    "input": {
+      "input": {
+        "event": "break_offer",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "break_offer.2",
+      "base": "Stretch, breathe and have a sip of water if you like.",
+      "text": "Stretch, breathe and have a sip of water if you like.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "break_offer seed 2",
+    "input": {
+      "input": {
+        "event": "break_offer",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "break_offer.3",
+      "base": "You have worked hard. A little break is here for you.",
+      "text": "You have worked hard. A little break is here for you.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "break_offer seed 5",
+    "input": {
+      "input": {
+        "event": "break_offer",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "break_offer.2",
+      "base": "Stretch, breathe and have a sip of water if you like.",
+      "text": "Stretch, breathe and have a sip of water if you like.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "break_offer seed 17",
+    "input": {
+      "input": {
+        "event": "break_offer",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "break_offer.2",
+      "base": "Stretch, breathe and have a sip of water if you like.",
+      "text": "Stretch, breathe and have a sip of water if you like.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "resume seed 0",
+    "input": {
+      "input": {
+        "event": "resume",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "resume.1",
+      "base": "Welcome back. Let us carry on when you are ready.",
+      "text": "Welcome back. Let us carry on when you are ready.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "resume seed 1",
+    "input": {
+      "input": {
+        "event": "resume",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "resume.2",
+      "base": "Ready again. Your progress is safe.",
+      "text": "Ready again. Your progress is safe.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "resume seed 2",
+    "input": {
+      "input": {
+        "event": "resume",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "resume.3",
+      "base": "Good to see you again. Let us keep going.",
+      "text": "Good to see you again. Let us keep going.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "resume seed 5",
+    "input": {
+      "input": {
+        "event": "resume",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "resume.2",
+      "base": "Ready again. Your progress is safe.",
+      "text": "Ready again. Your progress is safe.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "resume seed 17",
+    "input": {
+      "input": {
+        "event": "resume",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "resume.2",
+      "base": "Ready again. Your progress is safe.",
+      "text": "Ready again. Your progress is safe.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "review_start seed 0",
+    "input": {
+      "input": {
+        "event": "review_start",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "review_start.1",
+      "base": "Let us look at these ideas once more.",
+      "text": "Let us look at these ideas once more.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "review_start seed 1",
+    "input": {
+      "input": {
+        "event": "review_start",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "review_start.2",
+      "base": "A quick review will help these ideas stick.",
+      "text": "A quick review will help these ideas stick.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "review_start seed 2",
+    "input": {
+      "input": {
+        "event": "review_start",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "review_start.3",
+      "base": "Time for a friendly look back at what we met.",
+      "text": "Time for a friendly look back at what we met.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "review_start seed 5",
+    "input": {
+      "input": {
+        "event": "review_start",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "review_start.2",
+      "base": "A quick review will help these ideas stick.",
+      "text": "A quick review will help these ideas stick.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "review_start seed 17",
+    "input": {
+      "input": {
+        "event": "review_start",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "review_start.2",
+      "base": "A quick review will help these ideas stick.",
+      "text": "A quick review will help these ideas stick.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "level_complete seed 0",
+    "input": {
+      "input": {
+        "event": "level_complete",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "level_complete.1",
+      "base": "You finished this level. Well done!",
+      "text": "You finished this level. Well done!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "level_complete seed 1",
+    "input": {
+      "input": {
+        "event": "level_complete",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "level_complete.2",
+      "base": "Level complete. Great learning today!",
+      "text": "Level complete. Great learning today!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "level_complete seed 2",
+    "input": {
+      "input": {
+        "event": "level_complete",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "level_complete.3",
+      "base": "You kept going and it paid off!",
+      "text": "You kept going and it paid off!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "level_complete seed 5",
+    "input": {
+      "input": {
+        "event": "level_complete",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "level_complete.2",
+      "base": "Level complete. Great learning today!",
+      "text": "Level complete. Great learning today!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "level_complete seed 17",
+    "input": {
+      "input": {
+        "event": "level_complete",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "level_complete.2",
+      "base": "Level complete. Great learning today!",
+      "text": "Level complete. Great learning today!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  },
+  {
+    "name": "world_reveal seed 0",
+    "input": {
+      "input": {
+        "event": "world_reveal",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "world_reveal.1",
+      "base": "The mist is clearing. A new place to explore!",
+      "text": "The mist is clearing. A new place to explore!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "world_reveal seed 1",
+    "input": {
+      "input": {
+        "event": "world_reveal",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "world_reveal.2",
+      "base": "Look, a new part of the map has appeared!",
+      "text": "Look, a new part of the map has appeared!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "world_reveal seed 2",
+    "input": {
+      "input": {
+        "event": "world_reveal",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 2
+    },
+    "expected": {
+      "key": "world_reveal.3",
+      "base": "The clouds are parting. Let us go and see.",
+      "text": "The clouds are parting. Let us go and see.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "world_reveal seed 5",
+    "input": {
+      "input": {
+        "event": "world_reveal",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 5
+    },
+    "expected": {
+      "key": "world_reveal.2",
+      "base": "Look, a new part of the map has appeared!",
+      "text": "Look, a new part of the map has appeared!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "world_reveal seed 17",
+    "input": {
+      "input": {
+        "event": "world_reveal",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 17
+    },
+    "expected": {
+      "key": "world_reveal.2",
+      "base": "Look, a new part of the map has appeared!",
+      "text": "Look, a new part of the map has appeared!",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "adapted simplify-choices seed 0",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "simplify-choices"
+        },
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "adapted.simplify-choices.1",
+      "base": "I made this a little easier for you. Hints are ready if you want them.",
+      "text": "I made this a little easier for you. Hints are ready if you want them.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "adapted simplify-choices seed 3",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "simplify-choices"
+        },
+        "locale": "en"
+      },
+      "seed": 3
+    },
+    "expected": {
+      "key": "adapted.simplify-choices.1",
+      "base": "I made this a little easier for you. Hints are ready if you want them.",
+      "text": "I made this a little easier for you. Hints are ready if you want them.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "adapted offer-hint seed 0",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "offer-hint"
+        },
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "adapted.offer-hint.1",
+      "base": "A hint is ready whenever you want it.",
+      "text": "A hint is ready whenever you want it.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "adapted offer-hint seed 3",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "offer-hint"
+        },
+        "locale": "en"
+      },
+      "seed": 3
+    },
+    "expected": {
+      "key": "adapted.offer-hint.1",
+      "base": "A hint is ready whenever you want it.",
+      "text": "A hint is ready whenever you want it.",
+      "source": "catalog",
+      "mood": "gentle"
+    }
+  },
+  {
+    "name": "adapted switch-activity seed 0",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "switch-activity"
+        },
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "adapted.switch-activity.1",
+      "base": "Let's try a different game for a little while.",
+      "text": "Let's try a different game for a little while.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "adapted switch-activity seed 3",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "switch-activity"
+        },
+        "locale": "en"
+      },
+      "seed": 3
+    },
+    "expected": {
+      "key": "adapted.switch-activity.1",
+      "base": "Let's try a different game for a little while.",
+      "text": "Let's try a different game for a little while.",
+      "source": "catalog",
+      "mood": "cheer"
+    }
+  },
+  {
+    "name": "adapted offer-break seed 0",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "offer-break"
+        },
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "adapted.offer-break.1",
+      "base": "A little rest is here if you would like one.",
+      "text": "A little rest is here if you would like one.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "adapted offer-break seed 3",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "offer-break"
+        },
+        "locale": "en"
+      },
+      "seed": 3
+    },
+    "expected": {
+      "key": "adapted.offer-break.1",
+      "base": "A little rest is here if you would like one.",
+      "text": "A little rest is here if you would like one.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "adapted gentle-nudge seed 0",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "gentle-nudge"
+        },
+        "locale": "en"
+      },
+      "seed": 0
+    },
+    "expected": {
+      "key": "adapted.gentle-nudge.1",
+      "base": "Take your time. There is no rush.",
+      "text": "Take your time. There is no rush.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "adapted gentle-nudge seed 3",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {
+          "adaptation": "gentle-nudge"
+        },
+        "locale": "en"
+      },
+      "seed": 3
+    },
+    "expected": {
+      "key": "adapted.gentle-nudge.1",
+      "base": "Take your time. There is no rush.",
+      "text": "Take your time. There is no rush.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "adapted without kind",
+    "input": {
+      "input": {
+        "event": "adapted",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": 1
+    },
+    "expected": {
+      "key": "adapted.2",
+      "base": "Let us try it a slightly different way together.",
+      "text": "Let us try it a slightly different way together.",
+      "source": "catalog",
+      "mood": "calm"
+    }
+  },
+  {
+    "name": "negative seed",
+    "input": {
+      "input": {
+        "event": "correct",
+        "facts": {},
+        "locale": "en"
+      },
+      "seed": -3
+    },
+    "expected": {
+      "key": "correct.4",
+      "base": "Great effort!",
+      "text": "Great effort!",
+      "source": "catalog",
+      "mood": "proud"
+    }
+  }
+]
