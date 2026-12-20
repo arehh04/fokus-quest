@@ -89,6 +89,14 @@ static func _special_cases() -> Array:
 	h5[2][4] = "0"
 	h5[3][2] = "0"
 	cases.append({"name": "h5", "rows": _join(h5), "a": [2, 2], "b": [2, 3]})
+	# Tie: swapping (2,4) with (2,5) forms a horizontal 4 of kind 2 containing a and a vertical 4 of kind 1 containing b.
+	var tie := _copy(base)
+	for c in [1, 2, 3, 5]:
+		tie[2][c] = "2"
+	tie[2][4] = "1"
+	for r in [0, 1, 3]:
+		tie[r][5] = "1"
+	cases.append({"name": "tie", "rows": _join(tie), "a": [4, 2], "b": [5, 2]})
 	return cases
 
 

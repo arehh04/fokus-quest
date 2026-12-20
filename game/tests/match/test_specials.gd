@@ -10,6 +10,8 @@ func test_special_creation_cells_and_values() -> void:
 	var cases: Array = GoldenCases._special_cases()
 	var want := {"h4": [16, 1], "v4": [14, 2], "h5": [16, 3]}
 	for sc in cases:
+		if sc["name"] == "tie":
+			continue
 		var board := MatchHelpers.board_from(sc["rows"], true, 3)
 		var res := Resolver.resolve(board, MatchHelpers.vec(sc["a"]), MatchHelpers.vec(sc["b"]), 0)
 		var spawns := _spawn_steps(res)
@@ -17,6 +19,18 @@ func test_special_creation_cells_and_values() -> void:
 		if spawns.size() == 1:
 			assert_eq([spawns[0]["cell"], spawns[0]["special"]], want[sc["name"]], sc["name"])
 		assert_null(res.answer if sc["name"] == "h4" and false else null)
+
+
+func test_special_tie_two_groups_spawn_at_own_swap_cells() -> void:
+	var sc: Dictionary = {}
+	for c in GoldenCases._special_cases():
+		if c["name"] == "tie":
+			sc = c
+	var board := MatchHelpers.board_from(sc["rows"], true, 3)
+	var res := Resolver.resolve(board, MatchHelpers.vec(sc["a"]), MatchHelpers.vec(sc["b"]), 0)
+	var got: Array = _spawn_steps(res).map(func(s): return [s["cell"], s["special"]])
+	# Group order is earliest first cell: the vertical 4 (col 5) comes before the horizontal 4 (row 2).
+	assert_eq(got, [[19, 2], [18, 1]])
 
 
 func test_no_specials_when_disabled() -> void:
