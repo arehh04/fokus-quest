@@ -140,8 +140,8 @@ export default function AdventureMap({ journey, progress, questWorldId, justReve
             aria-label={`${w.name}. ${display === 'playable' ? 'Playable' : display === 'preview' ? 'Preview' : 'Hidden in the mist'}`}
           >
             {quest && (
-              <span className="am-go" aria-hidden="true">
-                <Icon name="play" size={12} /> Play
+              <span className="am-go" aria-hidden="true" data-text="Play">
+                <Icon name="play" size={12} />
               </span>
             )}
             <m.span
@@ -170,11 +170,14 @@ export default function AdventureMap({ journey, progress, questWorldId, justReve
                 {info.state === 'completed' && <Icon name="star" size={14} />}
                 {w.name}
               </span>
-              <span className="am-state">
-                {info.levels.length > 0 && info.state !== 'locked' && info.state !== 'coming-soon'
-                  ? `Lv ${info.done}/${info.levels.length}`
-                  : STATE_LABEL[info.state]}
-              </span>
+              <span
+                className="am-state"
+                data-text={
+                  info.levels.length > 0 && info.state !== 'locked' && info.state !== 'coming-soon'
+                    ? `Lv ${info.done}/${info.levels.length}`
+                    : STATE_LABEL[info.state]
+                }
+              />
             </span>
           </button>
         );

@@ -55,7 +55,7 @@ export default function VillageTrail({ levels, progress, onPlay }: { levels: Lev
                 ))}
               </span>
             )}
-            {state === 'next' && <span className="vt-go" aria-hidden="true">Play</span>}
+            {state === 'next' && <span className="vt-go" aria-hidden="true" data-text="Play" />}
           </button>
         );
       })}

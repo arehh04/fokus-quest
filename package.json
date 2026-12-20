@@ -21,6 +21,7 @@
     "db:migrate": "node db/migrate-runner.mjs",
     "db:seed": "node --import tsx db/seed/seed.ts",
     "lint": "eslint . --max-warnings 0",
+    "perf": "node scripts/perf/lighthouse.mjs",
     "format:check": "prettier --check ."
   },
   "devDependencies": {

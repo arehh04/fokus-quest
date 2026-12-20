@@ -95,6 +95,7 @@
 .vt-stars { position: absolute; top: -22px; left: 50%; display: flex; gap: 2px; transform: translateX(-50%); }
 .vt-stars i { width: 18px; height: 18px; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); background: #d9d3c5; }
 .vt-stars i[data-on='true'] { background: #ffc934; }
+.vt-go::after, .am-go::after, .am-state::after { content: attr(data-text); }
 .vt-go { position: absolute; top: 100%; left: 50%; margin-top: 6px; padding: 2px var(--space-3); transform: translateX(-50%); border: 2px solid var(--gold-edge); border-radius: var(--radius-pill); background: var(--gold-1); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }
 @keyframes vt-glow { 50% { box-shadow: 0 5px 0 var(--gold-edge), 0 0 0 10px rgba(255, 214, 92, 0.3); } }
 .app[data-reduced='true'] .vt-stone { animation: none; transition: none; }

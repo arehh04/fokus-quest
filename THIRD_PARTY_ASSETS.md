@@ -21,5 +21,8 @@ Every runtime dependency of `apps/web` is listed here with its licence and sourc
 | `@testing-library/react`, `@testing-library/dom` | MIT | https://github.com/testing-library |
 | `vitest-axe`, `axe-core` | MIT, MPL-2.0 | https://github.com/chaance/vitest-axe, https://github.com/dequelabs/axe-core |
 | `@playwright/test` | Apache-2.0 | https://github.com/microsoft/playwright |
+| `@axe-core/playwright` | MPL-2.0 | https://github.com/dequelabs/axe-core-npm |
+| `lighthouse`, `chrome-launcher` | Apache-2.0 | https://github.com/GoogleChrome/lighthouse, https://github.com/GoogleChrome/chrome-launcher |
+| `autocannon` | MIT | https://github.com/mcollina/autocannon |
 | `msw`, `fake-indexeddb`, `jsdom` | MIT, Apache-2.0, MIT | https://github.com/mswjs/msw, https://github.com/dumbmatter/fakeIndexedDB, https://github.com/jsdom/jsdom |
 | `typescript`, `eslint`, `typescript-eslint` | Apache-2.0, MIT, MIT | https://github.com/microsoft/TypeScript, https://github.com/eslint/eslint |

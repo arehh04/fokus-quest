@@ -1,4 +1,5 @@
-import { m } from 'motion/react';
+import { useContext } from 'react';
+import { m, MotionConfigContext } from 'motion/react';
 import { Button, Card, Stat, StatList } from '../ui';
 import './play.css';
 
@@ -20,6 +21,7 @@ const STAR_PATH = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L
 
 /** Three stars appear one after another. Reduced motion shows them at once (see MotionProvider). */
 function StarSequence({ earned }: { earned: number }) {
+  const still = useContext(MotionConfigContext).reducedMotion === 'always';
   return (
     <div className="lc-stars" role="img" aria-label={`${earned} of 3 stars`}>
       {[0, 1, 2].map((i) => (
@@ -28,7 +30,7 @@ function StarSequence({ earned }: { earned: number }) {
           viewBox="0 0 24 24"
           className={`lc-star${i < earned ? ' on' : ''}`}
           aria-hidden="true"
-          initial={{ scale: 0.4, opacity: 0 }}
+          initial={still ? false : { scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.25 + i * 0.3, type: 'spring', stiffness: 260, damping: 14 }}
         >

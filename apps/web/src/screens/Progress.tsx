@@ -12,9 +12,9 @@ export interface ProgressFigures {
 
 function Tile({ value, label }: { value: string | number; label: string }) {
   return (
-    <li className="pg-tile" role="img" aria-label={`${value} ${label}`}>
-      <b aria-hidden="true">{value}</b>
-      <span aria-hidden="true">{label}</span>
+    <li className="pg-tile">
+      <b>{value}</b>
+      <span>{label}</span>
     </li>
   );
 }
@@ -34,9 +34,10 @@ function Track({ title, note, count, value, max }: { title: string; note: string
 
 function Badge({ label, earned, hint }: { label: string; earned: boolean; hint: string }) {
   return (
-    <li className="pg-badge" data-earned={earned} role="img" aria-label={`${label}: ${earned ? 'earned' : hint}`}>
+    <li className="pg-badge" data-earned={earned}>
       <span aria-hidden="true" className="pg-badge-icon">{earned ? '★' : '☆'}</span>
-      <span aria-hidden="true">{label}</span>
+      <span>{label}</span>
+      <span className="sr-only">{earned ? 'earned' : hint}</span>
     </li>
   );
 }

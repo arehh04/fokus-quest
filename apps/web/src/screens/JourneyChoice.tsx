@@ -14,18 +14,19 @@ export function JourneyCards({ progress, onChoose }: { progress: Progress; onCho
       {JOURNEYS.map((j) => {
         const worlds = WORLDS.filter((w) => w.journey === j.id);
         const t = journeyTotals(progress, j.id);
+        const levelsText = t.total > 0 ? `${t.done} of ${t.total} levels` : 'Coming soon';
         return (
-          <button key={j.id} type="button" className="jc-card" data-journey={j.id} aria-label={`${j.name}. ${j.subtitle}`} onClick={() => onChoose(j.id)}>
+          <button key={j.id} type="button" className="jc-card" data-journey={j.id} onClick={() => onChoose(j.id)}>
             <span className="jc-art" aria-hidden="true">
               {worlds.slice(0, 3).map((w) => (
                 <Landmark key={w.id} icon={w.icon} accent={w.palette.accent} ground={w.palette.ground} />
               ))}
             </span>
-            <span className="jc-name" aria-hidden="true">{j.name}</span>
-            <span className="jc-sub" aria-hidden="true">{j.subtitle}</span>
-            <span className="jc-meta" aria-hidden="true">
-              <Chip>{worlds.length} worlds</Chip>
-              <Chip>{t.total > 0 ? `${t.done} of ${t.total} levels` : 'Coming soon'}</Chip>
+            <span className="jc-name">{j.name}</span>{' '}
+            <span className="jc-sub">{j.subtitle}</span>{' '}
+            <span className="jc-meta">
+              <Chip>{worlds.length} worlds</Chip>{' '}
+              <Chip>{levelsText}</Chip>
             </span>
           </button>
         );

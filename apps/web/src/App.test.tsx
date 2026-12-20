@@ -194,7 +194,7 @@ describe('player journey', () => {
     click(btn('Okay'));
 
     // Switch to Journey A without finishing Journey B.
-    click(btn('Journey A'));
+    click(btn(/^Journey A/));
     expect(screen.getByRole('button', { name: 'Faith Village. Playable' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /Hidden in the mist/ })).toHaveLength(5);
   });
@@ -274,11 +274,13 @@ describe('adventure shell', () => {
     click(btn('Rewards'));
     expect(screen.getByRole('heading', { name: 'My learning progress' })).toBeTruthy();
     expect(btn('Rewards').getAttribute('aria-current')).toBe('page');
-    expect(screen.getByRole('img', { name: '70 XP earned' })).toBeTruthy();
-    expect(screen.getByRole('img', { name: '5 / 15 Stars collected' })).toBeTruthy(); // 5 levels x 3 stars
-    expect(screen.getByRole('img', { name: '2 / 5 Levels completed' })).toBeTruthy();
-    expect(screen.getByRole('img', { name: 'First Level: earned' })).toBeTruthy();
-    expect(screen.getByRole('img', { name: 'Pillar Explorer: finish Faith Village' })).toBeTruthy();
+    const totals = screen.getByRole('list', { name: 'Totals' }).textContent;
+    expect(totals).toContain('70XP earned');
+    expect(totals).toContain('5 / 15Stars collected'); // 5 levels x 3 stars
+    expect(totals).toContain('2 / 5Levels completed');
+    const badges = screen.getByRole('list', { name: 'Badges' }).textContent;
+    expect(badges).toContain('First Levelearned');
+    expect(badges).toContain('Pillar Explorerfinish Faith Village');
 
     // Continue Adventure opens the next unfinished level.
     click(btn('Continue Adventure'));

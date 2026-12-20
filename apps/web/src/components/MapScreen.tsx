@@ -48,7 +48,7 @@ export default function MapScreen({
             <button
               key={j.id}
               type="button"
-              aria-label={`Journey ${j.id}`}
+              aria-label={`Journey ${j.id}: ${j.id === 'A' ? 'Islamic Studies' : 'Quran Reading'}`}
               aria-pressed={j.id === journey}
               className={j.id === journey ? 'on' : ''}
               onClick={() => onChooseJourney(j.id)}
