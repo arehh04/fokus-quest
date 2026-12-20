@@ -146,19 +146,63 @@ Do not say:
 - **Bottom navigation** (hidden during a level): **Map** (illustrated journey map with the next-quest panel), **Journeys** (switch between the two journeys), **Rewards** (XP, stars, levels and worlds completed; no currencies or purchases), **Profile** (avatar choice, session summary, Settings, Reset demo).
 - Tapping any world opens its world sheet. Playable worlds list their levels and a Play button. Locked and coming-soon worlds explain why they cannot be played yet.
 
-## Illustrated scenes
+## UI architecture
 
-The illustrated screens in `apps/web/public/scenes/` come from the `photo/` folder. Each drawn button has a real, labelled button placed exactly over it.
+Every screen is real UI built from the design system. There are no scene pictures: the 14 JPEGs that used to sit in `apps/web/public/scenes/`, the `PhotoMap`/hotspot overlays and the scene URL helpers are gone, and `apps/web/src/noPictures.test.ts` fails if any come back. The `photo/` folder at the repository root holds the original reference pictures and is not shipped.
 
-| Scene | Where it appears |
-|---|---|
-| `title.jpg` | Level screen backdrop for Faith Village (the title screen itself is now drawn in SVG) |
-| `journeys.jpg` | Level screen backdrop for other worlds |
-| `break.jpg` | Break offer when the Focus Agent offers a break (Take a Break, Keep Playing) |
-| `rest.jpg` | Focus break screen (I'm Ready, Keep Resting). Resuming makes the next choices simpler, as the art says |
-| `celebrate.jpg` | Level complete banner, cropped so its drawn stars and numbers never show |
+| Folder (`apps/web/src/`) | What it holds |
+| --- | --- |
+| `design/` | Tokens (`tokens.css`), base CSS, and the motion layer (`motion.ts`, `MotionProvider.tsx`). Motion is loaded lazily and honours reduced motion |
+| `ui/` | Primitives: Button, IconButton, Card, Chip, ProgressBar, Screen, Dialog (Radix Dialog: focus trap, Escape, focus return) |
+| `scenes/` | `SceneBackdrop` and the SVG scene paths that replace the pictures |
+| `screens/` | Title, journey choice, adventure map, village trail, concept cards, break, level complete, progress, report, avatar and adventurer screens |
+| `components/` | HUD, bottom navigation, level flow, mini-games, sync status, original SVG art and Pipit |
 
-Not used: the three photos that draw Arabic letters (Listen and choose, Quran Oasis, Meet the Letters), because the content rules allow Arabic only from an approved source, and one duplicate of the Wudu screen. Drawn text that would be untrue in this build ("Progress Saved", "Your progress is saved") is covered with "Nothing is lost".
+Third-party libraries and fonts, with licences and sources, are in `THIRD_PARTY_ASSETS.md`. `apps/web/src/credits.test.ts` fails when a runtime dependency is missing from it.
+
+## Quality gates
+
+Run from the repository root. The e2e gates need the stack: `docker compose up -d --build` (web on http://localhost:8080), and `CHROME_PATH=/usr/bin/google-chrome` when Playwright browsers are not downloaded.
+
+| Gate | Command | What it checks |
+| --- | --- | --- |
+| Unit and component | `npm test` | shared rules, web components (jsdom, vitest-axe on the UI primitives), API routes |
+| Types and lint | `npm run typecheck`, `npm run lint` | `tsc --noEmit` in every workspace, ESLint with zero warnings allowed |
+| Build and budgets | `npm run build`, then `npm test -w @fokus-quest/web` | `bundleBudget.test.ts`: JS <= 180 kB gzip, CSS <= 20 kB gzip, dist <= 2 MB, no pictures |
+| End to end | `npm run e2e --workspace @fokus-quest/web` | everything below, in Chrome |
+| Accessibility | `e2e/a11y.spec.ts` | axe (WCAG 2 A/AA, 2.1 A/AA, best practice): no serious or critical violations on every screen at 390, 820 and 1280 px |
+| Visual | `e2e/visual.spec.ts` | screenshot baselines in `apps/web/e2e/__screenshots__` |
+| Keyboard | `e2e/keyboard.spec.ts` | title to level complete with the keyboard only, focus order, dialogs trap focus and return it |
+| Layout | `e2e/layout.spec.ts`, `e2e/journey.spec.ts` | no horizontal scroll, no control under 32 px |
+| Reduced motion | `e2e/reduced-motion.spec.ts` | nothing animates and no confetti |
+| Offline and AI | `e2e/offline-ai.spec.ts` | play with the API stopped, sync on return, AI endpoints failing, report page |
+| Performance | `npm run perf` (optional URL and run count: `node scripts/perf/lighthouse.mjs http://localhost:8080/ 3`) | Lighthouse mobile median: performance >= 0.90 and accessibility = 1.00, exit 1 otherwise |
+
+Regenerate screenshots only on purpose, after looking at the change:
+
+```bash
+CHROME_PATH=/usr/bin/google-chrome npm run e2e -w @fokus-quest/web -- visual --update-snapshots
+```
+
+Then run the visual gate twice without the flag to confirm the new baselines are stable, and commit the changed PNGs.
+
+### Measured results (before and after the rebuild)
+
+| Metric | Before (pictures) | After |
+| --- | ---: | ---: |
+| Lighthouse performance, title, mobile (median of 3) | 0.90 | 1.00 |
+| Lighthouse accessibility | 1.00 title, 0.98 map | 1.00 |
+| FCP / LCP | 928 ms / 3562 ms | 908 ms / 908 ms |
+| Title transfer | 368,950 B | 344,674 B |
+| Scene JPEGs | 14 (2.29 MB) | 0 |
+| `dist` total | 3.84 MB | 1.69 MB |
+| JS, gzip | 113.7 kB | 169.9 kB (motion, Radix Dialog, new screens) |
+| CSS, gzip | 17.85 kB | 14.2 kB |
+| `POST /sync`, batch of 20, p50 | 228 ms | 97 ms |
+| `POST /sync`, batch of 200, p50 | 1,506 ms | 691 ms |
+| `GET /catalog` | 244 req/s | 786 req/s |
+
+Backend numbers come from autocannon (10 connections, 15 s per case); run-to-run noise is about 10 %. The sync gain comes from prefetching known event ids and session owners in two queries, and the catalog gain from caching it per catalog version. The AI path is unchanged (companion p50 about 635 ms, quest plan about 1.6 s, 3 s timeout) and every AI feature keeps its deterministic twin.
 
 ## Publishing
 
@@ -169,7 +213,11 @@ Not used: the three photos that draw Arabic letters (Listen and choose, Quran Oa
 apps/web/            React + TypeScript + Vite game (src/offline: IndexedDB queue, sync engine, legacy import; e2e: Playwright)
 apps/api/            Fastify API: sync, replay and rewards, AI gateway, reports
 db/                  SQL migrations and seed
-  src/components/    map, HUD, bottom nav, world sheet, level flow, overlays, destination screens
+  src/design/        tokens, base CSS, motion
+  src/ui/            Button, Card, Chip, Dialog and other primitives
+  src/scenes/        SVG scene backdrops
+  src/screens/       title, journeys, map, trail, concept cards, break, level complete, progress
+  src/components/    HUD, bottom nav, level flow, sync status, report page, Pipit
   src/components/art original SVG landmarks, characters, guide bird and icons
   src/components/games Quick Tap, Match the Pair, Sort into Groups
 packages/shared/     content pack, worlds, progress rules, world state, Zod schemas, deterministic agents
@@ -230,5 +278,5 @@ npm run dev         # terminal 2: the game; /api is proxied to the API
 ## On phones
 
 - **Install:** open the site in Chrome (Android) or Safari (iPhone), then use "Add to Home screen". It launches full screen in portrait with the Fokus Quest icon.
-- **Offline:** after the first visit, the production build works without internet (`apps/web/public/sw.js`). Pages load network-first, so a new deploy always shows up. Pictures and built files are cached. `/api` is never cached, so the Coach falls back to its approved messages offline. The service worker is not registered in `npm run dev`.
+- **Offline:** after the first visit, the production build works without internet (`apps/web/public/sw.js`). Pages load network-first, so a new deploy always shows up. Built files and fonts are cached. `/api` is never cached, so the Coach falls back to its approved messages offline. The service worker is not registered in `npm run dev`.
 - **Test on a real phone:** `npm run dev -- --host`, then open the "Network" address on a phone on the same Wi-Fi.
