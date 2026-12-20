@@ -18,7 +18,9 @@ case "${1:-}" in
     export GAME_EXPORT_DIR="build/$VARIANT"
     # Refuse to start when a provider variable would reach the stack (AC-41).
     if dc config | grep -qE 'LLM_|NEBIUS_'; then echo "provider variable in the game stack config" >&2; exit 1; fi
-    dc up -d --build db migrate api game
+    # migrate and api share one image tag; building them in one parallel `up --build` races on that tag.
+    dc build api game
+    dc up -d --no-build db migrate api game
     for _ in $(seq 1 60); do
       if curl -fsS "http://localhost:$GAME_PORT/api/v1/ready" >/dev/null 2>&1; then echo "game stack ready on http://localhost:$GAME_PORT ($VARIANT)"; exit 0; fi
       sleep 2
