@@ -1,0 +1,4 @@
+Kenney "UI Audio" (CC0), https://kenney.nl/assets/ui-audio
+Downloaded 2026-12-20 from the kenney.nl download link; archive SHA-256 946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6
+Files used: click1.ogg, switch1.ogg, rollover1.ogg, switch5.ogg (unchanged).
+Licence: Creative Commons Zero 1.0, https://creativecommons.org/publicdomain/zero/1.0/

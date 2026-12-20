@@ -1,0 +1,3 @@
+Fredoka variable font (SIL OFL 1.1), https://fonts.google.com/specimen/Fredoka
+Source file: https://github.com/google/fonts/blob/main/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf (unchanged, renamed Fredoka.ttf)
+Licence: SIL Open Font License 1.1, see LICENSE.txt

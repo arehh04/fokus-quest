@@ -52,3 +52,11 @@ Radix Dialog and motion bring in their own MIT-licensed dependencies (other `@ra
 | GUT (Godot Unit Test), vendored in `game/addons/gut` | 9.7.1 | MIT | https://github.com/bitwes/Gut | Headless tests, excluded from exports |
 | Temurin OpenJDK | 17.0.21.1+2 | GPL-2.0 with Classpath Exception | https://adoptium.net | Build tool only (keytool, apksigner), installed in `.tools/` |
 | Android SDK (platform-tools, build-tools 36.1.0, platform 36, NDK 29.0.14206865, CMake 3.22.1, cmdline-tools) | as listed | Android SDK licence (accepted via `sdkmanager --licenses`) | https://developer.android.com/studio | Build tool only, installed in `.tools/`, not redistributed |
+
+## Godot game assets (game/assets)
+
+| Component | Version | Licence | Source | Path and files |
+| --- | --- | --- | --- | --- |
+| Fredoka (variable font) | Google Fonts release at download time (2026-12-20) | SIL OFL 1.1 | https://fonts.google.com/specimen/Fredoka | `game/assets/third_party/fredoka/` Fredoka.ttf |
+| Kenney UI Audio (CC0) | archive SHA-256 946fc23a63d5...1cb1d5eb6 | CC0 1.0 | https://kenney.nl/assets/ui-audio | `game/assets/third_party/kenney_ui-audio/` click1.ogg, switch1.ogg, rollover1.ogg, switch5.ogg |
+| Project SVG art (tokens, specials, cloud, buildings, avatar, NPCs, icons) | original, this repository | project licence | written for this project, no third-party source | `game/assets/own/` (not under third_party; no depiction of prophets, angels or sacred figures) |
