@@ -1,0 +1,45 @@
+{
+  "reviewStatus": "pending-review",
+  "note": "Demo NPC lines. New, non-religious text. Names and lines need owner sign-off before release (OD-14).",
+  "npcs": [
+    {
+      "id": "mira",
+      "name": "Mira",
+      "lines": [
+        {"key": "mira.1", "text": "Hi there! The bread is warm today."},
+        {"key": "mira.2", "text": "Welcome to the village. Take a look around."},
+        {"key": "mira.3", "text": "The path by the well is a nice place to walk."}
+      ],
+      "replies": [
+        {"key": "mira.r1", "text": "Thank you!"},
+        {"key": "mira.r2", "text": "See you later."}
+      ]
+    },
+    {
+      "id": "oto",
+      "name": "Oto",
+      "lines": [
+        {"key": "oto.1", "text": "My garden has red flowers and tall grass."},
+        {"key": "oto.2", "text": "Watching the clouds is my favourite thing to do."},
+        {"key": "oto.3", "text": "Come back any time. There is no rush."}
+      ],
+      "replies": [
+        {"key": "oto.r1", "text": "That sounds lovely."},
+        {"key": "oto.r2", "text": "Goodbye for now."}
+      ]
+    },
+    {
+      "id": "lani",
+      "name": "Lani",
+      "lines": [
+        {"key": "lani.1", "text": "I keep the lanterns lit when the sky turns orange."},
+        {"key": "lani.2", "text": "Pipit likes to sit on the lantern posts."},
+        {"key": "lani.3", "text": "Ready for a new puzzle? The boards are waiting."}
+      ],
+      "replies": [
+        {"key": "lani.r1", "text": "I am ready."},
+        {"key": "lani.r2", "text": "Maybe later."}
+      ]
+    }
+  ]
+}
