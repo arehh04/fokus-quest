@@ -1,0 +1,93 @@
+/* Single source of design tokens. Everything else reads these custom properties. */
+:root {
+  /* Colour: palette */
+  --purple: #8d79df;
+  --purple-dark: #58478f;
+  --sky: #9fd8f6;
+  --mint: #7ed6a8;
+  --yellow: #ffd56b;
+  --coral: #f39a86;
+  --game-ink: #3b2d5e;
+  --soft-ink: #685e79;
+  --cream: #fffaf0;
+  --panel: #ffffff;
+  --outline: #3b2d5e;
+
+  /* Colour: legacy names still used by older screens */
+  --bg: #f4fbf7;
+  --ink: #1d3a2f;
+  --muted: #55705f;
+  --brand: #2f9e6b;
+  --brand-dark: #1f7a50;
+  --gold: #f2b84b;
+  --card: #ffffff;
+  --line: #d6eadf;
+  --accent: #f2b84b;
+  --focus: #1b6fd1;
+
+  /* Colour: wood, parchment, gold and teal skin */
+  --wood: #c58f4e;
+  --wood-dark: #9a6a33;
+  --parchment: #fbf3e2;
+  --parchment-2: #f3e4c3;
+  --ink-brown: #6b3f1d;
+  --gold-1: #ffe58a;
+  --gold-2: #f7b928;
+  --gold-edge: #b9741a;
+  --teal-1: #8fe0dc;
+  --teal-2: #33a6a8;
+  --teal-edge: #1f6f72;
+
+  /* Type */
+  --font-game: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --leading-tight: 1.15;
+  --leading-body: 1.45;
+
+  /* Spacing (4 and 8 px steps) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+
+  /* Radii */
+  --radius: 20px;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 34px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 0 rgba(59, 45, 94, 0.14);
+  --shadow-md: 0 8px 0 rgba(59, 45, 94, 0.16), 0 14px 30px rgba(59, 45, 94, 0.12);
+  --shadow-lg: 0 12px 0 rgba(59, 45, 94, 0.16), 0 24px 45px rgba(59, 45, 94, 0.18);
+  --panel-shadow: inset 0 0 0 4px #f3dfb3, 0 6px 0 var(--wood-dark), 0 16px 32px rgba(60, 40, 20, 0.22);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layers */
+  --z-base: 0;
+  --z-hud: 20;
+  --z-nav: 30;
+  --z-overlay: 60;
+  --z-dialog: 80;
+  --z-toast: 90;
+
+  /* Touch targets: 44 px by design, never below the 32 px requirement */
+  --target-min: 44px;
+}

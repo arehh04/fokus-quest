@@ -14,6 +14,8 @@ import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/Shell
 import { AdventurerScene, TitleScene, preloadScenes } from './components/SceneScreens';
 import Confetti from './components/Confetti';
 import SyncStatus from './components/SyncStatus';
+import { useReducedMotion } from './design/motion';
+import { MotionProvider } from './design/MotionProvider';
 import { recorder } from './offline/record';
 import { getOfflineRuntime } from './offline/runtime';
 import { newSession as newSessionId, sessionId } from './offline/session';
@@ -65,9 +67,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
     document.body.scrollTop = 0;
   }, [screenKey, activeTab, intro]);
 
-  const prefersReduced =
-    typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const reducedMotion = progress.settings.reducedMotion ?? prefersReduced;
+  const reducedMotion = useReducedMotion(progress.settings.reducedMotion);
 
   const pendingWorld = progress.pendingReveal ? worldById(progress.pendingReveal) : undefined;
   useEffect(() => {
@@ -145,6 +145,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
 
   if (intro) {
     return (
+      <MotionProvider reduced={reducedMotion}>
       <div className="app intro" data-reduced={reducedMotion ? 'true' : 'false'}>
         {intro === 'title' ? (
           <TitleScene
@@ -161,10 +162,12 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           />
         )}
       </div>
+      </MotionProvider>
     );
   }
 
   return (
+    <MotionProvider reduced={reducedMotion}>
     <div className="app" data-reduced={reducedMotion ? 'true' : 'false'}>
       {screen.name !== 'level' && <Hud progress={progress} onProfile={() => openTab('profile')} onSettings={() => setShowSettings(true)} />}
 
@@ -246,5 +249,6 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
       )}
       <Confetti />
     </div>
+    </MotionProvider>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SYNC_STATUS_TEXT } from '@fokus-quest/shared';
 import { getOfflineRuntime } from '../offline/runtime';
+import { useSyncState } from '../lib/useSyncState';
 import type { SyncEngine, SyncEngineState } from '../offline/syncEngine';
 
 /** Shows the four sync states with fixed wording (Req 13). */
@@ -10,13 +11,6 @@ export function SyncStatusView({ state }: { state: Pick<SyncEngineState, 'status
       {SYNC_STATUS_TEXT[state.status]}
     </p>
   );
-}
-
-/** Follows an engine. Without one (no IndexedDB, tests) nothing is shown. */
-export function useSyncState(engine: SyncEngine | null): SyncEngineState | null {
-  const [state, setState] = useState<SyncEngineState | null>(null);
-  useEffect(() => (engine ? engine.subscribe(setState) : undefined), [engine]);
-  return engine ? state : null;
 }
 
 export default function SyncStatus({ engine }: { engine?: SyncEngine | null }) {

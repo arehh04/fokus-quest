@@ -1,13 +1,25 @@
 # Third-party assets and libraries
 
-Every third-party asset or library added during the polish work is listed here with its licence and source.
+Every runtime dependency of `apps/web` is listed here with its licence and source. A test (`apps/web/src/credits.test.ts`) fails when one is missing. All original artwork in the game is drawn for this project.
 
-## Dev tooling (root `devDependencies`, never shipped to the browser)
+## Runtime (apps/web)
 
-| Package | Version | Licence | Source | Use |
-| --- | --- | --- | --- | --- |
-| @axe-core/playwright | 4.14.1 | MPL-2.0 | https://github.com/dequelabs/axe-core-npm | Accessibility checks in Playwright e2e |
-| vitest-axe | 0.1.0 | MIT | https://github.com/chaance/vitest-axe | Accessibility checks in vitest component tests |
-| lighthouse | 13.9.1 | Apache-2.0 | https://github.com/GoogleChrome/lighthouse | Performance and accessibility audits |
-| chrome-launcher | 1.2.3 | Apache-2.0 | https://github.com/GoogleChrome/chrome-launcher | Starts Chrome for Lighthouse |
-| autocannon | 9.0.0 | MIT | https://github.com/mcollina/autocannon | API load measurement |
+| Package | Licence | Source | Use |
+| --- | --- | --- | --- |
+| `@fokus-quest/shared` | Project internal | this repository (`packages/shared`) | Game rules and schemas |
+| `@fontsource-variable/fredoka` | OFL-1.1 (font), MIT (package) | https://fontsource.org/fonts/fredoka, https://github.com/fontsource/font-files | Fredoka variable font, bundled so it works offline |
+| `@radix-ui/react-dialog` | MIT | https://github.com/radix-ui/primitives | Accessible modal dialog (focus trap, Escape, focus return) |
+| `motion` | MIT | https://github.com/motiondivision/motion | UI animation, loaded lazily, honours reduced motion |
+| `react` | MIT | https://github.com/facebook/react | UI library |
+| `react-dom` | MIT | https://github.com/facebook/react | React renderer |
+
+## Development and test tooling
+
+| Package | Licence | Source |
+| --- | --- | --- |
+| `vitest`, `vite`, `@vitejs/plugin-react` | MIT | https://github.com/vitest-dev/vitest, https://github.com/vitejs/vite |
+| `@testing-library/react`, `@testing-library/dom` | MIT | https://github.com/testing-library |
+| `vitest-axe`, `axe-core` | MIT, MPL-2.0 | https://github.com/chaance/vitest-axe, https://github.com/dequelabs/axe-core |
+| `@playwright/test` | Apache-2.0 | https://github.com/microsoft/playwright |
+| `msw`, `fake-indexeddb`, `jsdom` | MIT, Apache-2.0, MIT | https://github.com/mswjs/msw, https://github.com/dumbmatter/fakeIndexedDB, https://github.com/jsdom/jsdom |
+| `typescript`, `eslint`, `typescript-eslint` | Apache-2.0, MIT, MIT | https://github.com/microsoft/TypeScript, https://github.com/eslint/eslint |

@@ -1,39 +1,3 @@
-:root {
-  --bg: #f4fbf7;
-  --ink: #1d3a2f;
-  --muted: #55705f;
-  --brand: #2f9e6b;
-  --brand-dark: #1f7a50;
-  --gold: #f2b84b;
-  --card: #ffffff;
-  --line: #d6eadf;
-  --accent: #f2b84b;
-  --radius: 20px;
-  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
-  color: var(--ink);
-  line-height: 1.45;
-}
-
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: linear-gradient(180deg, #e8f7ef 0%, #f9fcf6 60%);
-  min-height: 100vh;
-}
-button {
-  font: inherit;
-  cursor: pointer;
-}
-button:disabled {
-  cursor: not-allowed;
-}
-:focus-visible {
-  outline: 4px solid #1b6fd1;
-  outline-offset: 3px;
-}
-
 .app {
   max-width: 980px;
   margin: 0 auto;
@@ -807,27 +771,6 @@ button:disabled {
 }
 
 /* ---------- Illustrated adventure redesign ---------- */
-:root {
-  --purple: #8d79df;
-  --purple-dark: #58478f;
-  --sky: #9fd8f6;
-  --mint: #7ed6a8;
-  --yellow: #ffd56b;
-  --coral: #f39a86;
-  --game-ink: #3b2d5e;
-  --soft-ink: #685e79;
-  --cream: #fffaf0;
-  --panel: #ffffff;
-  --outline: #3b2d5e;
-  --shadow-sm: 0 4px 0 rgba(59, 45, 94, 0.14);
-  --shadow-md: 0 8px 0 rgba(59, 45, 94, 0.16), 0 14px 30px rgba(59, 45, 94, 0.12);
-  --shadow-lg: 0 12px 0 rgba(59, 45, 94, 0.16), 0 24px 45px rgba(59, 45, 94, 0.18);
-  --radius-sm: 16px;
-  --radius-md: 24px;
-  --radius-lg: 34px;
-  color: var(--game-ink);
-  font-family: 'Trebuchet MS', 'Arial Rounded MT Bold', 'Segoe UI', system-ui, sans-serif;
-}
 
 html {
   min-width: 320px;
@@ -1552,7 +1495,7 @@ button {
   .world-photo-map + .world-sheet { margin-top: 0; }
 }
 /* ---------- Quick Tap quiz stage (positions are percent of the 720x1280 quiz artwork) ---------- */
-.quiz-stage { z-index: 70; font-family: 'Fredoka', 'Baloo 2', 'Nunito', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif; }
+.quiz-stage { z-index: 70; }
 .quiz-stage .photo-frame { overflow: hidden; }
 .q-pause { left: 3.9%; top: 2.2%; width: 11.4%; height: 6.4%; border-radius: 3cqw; }
 .q-exit { position: absolute; left: 4.6%; top: 9.6%; z-index: 2; padding: 0.8cqw 2.6cqw; border: 0.6cqw solid #3a8f92; border-radius: 99px; background: #e9fbf9; color: #24676a; font: inherit; font-size: 3.1cqw; font-weight: 800; cursor: pointer; }
@@ -1828,22 +1771,6 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
    Game style pass: every screen in the same look as the illustrations
    (wooden frames, parchment panels, gold and teal buttons, Fredoka).
    ===================================================================== */
-:root {
-  --font-game: 'Fredoka Variable', 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
-  --wood: #c58f4e;
-  --wood-dark: #9a6a33;
-  --parchment: #fbf3e2;
-  --parchment-2: #f3e4c3;
-  --ink-brown: #6b3f1d;
-  --gold-1: #ffe58a;
-  --gold-2: #f7b928;
-  --gold-edge: #b9741a;
-  --teal-1: #8fe0dc;
-  --teal-2: #33a6a8;
-  --teal-edge: #1f6f72;
-  --panel-shadow: inset 0 0 0 4px #f3dfb3, 0 6px 0 var(--wood-dark), 0 16px 32px rgba(60, 40, 20, 0.22);
-}
-:root, body, .app, .quiz-stage, .photo-scene { font-family: var(--font-game); }
 .app button, .app input, .app select { font-family: inherit; }
 .app h1, .app h2, .app h3, .app .prompt, .app .screen-title { color: var(--ink-brown); font-weight: 700; letter-spacing: 0.005em; }
 
