@@ -4,7 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { defaultProgress } from '@fokus-quest/shared/progress';
 import { LEVELS } from '@fokus-quest/shared/data/content';
 import type { Progress } from '@fokus-quest/shared/types';
-import PhotoJourneyMap, { REVEAL_MS } from './PhotoMap';
+import AdventureMap, { REVEAL_MS } from './AdventureMap';
+import { MotionProvider } from '../design/MotionProvider';
+
+const withMotion = (ui: React.ReactElement, reduced = false) => <MotionProvider reduced={reduced}>{ui}</MotionProvider>;
 
 const village = LEVELS.filter((l) => l.worldId === 'faith-village');
 const revealing: Progress = {
@@ -26,8 +29,8 @@ afterEach(() => {
 describe('on-map cloud reveal (Req 16.3, 16.6)', () => {
   it('parts the mist, then reports completion after the animation time', () => {
     const done = vi.fn();
-    render(<PhotoJourneyMap journey="A" progress={revealing} justRevealed="prayer-garden" onRevealDone={done} onOpenWorld={() => {}} />);
-    expect(document.querySelector('.photo-mist.parting')).toBeTruthy();
+    render(withMotion(<AdventureMap journey="A" progress={revealing} justRevealed="prayer-garden" onRevealDone={done} onOpenWorld={() => {}} />));
+    expect(document.querySelector('.am-fog[data-parting="true"]')).toBeTruthy();
     expect(done).not.toHaveBeenCalled();
     act(() => void vi.advanceTimersByTime(REVEAL_MS));
     expect(done).toHaveBeenCalledTimes(1);
@@ -35,18 +38,16 @@ describe('on-map cloud reveal (Req 16.3, 16.6)', () => {
 
   it('skips on demand', () => {
     const done = vi.fn();
-    render(<PhotoJourneyMap journey="A" progress={revealing} justRevealed="prayer-garden" onRevealDone={done} onOpenWorld={() => {}} />);
+    render(withMotion(<AdventureMap journey="A" progress={revealing} justRevealed="prayer-garden" onRevealDone={done} onOpenWorld={() => {}} />));
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
     expect(done).toHaveBeenCalledTimes(1);
   });
 
   it('shows the final state at once under reduced motion', () => {
     const done = vi.fn();
-    render(
-      <PhotoJourneyMap journey="A" progress={revealing} justRevealed="prayer-garden" reducedMotion onRevealDone={done} onOpenWorld={() => {}} />,
-    );
+    render(withMotion(<AdventureMap journey="A" progress={revealing} justRevealed="prayer-garden" reducedMotion onRevealDone={done} onOpenWorld={() => {}} />, true));
     expect(done).toHaveBeenCalledTimes(1);
-    expect(document.querySelector('.photo-mist.parting')).toBeNull();
+    expect(document.querySelector('.am-fog[data-parting="true"]')).toBeNull();
   });
 });
 
@@ -54,24 +55,22 @@ describe('Pipit flight to the next quest (Req 16.4, 16.6)', () => {
   it('starts away from the quest, then lands there with a catalog line', () => {
     vi.stubGlobal('requestAnimationFrame', (cb: () => void) => setTimeout(cb, 0));
     vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id));
-    render(<PhotoJourneyMap journey="A" progress={fresh} questWorldId="faith-village" justRevealed={null} onOpenWorld={() => {}} />);
-    const pipit = document.querySelector('.map-pipit') as HTMLElement;
+    render(withMotion(<AdventureMap journey="A" progress={fresh} questWorldId="faith-village" justRevealed={null} onOpenWorld={() => {}} />));
+    const pipit = document.querySelector('.am-pipit') as HTMLElement;
     expect(pipit.dataset.landing).toBe('false');
-    const startTop = pipit.style.top;
+    const startTop = pipit.style.getPropertyValue('--y');
     act(() => void vi.advanceTimersByTime(5));
     expect(pipit.dataset.landing).toBe('true');
-    expect(pipit.style.top).not.toBe(startTop);
-    expect(pipit.querySelector('.map-pipit-bubble')?.textContent?.length).toBeGreaterThan(0);
+    expect(pipit.style.getPropertyValue('--y')).not.toBe(startTop);
+    expect(pipit.querySelector('.am-pipit-bubble')?.textContent?.length).toBeGreaterThan(0);
     vi.unstubAllGlobals();
   });
 
   it('lands immediately under reduced motion and is absent without a next quest', () => {
-    const { unmount } = render(
-      <PhotoJourneyMap journey="A" progress={fresh} questWorldId="faith-village" justRevealed={null} reducedMotion onOpenWorld={() => {}} />,
-    );
-    expect((document.querySelector('.map-pipit') as HTMLElement).dataset.landing).toBe('true');
+    const { unmount } = render(withMotion(<AdventureMap journey="A" progress={fresh} questWorldId="faith-village" justRevealed={null} reducedMotion onOpenWorld={() => {}} />, true));
+    expect((document.querySelector('.am-pipit') as HTMLElement).dataset.landing).toBe('true');
     unmount();
-    render(<PhotoJourneyMap journey="A" progress={fresh} justRevealed={null} onOpenWorld={() => {}} />);
-    expect(document.querySelector('.map-pipit')).toBeNull();
+    render(withMotion(<AdventureMap journey="A" progress={fresh} justRevealed={null} onOpenWorld={() => {}} />));
+    expect(document.querySelector('.am-pipit')).toBeNull();
   });
 });

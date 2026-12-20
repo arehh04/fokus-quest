@@ -152,14 +152,11 @@ The illustrated screens in `apps/web/public/scenes/` come from the `photo/` fold
 
 | Scene | Where it appears |
 |---|---|
-| `title.jpg` | Title screen (Start Adventure, sound toggle) and the Faith Village world sheet backdrop |
-| `adventurer.jpg` | Choose your adventurer (Ammar or Aisyah) |
-| `journeys.jpg` | Choose your journey (both journey cards are buttons) |
+| `title.jpg` | Level screen backdrop for Faith Village (the title screen itself is now drawn in SVG) |
+| `journeys.jpg` | Level screen backdrop for other worlds |
 | `break.jpg` | Break offer when the Focus Agent offers a break (Take a Break, Keep Playing) |
 | `rest.jpg` | Focus break screen (I'm Ready, Keep Resting). Resuming makes the next choices simpler, as the art says |
 | `celebrate.jpg` | Level complete banner, cropped so its drawn stars and numbers never show |
-| `prayer-garden.jpg` | Prayer Garden world sheet backdrop once it is revealed |
-| `concept-*.jpg` | "Sneak peek" concept art on world sheets, labelled as not a lesson and pending review |
 
 Not used: the three photos that draw Arabic letters (Listen and choose, Quran Oasis, Meet the Letters), because the content rules allow Arabic only from an approved source, and one duplicate of the Wudu screen. Drawn text that would be untrue in this build ("Progress Saved", "Your progress is saved") is covered with "Nothing is lost".
 

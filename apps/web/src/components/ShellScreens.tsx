@@ -2,22 +2,13 @@ import type { JourneyId, Progress, SessionStats } from '@fokus-quest/shared/type
 import { LEVELS } from '@fokus-quest/shared/data/content';
 import { journeyTotals } from '@fokus-quest/shared/worldState';
 import { Avatar, AVATARS } from './art/Art';
-import { AdventurerScene, JourneyScene, ProgressScene } from './SceneScreens';
+import { ProgressScene } from './SceneScreens';
+import AvatarPicker from '../screens/AvatarPicker';
+import JourneyChoice from '../screens/JourneyChoice';
+import { Button, Card, Screen, Stat, StatList } from '../ui';
 
 export function JourneysScreen({ progress, onChoose }: { progress: Progress; onChoose: (journey: JourneyId) => void }) {
-  const a = journeyTotals(progress, 'A');
-  const b = journeyTotals(progress, 'B');
-  return (
-    <main className="destination-screen photo-destination">
-      <JourneyScene
-        onChoose={onChoose}
-        chips={{
-          A: a.total ? `${a.done} of ${a.total} levels` : 'Coming soon',
-          B: b.total ? `${b.done} of ${b.total} levels` : 'Coming soon',
-        }}
-      />
-    </main>
-  );
+  return <JourneyChoice progress={progress} onChoose={onChoose} />;
 }
 
 export function RewardsScreen({
@@ -66,18 +57,10 @@ interface ProfileProps {
 export function ProfileScreen({ progress, session, onAvatar, onSettings, onSummary, onReset, onReport, report, onHome }: ProfileProps) {
   const name = AVATARS[progress.settings.avatar]?.name ?? 'Explorer';
   return (
-    <main className="destination-screen photo-destination profile-screen">
-      <AdventurerScene
-        inline
-        avatar={progress.settings.avatar}
-        onPick={onAvatar}
-        onBack={onHome}
-        backLabel="Back to map"
-        onContinue={onHome}
-      />
-      <section className="profile-card" aria-labelledby="profile-name">
+    <Screen className="profile-screen">
+      <Card aria-labelledby="profile-name" className="profile-card">
         <div className="profile-id">
-          <Avatar avatar={progress.settings.avatar} size={64} />
+          <Avatar avatar={progress.settings.avatar} size={72} />
           <div>
             <span className="kicker">Explorer profile</span>
             <h1 id="profile-name">{name}</h1>
@@ -86,41 +69,17 @@ export function ProfileScreen({ progress, session, onAvatar, onSettings, onSumma
             </p>
           </div>
         </div>
-        <div className="more-explorers" role="group" aria-label="More explorers">
-          {AVATARS.map((a, index) =>
-            index < 2 ? null : (
-              <button
-                key={a.name}
-                type="button"
-                className={progress.settings.avatar === index ? 'selected' : ''}
-                aria-pressed={progress.settings.avatar === index}
-                onClick={() => onAvatar(index)}
-              >
-                <Avatar avatar={index} size={40} />
-                <span>{a.name}</span>
-              </button>
-            ),
-          )}
-        </div>
-        <div className="session-card">
-          <div>
-            <span>Session levels</span>
-            <strong>{session.levelsCompleted}</strong>
-          </div>
-          <div>
-            <span>First-try answers</span>
-            <strong>{session.firstTryCorrect}</strong>
-          </div>
-          <div>
-            <span>Breaks taken</span>
-            <strong>{session.breaks}</strong>
-          </div>
-        </div>
+        <AvatarPicker avatar={progress.settings.avatar} onPick={onAvatar} label="Choose your explorer" />
+        <StatList>
+          <Stat label="Session levels" value={session.levelsCompleted} />
+          <Stat label="First-try answers" value={session.firstTryCorrect} />
+          <Stat label="Breaks taken" value={session.breaks} />
+        </StatList>
         {onReport && (
           <div className="report-card">
-            <button type="button" className="btn" onClick={onReport} disabled={report === 'busy'}>
+            <Button variant="secondary" onClick={onReport} disabled={report === 'busy'}>
               {report === 'busy' ? 'Creating report' : 'Learning report for a grown-up'}
-            </button>
+            </Button>
             {report === 'error' && <p role="alert">The report could not be created. It needs a connection to the server.</p>}
             {typeof report === 'object' && (
               <p role="status">
@@ -130,17 +89,12 @@ export function ProfileScreen({ progress, session, onAvatar, onSettings, onSumma
           </div>
         )}
         <div className="profile-actions">
-          <button type="button" className="btn" onClick={onSummary}>
-            Session summary
-          </button>
-          <button type="button" className="btn" onClick={onSettings}>
-            Settings
-          </button>
-          <button type="button" className="btn danger" onClick={onReset}>
-            Reset demo
-          </button>
+          <Button variant="quiet" onClick={onHome}>Back to map</Button>
+          <Button variant="quiet" onClick={onSummary}>Session summary</Button>
+          <Button variant="quiet" onClick={onSettings}>Settings</Button>
+          <Button variant="danger" onClick={onReset}>Reset demo</Button>
         </div>
-      </section>
-    </main>
+      </Card>
+    </Screen>
   );
 }

@@ -7,11 +7,12 @@ import { nextQuest } from '@fokus-quest/shared/worldState';
 import MapScreen from './components/MapScreen';
 import WorldScreen from './components/WorldScreen';
 import LevelFlow from './components/LevelFlow';
-import { SettingsPanel, SummaryPanel } from './components/Overlays';
+import { ResetDialog, SettingsPanel, SummaryPanel } from './components/Overlays';
 import Hud from './components/Hud';
 import BottomNav, { type ShellTab } from './components/BottomNav';
 import { JourneysScreen, ProfileScreen, RewardsScreen } from './components/ShellScreens';
-import { AdventurerScene, TitleScene, preloadScenes } from './components/SceneScreens';
+import Title from './screens/Title';
+import Adventurer from './screens/Adventurer';
 import Confetti from './components/Confetti';
 import SyncStatus from './components/SyncStatus';
 import { useReducedMotion } from './design/motion';
@@ -39,6 +40,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
   const [screen, setScreen] = useState<Screen>({ name: 'map' });
   const [showSettings, setShowSettings] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const [activeTab, setActiveTab] = useState<ShellTab>('map');
   const [intro, setIntro] = useState<Intro>(skipIntro ? null : 'title');
 
@@ -50,13 +52,6 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
   useEffect(() => {
     recorder.record({ sessionId: sessionId(), type: 'session_started', payload: {} });
     void getOfflineRuntime().then((rt) => setHasServer(!!rt));
-  }, []);
-
-  // Load the scene pictures in the background so later screens never appear blank on phones.
-  useEffect(() => {
-    if (import.meta.env.MODE === 'test') return;
-    const t = window.setTimeout(preloadScenes, 600);
-    return () => window.clearTimeout(t);
   }, []);
 
   // Every new screen or tab starts at the top (not halfway down the previous page).
@@ -122,6 +117,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
     setJourney(null);
     setScreen({ name: 'map' });
     setShowSettings(false);
+    setConfirmingReset(false);
     setActiveTab('map');
     setIntro(skipIntro ? null : 'title');
   }
@@ -137,8 +133,9 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
     setScreen({ name: 'map' });
   }
 
-  function confirmReset() {
-    if (window.confirm('Reset the demo? This clears saved progress on this device.')) resetAll();
+  function askReset() {
+    setShowSettings(false);
+    setConfirmingReset(true);
   }
 
   const level = screen.name === 'level' ? levelById(screen.levelId) : undefined;
@@ -148,13 +145,13 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
       <MotionProvider reduced={reducedMotion}>
       <div className="app intro" data-reduced={reducedMotion ? 'true' : 'false'}>
         {intro === 'title' ? (
-          <TitleScene
+          <Title
             sound={progress.settings.sound}
             onSound={() => changeSettings({ sound: !progress.settings.sound })}
             onStart={() => setIntro('adventurer')}
           />
         ) : (
-          <AdventurerScene
+          <Adventurer
             avatar={progress.settings.avatar}
             onPick={(avatar) => changeSettings({ avatar })}
             onBack={() => setIntro('title')}
@@ -202,7 +199,7 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           onAvatar={(avatar) => changeSettings({ avatar })}
           onSettings={() => setShowSettings(true)}
           onSummary={() => setShowSummary(true)}
-          onReset={confirmReset}
+          onReset={askReset}
           {...(hasServer ? { onReport: makeReport } : {})}
           report={report}
           onHome={() => openTab('map')}
@@ -234,16 +231,17 @@ export default function App({ skipIntro = false }: { skipIntro?: boolean }) {
           progress={progress}
           reducedMotion={reducedMotion}
           onChange={changeSettings}
-          onReset={resetAll}
+          onReset={askReset}
           onClose={() => setShowSettings(false)}
         />
       )}
+      {confirmingReset && <ResetDialog onConfirm={resetAll} onCancel={() => setConfirmingReset(false)} />}
       {showSummary && <SummaryPanel session={session} progress={progress} onClose={() => setShowSummary(false)} />}
 
       {screen.name !== 'level' && (
         <>
           <SyncStatus />
-          <footer className="footer">Educational game only. Demo lesson content is pending qualified review and does not replace teachers or formal Islamic education.</footer>
+          <footer className="fq-footer">Educational game only. Demo lesson content is pending qualified review and does not replace teachers or formal Islamic education.</footer>
           <BottomNav active={activeTab} onChange={openTab} />
         </>
       )}

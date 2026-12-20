@@ -24,7 +24,7 @@ describe('visual and navigation pass (Req 16.1, 16.2, 16.5, 17.4, 17.5)', () => 
     const seen: string[] = [];
     for (const journey of ['A', 'B']) {
       click(btn(new RegExp(`Journey ${journey}:`)));
-      for (const b of document.querySelectorAll<HTMLButtonElement>('.photo-node')) {
+      for (const b of document.querySelectorAll<HTMLButtonElement>('.am-node')) {
         expect(b.getAttribute('aria-label')).toMatch(/\. (Playable|Preview|Hidden in the mist)$/);
         seen.push(b.getAttribute('aria-label')!.split('. ')[0]!);
       }

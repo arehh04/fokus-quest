@@ -5,7 +5,7 @@ test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
 
 test('reduced motion: Pipit is on the quest at once and nothing animates', async ({ page }) => {
   await openMap(page);
-  const pipit = page.locator('.map-pipit');
+  const pipit = page.locator('.am-pipit');
   await expect(pipit).toHaveAttribute('data-landing', 'true');
   const styles = await pipit.evaluate((el) => {
     const cs = getComputedStyle(el);

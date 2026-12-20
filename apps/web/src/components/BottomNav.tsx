@@ -1,4 +1,5 @@
 import { Icon } from './art/Art';
+import './shell.css';
 
 export type ShellTab = 'map' | 'journeys' | 'rewards' | 'profile';
 
@@ -16,16 +17,17 @@ const ITEMS: { id: ShellTab; label: string }[] = [
 
 export default function BottomNav({ active, onChange }: Props) {
   return (
-    <nav className="bottom-nav" aria-label="Main navigation">
+    <nav className="fq-nav" aria-label="Main navigation">
       {ITEMS.map((item) => (
         <button
           key={item.id}
           type="button"
-          className={active === item.id ? 'active' : ''}
+          className="fq-nav-item"
+          data-active={active === item.id}
           aria-current={active === item.id ? 'page' : undefined}
           onClick={() => onChange(item.id)}
         >
-          <span className="nav-icon"><Icon name={item.id === 'map' ? 'home' : item.id} size={30} /></span>
+          <Icon name={item.id === 'map' ? 'home' : item.id} size={28} />
           <span>{item.label}</span>
         </button>
       ))}

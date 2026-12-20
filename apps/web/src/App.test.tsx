@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { CONCEPTS, LEVELS } from '@fokus-quest/shared/data/content';
@@ -8,6 +8,7 @@ import type { Concept, Progress } from '@fokus-quest/shared/types';
 
 const click = (el: HTMLElement) => fireEvent.click(el);
 const btn = (name: string | RegExp) => screen.getByRole('button', { name });
+const radio = (name: string) => screen.getByRole('radio', { name });
 
 /** Saved progress with levels 1 and 2 of Faith Village done (3 + 2 stars, 70 XP). */
 function seed(partial: Partial<Progress> = {}) {
@@ -171,7 +172,7 @@ describe('player journey', () => {
     // The reveal happens on the map itself (no full-screen dialog) and can be skipped.
     expect(screen.queryByRole('dialog', { name: /A new region appears/ })).toBeNull();
     expect(screen.getByRole('status', { name: '' }).textContent).toMatch(/A new region appears.*Prayer Garden/);
-    expect(document.querySelector('.photo-mist.parting')).toBeTruthy();
+    expect(document.querySelector('.am-fog[data-parting="true"]')).toBeTruthy();
     click(btn('Skip'));
     expect(document.querySelector('.map-reveal')).toBeNull();
     expect(screen.getByRole('button', { name: 'Prayer Garden. Preview' })).toBeTruthy();
@@ -202,13 +203,13 @@ describe('player journey', () => {
     seed({ xp: 99, completed: ['faith-village-1'], stars: { 'faith-village-1': 2 } });
     render(<App skipIntro />);
     expect(screen.getByLabelText('99 experience points')).toBeTruthy();
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
     click(btn('Profile'));
     click(btn('Reset demo'));
-    expect(confirm).toHaveBeenCalled();
+    expect(screen.getByRole('dialog', { name: 'Reset the demo?' })).toBeTruthy();
+    click(btn('Yes, reset'));
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByLabelText('0 experience points')).toBeTruthy();
     expect(localStorage.getItem(STORAGE_KEY)).not.toContain('faith-village-1');
-    confirm.mockRestore();
   });
 
   it('applies the reduced-motion setting', () => {
@@ -244,15 +245,15 @@ describe('adventure shell', () => {
   });
   it('opens on the title scene, lets the player choose an adventurer, then shows the journeys', () => {
     render(<App />);
-    expect(screen.getByRole('dialog', { name: 'Fokus Quest' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Fokus Quest' })).toBeTruthy();
     click(btn('Turn sounds on'));
     expect(btn('Turn sounds off').getAttribute('aria-pressed')).toBe('true');
     click(btn('Start Adventure'));
 
-    expect(screen.getByRole('dialog', { name: 'Choose your adventurer' })).toBeTruthy();
-    expect(btn('Choose Ammar').getAttribute('aria-pressed')).toBe('true');
-    click(btn('Choose Aisyah'));
-    expect(btn('Choose Aisyah').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { name: 'Choose your adventurer' })).toBeTruthy();
+    expect(radio('Choose Ammar').getAttribute('aria-checked')).toBe('true');
+    click(radio('Choose Aisyah'));
+    expect(radio('Choose Aisyah').getAttribute('aria-checked')).toBe('true');
     click(btn('Continue'));
 
     expect(screen.getByText('Choose your journey')).toBeTruthy();
@@ -319,13 +320,13 @@ describe('adventure shell', () => {
     render(<App skipIntro />);
     click(btn('Open player profile'));
     expect(screen.getByRole('heading', { name: 'Ammar' })).toBeTruthy();
-    click(btn('Choose Aisyah'));
-    expect(btn('Choose Aisyah').getAttribute('aria-pressed')).toBe('true');
+    click(radio('Choose Aisyah'));
+    expect(radio('Choose Aisyah').getAttribute('aria-checked')).toBe('true');
     expect(screen.getByRole('heading', { name: 'Aisyah' })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.avatar).toBe(1);
-    click(btn('Nur'));
+    click(radio('Choose Nur'));
     expect(screen.getByRole('heading', { name: 'Nur' })).toBeTruthy();
-    expect(btn('Choose Aisyah').getAttribute('aria-pressed')).toBe('false');
+    expect(radio('Choose Aisyah').getAttribute('aria-checked')).toBe('false');
   });
 
   it('shows the Faith Village stones with the real level state and opens a level from its stone', () => {

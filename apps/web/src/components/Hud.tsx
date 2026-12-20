@@ -1,6 +1,8 @@
 import type { Progress } from '@fokus-quest/shared/types';
 import { journeyTotals } from '@fokus-quest/shared/worldState';
 import { Avatar, Icon } from './art/Art';
+import { IconButton, ProgressBar } from '../ui';
+import './shell.css';
 
 interface Props {
   progress: Progress;
@@ -14,32 +16,25 @@ export default function Hud({ progress, onProfile, onSettings }: Props) {
   const percent = totals.total ? Math.round((totals.done / totals.total) * 100) : 0;
 
   return (
-    <header className="hud" aria-label="Player progress">
-      <button type="button" className="hud-avatar" onClick={onProfile} aria-label="Open player profile">
-        <Avatar avatar={progress.settings.avatar} size={46} />
+    <header className="fq-hud" aria-label="Player progress">
+      <button type="button" className="fq-hud-avatar" onClick={onProfile} aria-label="Open player profile">
+        <Avatar avatar={progress.settings.avatar} size={44} />
       </button>
-      <div className="hud-counter xp-counter" aria-label={`${progress.xp} experience points`}>
-        <span className="hud-icon purple"><Icon name="xp" size={22} /></span>
+      <div className="fq-hud-stat" aria-label={`${progress.xp} experience points`}>
+        <Icon name="xp" size={22} />
         <strong>{progress.xp}</strong>
         <small>XP</small>
       </div>
-      <div className="hud-counter star-counter" aria-label={`${stars} total stars`}>
-        <span className="hud-icon yellow"><Icon name="star" size={22} /></span>
+      <div className="fq-hud-stat" aria-label={`${stars} total stars`}>
+        <Icon name="star" size={22} />
         <strong>{stars}</strong>
         <small>Stars</small>
       </div>
-      <div className="hud-progress">
-        <span className="hud-progress-label">
-          <strong>{percent}%</strong>
-          <small>Adventure</small>
-        </span>
-        <span className="hud-progress-track" role="progressbar" aria-label="Overall learning progress" aria-valuemin={0} aria-valuemax={totals.total || 1} aria-valuenow={totals.done}>
-          <i style={{ width: `${percent}%` }} />
-        </span>
+      <IconButton label="Settings" variant="quiet" icon={<Icon name="settings" size={26} />} onClick={onSettings} />
+      <div className="fq-hud-progress">
+        <span className="fq-hud-pct"><strong>{percent}%</strong> <small>Adventure</small></span>
+        <ProgressBar value={totals.done} max={totals.total || 1} label="Overall learning progress" />
       </div>
-      <button type="button" className="hud-settings" onClick={onSettings} aria-label="Settings">
-        <Icon name="settings" size={28} />
-      </button>
     </header>
   );
 }

@@ -36,3 +36,4 @@
 .fq-stat dd { margin: 0; font-size: var(--text-lg); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .fq-btn, .fq-progress > span { transition: none; } }
 .app[data-reduced='true'] .fq-btn, .app[data-reduced='true'] .fq-progress > span { transition: none; }
+.fq-btn[data-variant='danger'] { background: #fff0f2; border-color: #9c4f62; color: #7a3447; }
