@@ -65,6 +65,14 @@ function fakeDb(state: State) {
       }
       if (t === 'RELEASE SAVEPOINT sync_event') return rows([]);
       if (t.startsWith('SELECT 1 FROM players')) return rows(state.players.has(String(p[0])) ? [{ x: 1 }] : []);
+      if (t.startsWith('SELECT id, player_id FROM game_events')) {
+        const ids = p[0] as string[];
+        return rows(ids.filter((i) => state.events.has(i)).map((i) => ({ id: i, player_id: state.events.get(i)!.player })));
+      }
+      if (t.startsWith('SELECT id, player_id FROM play_sessions')) {
+        const ids = p[0] as string[];
+        return rows(ids.filter((i) => state.sessions.has(i)).map((i) => ({ id: i, player_id: state.sessions.get(i)! })));
+      }
       if (t.startsWith('SELECT player_id FROM game_events')) {
         const e = state.events.get(String(p[0]));
         return rows(e ? [{ player_id: e.player }] : []);
@@ -142,6 +150,45 @@ async function sync(app: ReturnType<typeof buildServer>, events: unknown[], play
   const res = await app.inject({ method: 'POST', url: '/api/v1/sync', payload: { playerId, events } });
   return { status: res.statusCode, json: res.json() };
 }
+
+describe('sync round trips', () => {
+  it('a 200-event batch of one session needs a handful of statements per event, not seven', async () => {
+    const state = newState();
+    const db = fakeDb(state);
+    const calls: string[] = [];
+    const wrapped: Db = { ...db, query: ((t: string, p?: unknown[]) => (calls.push(t), db.query(t, p))) as Db['query'] };
+    const app = buildServer({ env: loadEnv({}), db: wrapped, logger: false, syncApply: async () => undefined });
+    const events = Array.from({ length: 200 }, (_, i) => ev(i + 1, 'adaptation', { attemptId: uuid(500), kind: 'offer-hint', signal: {}, reasonKey: 'r' }));
+    const res = await sync(app, events);
+    expect(res.json.acknowledged).toHaveLength(200);
+    const syncStatements = calls.filter((t) => /SAVEPOINT|game_events|play_sessions/.test(t)).length;
+    expect(syncStatements).toBeLessThanOrEqual(200 * 3 + 5);
+  });
+
+  it('a full re-send writes nothing and opens no savepoint', async () => {
+    const state = newState();
+    const db = fakeDb(state);
+    const batch = [ev(1, 'session_started', {}), started(2)];
+    const app = buildServer({ env: loadEnv({}), db, logger: false, syncApply: async () => undefined });
+    await sync(app, batch);
+    const calls: string[] = [];
+    const wrapped: Db = { ...db, query: ((t: string, p?: unknown[]) => (calls.push(t), db.query(t, p))) as Db['query'] };
+    const app2 = buildServer({ env: loadEnv({}), db: wrapped, logger: false, syncApply: async () => undefined });
+    const res = await sync(app2, batch);
+    expect(res.json.acknowledged).toEqual([uuid(1), uuid(2)]);
+    expect(calls.some((t) => /SAVEPOINT|INSERT/.test(t))).toBe(false);
+  });
+
+  it('two concurrent copies of one batch reward the attempt once', async () => {
+    const { app, state, applied } = setup();
+    const batch = [started(1), completed(2)];
+    const [a, b] = await Promise.all([sync(app, batch), sync(app, batch)]);
+    expect(a.json.acknowledged).toEqual([uuid(1), uuid(2)]);
+    expect(b.json.acknowledged).toEqual([uuid(1), uuid(2)]);
+    expect(state.events.size).toBe(2);
+    expect(applied).toEqual([uuid(500)]);
+  });
+});
 
 describe('POST /api/v1/sync', () => {
   it('acknowledges stored events and returns the snapshot', async () => {

@@ -19,25 +19,49 @@ function rawEventId(raw: unknown, index: number): string {
   return `index:${index}`;
 }
 
+/** What one batch already knows from two prefetch queries, so each event needs no lookups of its own. */
+interface BatchContext {
+  /** event id -> owner, for ids already stored. */
+  events: Map<string, string>;
+  /** session id -> owner, for sessions already stored or created earlier in this batch. */
+  sessions: Map<string, string>;
+}
+
+async function prefetch(q: Queryable, events: GameEvent[]): Promise<BatchContext> {
+  const eventIds = events.map((e) => e.eventId);
+  const sessionIds = [...new Set(events.map((e) => e.sessionId))];
+  const [known, sessions] = await Promise.all([
+    q.query<{ id: string; player_id: string }>('SELECT id, player_id FROM game_events WHERE id = ANY($1::uuid[])', [eventIds]),
+    q.query<{ id: string; player_id: string }>('SELECT id, player_id FROM play_sessions WHERE id = ANY($1::uuid[])', [sessionIds]),
+  ]);
+  return {
+    events: new Map(known.rows.map((r) => [r.id, r.player_id])),
+    sessions: new Map(sessions.rows.map((r) => [r.id, r.player_id])),
+  };
+}
+
 /**
- * Stores one event and applies its side effects. Returns 'duplicate' when the id was already stored.
+ * Stores one new event and applies its side effects. The caller has already ruled out known event ids.
  * Throws ApiError for a permanent problem with this event.
  */
-async function storeEvent(q: Queryable, playerId: string, ev: GameEvent, apply: ApplyCompleted): Promise<'stored' | 'duplicate'> {
-  const known = await q.query<{ player_id: string }>('SELECT player_id FROM game_events WHERE id = $1', [ev.eventId]);
-  if (known.rows[0]) {
-    if (known.rows[0].player_id === playerId) return 'duplicate';
-    throw new ApiError(409, 'EVENT_CONFLICT', 'Event id belongs to another player');
+async function storeEvent(
+  q: Queryable,
+  playerId: string,
+  ev: GameEvent,
+  apply: ApplyCompleted,
+  ctx: BatchContext,
+): Promise<'stored' | 'duplicate'> {
+  if (!ctx.sessions.has(ev.sessionId)) {
+    await q.query('INSERT INTO play_sessions (id, player_id) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING', [
+      ev.sessionId,
+      playerId,
+    ]);
+    const session = await q.query<{ player_id: string }>('SELECT player_id FROM play_sessions WHERE id = $1', [
+      ev.sessionId,
+    ]);
+    if (session.rows[0]) ctx.sessions.set(ev.sessionId, session.rows[0].player_id);
   }
-
-  await q.query('INSERT INTO play_sessions (id, player_id) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING', [
-    ev.sessionId,
-    playerId,
-  ]);
-  const session = await q.query<{ player_id: string }>('SELECT player_id FROM play_sessions WHERE id = $1', [
-    ev.sessionId,
-  ]);
-  if (session.rows[0]?.player_id !== playerId) {
+  if (ctx.sessions.get(ev.sessionId) !== playerId) {
     throw new ApiError(409, 'SESSION_CONFLICT', 'Session belongs to another player');
   }
 
@@ -106,16 +130,27 @@ export async function processSyncBatch(
   events.sort((a, b) => a.seq - b.seq);
 
   const acknowledged: string[] = [];
+  if (events.length === 0) return { acknowledged, rejected };
   await withTransaction(db, async (tx) => {
+    const ctx = await prefetch(tx, events);
     for (const ev of events) {
+      const owner = ctx.events.get(ev.eventId);
+      if (owner !== undefined) {
+        // Already stored: a re-send is acknowledged again, another player's id is rejected. No writes either way.
+        if (owner === playerId) acknowledged.push(ev.eventId);
+        else rejected.push({ eventId: ev.eventId, code: 'EVENT_CONFLICT' });
+        continue;
+      }
+      const sessionsBefore = new Map(ctx.sessions);
       await tx.query('SAVEPOINT sync_event');
       try {
-        await storeEvent(tx, playerId, ev, apply);
+        await storeEvent(tx, playerId, ev, apply, ctx);
         await tx.query('RELEASE SAVEPOINT sync_event');
         acknowledged.push(ev.eventId);
       } catch (err) {
         if (!(err instanceof ApiError)) throw err;
         await tx.query('ROLLBACK TO SAVEPOINT sync_event');
+        ctx.sessions = sessionsBefore; // a rolled-back session insert is not ours to reuse
         rejected.push({ eventId: ev.eventId, code: err.code });
       }
     }
