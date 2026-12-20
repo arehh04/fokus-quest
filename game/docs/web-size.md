@@ -1,12 +1,9 @@
-# Web export size (FEAT-001 hello scene, debug template, single thread)
+# Web export size (tooling spike, Godot 4.8-stable, debug export, single-threaded, hello scene)
 
-Measured with `bash game/tools/export.sh web` on Godot 4.8-stable.
-
-| File | Raw | gzip |
+| File | Raw | gzip -9 |
 | --- | --- | --- |
-| `index.wasm` | 32,196,286 B (30.7 MiB) | 9,560,906 B (9.1 MiB) |
-| `index.js` | 320,194 B | 80,336 B |
-| `index.pck` | 2,896 B | n/a |
-| `build/web` total | about 32 MB | about 9.7 MB |
+| index.wasm | 32,196,286 bytes (30.7 MiB) | 9,519,046 bytes (9.1 MiB) |
+| index.pck | 4,912 bytes | 3,091 bytes |
+| index.js | 320,194 bytes | not measured |
 
-The engine dominates. The `--export-debug` template is used by `export.sh`; the release template is smaller and is measured when the release export is added. Serve with gzip (or brotli) enabled.
+The engine wasm dominates. A release export (later step) should be smaller. Serve `.wasm` and `.pck` with gzip and `application/wasm`.
