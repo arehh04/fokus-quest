@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Concept } from '@fokus-quest/shared/types';
 import { stableHash } from '@fokus-quest/shared/agents/contentAgent';
 import { coachMessage } from '@fokus-quest/shared/agents/coachAgent';
+import { Button, Card, ProgressBar } from '../../ui';
+import '../../screens/play.css';
 
 interface Props {
   concepts: Concept[];
@@ -26,6 +28,10 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
   const left = visible;
   const right = [...visible].sort((a, b) => stableHash(`m${a.id}`) - stableHash(`m${b.id}`));
   const done = remaining.length === 0;
+  const continueRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (done) continueRef.current?.focus();
+  }, [done]);
 
   function pick(side: 'L' | 'R', id: string) {
     if (!selected || selected.side === side) {
@@ -60,13 +66,13 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
       <p className="step-count">
         {matched.length} of {concepts.length} matched
       </p>
-      <span className="item-progress" aria-hidden="true"><i style={{ width: `${(matched.length / concepts.length) * 100}%` }} /></span>
+      <ProgressBar value={matched.length} max={concepts.length} label="Pairs matched" />
       <h2 id="mp-title" className="prompt">
         Match each pillar with what it means
       </h2>
       {!done && (
-        <div className="pairs">
-          <div className="pair-col" role="group" aria-label="Pillars">
+        <div className="mp-cols">
+          <div className="mp-col" role="group" aria-label="Pillars">
             {left.map((c) => (
               <button
                 key={c.id}
@@ -75,12 +81,11 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
                 onClick={() => pick('L', c.id)}
                 aria-pressed={selected?.side === 'L' && selected.id === c.id}
               >
-                <span className="pair-dot" aria-hidden="true" />
                 {c.title}
               </button>
             ))}
           </div>
-          <div className="pair-col" role="group" aria-label="Meanings">
+          <div className="mp-col" role="group" aria-label="Meanings">
             {right.map((c) => (
               <button
                 key={c.id}
@@ -90,35 +95,36 @@ export default function MatchPair({ concepts, simplified, hintsOffered, onAttemp
                 aria-pressed={selected?.side === 'R' && selected.id === c.id}
               >
                 {c.meaning}
-                <span className="pair-dot" aria-hidden="true" />
               </button>
             ))}
           </div>
         </div>
       )}
       {matched.length > 0 && (
-        <ul className="matched-list" aria-label="Matched pairs">
-          {concepts
-            .filter((c) => matched.includes(c.id))
-            .map((c) => (
-              <li key={c.id}>
-                <strong>{c.title}</strong>: {c.meaning}
-              </li>
-            ))}
-        </ul>
+        <Card className="matched-card">
+          <ul className="matched-list" aria-label="Matched pairs">
+            {concepts
+              .filter((c) => matched.includes(c.id))
+              .map((c) => (
+                <li key={c.id}>
+                  <strong>{c.title}</strong>: {c.meaning}
+                </li>
+              ))}
+          </ul>
+        </Card>
       )}
       {hintsOffered && !done && (
-        <button type="button" className="btn ghost" onClick={showHint}>
+        <Button variant="quiet" onClick={showHint}>
           Need a hint?
-        </button>
+        </Button>
       )}
       <p className="feedback" aria-live="polite">
         {message}
       </p>
       {done && (
-        <button type="button" className="btn primary" onClick={onFinish}>
+        <Button ref={continueRef} onClick={onFinish}>
           Continue
-        </button>
+        </Button>
       )}
     </section>
   );

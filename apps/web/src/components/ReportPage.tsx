@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { REPORT_DISCLAIMER, type ReportAdaptationKind, type ReportFacts } from '@fokus-quest/shared/agents/report';
 import { fetchReport, ReportNotFound, type SessionReport } from '../lib/reportApi';
+import { Card } from '../ui';
 import { PendingBadge } from './Bits';
+import '../screens/report.css';
 
 const ADAPTATION_TEXT: Record<ReportAdaptationKind, string> = {
   'simplify-choices': 'Fewer choices were shown',
@@ -22,7 +24,7 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 
 function List({ title, items, empty }: { title: string; items: string[]; empty: string }) {
   return (
-    <section className="report-list">
+    <Card className="report-list">
       <h2>{title}</h2>
       {items.length === 0 ? (
         <p className="note">{empty}</p>
@@ -33,7 +35,7 @@ function List({ title, items, empty }: { title: string; items: string[]; empty: 
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }
 

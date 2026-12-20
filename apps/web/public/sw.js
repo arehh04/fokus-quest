@@ -1,8 +1,8 @@
 // Fokus Quest service worker: makes the game open and play offline on phones.
 // - Page loads: network first (so a new build always wins), cached copy when offline.
-// - Built assets, scene pictures and icons: cache first (they are versioned or rarely change).
+// - Built assets and icons: cache first (they are versioned or rarely change).
 // - /api calls are never cached: the Coach Agent falls back to its approved messages offline.
-const CACHE = 'fokus-quest-v1';
+const CACHE = 'fokus-quest-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (/\/(assets|scenes|icons)\//.test(url.pathname) || url.pathname.endsWith('.svg')) {
+  if (/\/(assets|icons)\//.test(url.pathname) || url.pathname.endsWith('.svg')) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Concept, GroupDef } from '@fokus-quest/shared/types';
 import { coachMessage } from '@fokus-quest/shared/agents/coachAgent';
+import { Button, ProgressBar } from '../../ui';
+import '../../screens/play.css';
 
 interface Props {
   concepts: Concept[];
@@ -23,6 +25,10 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
   const visible = simplified ? pending.slice(0, 3) : pending;
   const selectedConcept = concepts.find((c) => c.id === selected);
   const done = pending.length === 0;
+  const continueRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (done) continueRef.current?.focus();
+  }, [done]);
 
   function putIn(groupId: string) {
     if (!selectedConcept) {
@@ -47,7 +53,7 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
       <p className="step-count">
         {concepts.length - pending.length} of {concepts.length} sorted
       </p>
-      <span className="item-progress" aria-hidden="true"><i style={{ width: `${((concepts.length - pending.length) / concepts.length) * 100}%` }} /></span>
+      <ProgressBar value={concepts.length - pending.length} max={concepts.length} label="Pillars sorted" />
       <h2 id="sg-title" className="prompt">
         Sort each pillar into its group
       </h2>
@@ -64,16 +70,14 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
                 setShowHint(false);
               }}
             >
-              <span className="token-mark" aria-hidden="true" />
               {c.title}
             </button>
           ))}
         </div>
       )}
-      <div className="groups">
+      <div className="sg-groups">
         {groups.map((g) => (
           <button key={g.id} type="button" className="group-box" onClick={() => putIn(g.id)} disabled={done}>
-            <span className="basket-handle" aria-hidden="true" />
             <span className="group-name">{g.label}</span>
             <span className="group-items">
               {concepts
@@ -85,18 +89,18 @@ export default function SortGroups({ concepts, groups, simplified, hintsOffered,
         ))}
       </div>
       {hintsOffered && selectedConcept && (
-        <button type="button" className="btn ghost" onClick={() => setShowHint((v) => !v)}>
+        <Button variant="quiet" onClick={() => setShowHint((v) => !v)} aria-expanded={showHint}>
           {showHint ? 'Hide hint' : 'Need a hint?'}
-        </button>
+        </Button>
       )}
       {showHint && selectedConcept && <p className="hint">Hint: {selectedConcept.hint}</p>}
       <p className="feedback" aria-live="polite">
         {message}
       </p>
       {done && (
-        <button type="button" className="btn primary" onClick={onFinish}>
+        <Button ref={continueRef} onClick={onFinish}>
           Continue
-        </button>
+        </Button>
       )}
     </section>
   );

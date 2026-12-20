@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Concept } from '@fokus-quest/shared/types';
 import { orderedOptions } from '@fokus-quest/shared/agents/contentAgent';
 import { coachMessage } from '@fokus-quest/shared/agents/coachAgent';
-import { sceneUrl } from '../SceneScreens';
+import { Button, Card, IconButton, ProgressBar } from '../../ui';
 import { PendingBadge } from '../Bits';
-import Ambient from '../art/Ambient';
+import { Icon } from '../art/Art';
+import '../../screens/play.css';
 
 interface Props {
   concepts: Concept[];
@@ -13,11 +14,11 @@ interface Props {
   hintsOffered: boolean;
   onAttempt: (conceptId: string, correct: boolean) => void;
   onFinish: () => void;
-  /** Opens the break screen (the drawn pause button). */
+  /** Opens the break screen. */
   onPause?: () => void;
   /** Leaves the level. */
   onExit?: () => void;
-  /** Total XP shown on the drawn XP badge. */
+  /** Total XP shown beside the question count. */
   xp?: number;
   /** Message from the Focus or Coach Agent (for example "I made this a little easier"). */
   coach?: string;
@@ -25,8 +26,8 @@ interface Props {
   stageLabel?: string;
 }
 
-/** The three drawn answer frames in the artwork (coral, gold, teal), top to bottom. */
-const SLOTS = ['s1', 's2', 's3'] as const;
+/** Most answers shown at once. */
+const MAX_OPTIONS = 3;
 
 /** Reads English text aloud with the browser's built-in voice. Never used for Arabic. */
 function speak(text: string) {
@@ -39,7 +40,7 @@ function speak(text: string) {
 }
 
 /**
- * Quick Tap, drawn as the illustrated quiz screen: choose an answer, then Check Answer.
+ * Quick Tap: choose an answer, then Check Answer.
  * Wrong answers never cost anything; they are simply greyed out.
  */
 export default function QuickTap({
@@ -62,17 +63,22 @@ export default function QuickTap({
   const [showHint, setShowHint] = useState(false);
   const [message, setMessage] = useState('');
   const [count, setCount] = useState(0);
+  const promptRef = useRef<HTMLHeadingElement>(null);
   const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   useEffect(() => () => {
     if (canSpeak) window.speechSynthesis.cancel();
   }, [canSpeak]);
 
+  // A new question moves focus to its prompt so screen reader and keyboard users start in the right place.
+  useEffect(() => {
+    if (index > 0) promptRef.current?.focus();
+  }, [index]);
+
   const concept = concepts[index];
-  const options = orderedOptions(concept, pool, Math.min(optionCount, SLOTS.length));
+  const options = orderedOptions(concept, pool, Math.min(optionCount, MAX_OPTIONS));
   const last = index === concepts.length - 1;
   const done = index + (answered ? 1 : 0);
-  const long = concept.prompt.length > 90 ? ' long' : concept.prompt.length > 60 ? ' mid' : '';
 
   function check() {
     if (answered) {
@@ -107,94 +113,68 @@ export default function QuickTap({
   }
 
   return (
-    <section className="photo-scene quiz-stage" aria-labelledby="qt-prompt">
-      <div className="photo-backdrop" style={{ backgroundImage: `url(${sceneUrl('scenes/quiz.jpg')})` }} aria-hidden="true" />
-      <div className="photo-frame">
-        <img src={sceneUrl('scenes/quiz.jpg')} alt="" draggable={false} />
-        <Ambient kind="scene" />
-
-        {onPause && (
-          <button type="button" className="hotspot q-pause" aria-label="Take a break" onClick={onPause} />
-        )}
-
+    <section className="qt" aria-labelledby="qt-prompt">
+      <div className="qt-top">
         {onExit && (
-          <button type="button" className="q-exit" aria-label="Exit level" onClick={onExit}>
-            Exit
-          </button>
+          <IconButton label="Exit level" onClick={onExit} icon={<Icon name="close" size={22} />} />
         )}
-
-        <div className="q-progress">
-          <span className="q-progress-fill" style={{ width: `${Math.max(8, (done / concepts.length) * 100)}%` }} />
-          <span className="step-count">
-            {stageLabel === 'Play' ? '' : `${stageLabel} · `}Question {index + 1} of {concepts.length}
-          </span>
-        </div>
-
-        <span className="q-xp" aria-label={`${xp} experience points`}>
-          <b>{xp}</b>
+        <p className="qt-count">
+          {stageLabel === 'Play' ? '' : `${stageLabel} · `}Question {index + 1} of {concepts.length}
+        </p>
+        <span className="qt-xp" aria-label={`${xp} experience points`}>
+          {xp} XP
         </span>
-
-        <button
-          type="button"
-          className="hotspot q-speak"
-          aria-label="Read the question aloud"
-          disabled={!canSpeak}
-          onClick={() => speak(concept.prompt)}
-        />
-
-        <span className="q-cover q-cover-top" aria-hidden="true" />
-        <div className={`q-card${answered ? ' answered' : ''}`}>
-          <h2 id="qt-prompt" className={`q-prompt${long}`}>
-            {concept.prompt}
-          </h2>
-          {hintsOffered && !answered && (
-            <button type="button" className="q-hint-btn" onClick={() => setShowHint((v) => !v)}>
-              {showHint ? 'Hide hint' : 'Need a hint?'}
-            </button>
-          )}
-          {(message || coach || showHint) && (
-            <div className="q-bubble" aria-live="polite">
-              {coach && <p className="q-coach">{coach}</p>}
-              {showHint && !answered && <p className="hint">Hint: {concept.hint}</p>}
-              {message && <p className="feedback">{message}</p>}
-            </div>
-          )}
-        </div>
-
-        <div className="q-options" role="group" aria-label="Answer choices">
-          {options.map((o, i) => {
-            const tried = wrong.includes(o.id);
-            const right = answered && o.id === concept.id;
-            return (
-              <button
-                key={o.id}
-                type="button"
-                className={`option q-option ${SLOTS[i]}${selected === o.id ? ' selected' : ''}${tried ? ' tried' : ''}${right ? ' right' : ''}`}
-                aria-pressed={selected === o.id}
-                disabled={answered || tried}
-                onClick={() => setSelected(o.id)}
-              >
-                {o.title}
-              </button>
-            );
-          })}
-          {options.length < SLOTS.length && (
-            <span className={`q-gentle ${SLOTS[options.length]}`} aria-hidden="true">
-              Gentle mode: fewer choices
-            </span>
-          )}
-        </div>
-
-        <button
-          type="button"
-          className="q-check"
-          disabled={!answered && !selected}
-          onClick={check}
-        >
-          {answered ? (last ? 'Continue' : 'Next question') : 'Check Answer'}
-        </button>
-        <span className="q-pending"><PendingBadge /></span>
+        {onPause && (
+          <IconButton label="Take a break" onClick={onPause} icon={<Icon name="pause" size={22} />} />
+        )}
       </div>
+      <ProgressBar value={done} max={concepts.length} label="Questions answered" />
+
+      <Card className={`qt-card${answered ? ' answered' : ''}`}>
+        <h2 id="qt-prompt" ref={promptRef} tabIndex={-1} className="qt-prompt">
+          {concept.prompt}
+        </h2>
+        <div className="qt-actions">
+          <Button variant="quiet" disabled={!canSpeak} onClick={() => speak(concept.prompt)}>
+            Read the question aloud
+          </Button>
+          {hintsOffered && !answered && (
+            <Button variant="quiet" onClick={() => setShowHint((v) => !v)} aria-expanded={showHint}>
+              {showHint ? 'Hide hint' : 'Need a hint?'}
+            </Button>
+          )}
+        </div>
+        <div className="qt-feedback" aria-live="polite">
+          {coach && <p className="qt-coach">{coach}</p>}
+          {showHint && !answered && <p className="hint">Hint: {concept.hint}</p>}
+          {message && <p className="feedback">{message}</p>}
+        </div>
+      </Card>
+
+      <div className="qt-options" role="group" aria-label="Answer choices">
+        {options.map((o) => {
+          const tried = wrong.includes(o.id);
+          const right = answered && o.id === concept.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              className={`qt-option${tried ? ' tried' : ''}${right ? ' right' : ''}`}
+              aria-pressed={selected === o.id}
+              disabled={answered || tried}
+              onClick={() => setSelected(o.id)}
+            >
+              {o.title}
+            </button>
+          );
+        })}
+      </div>
+      {options.length < MAX_OPTIONS && <p className="qt-gentle">Gentle mode: fewer choices</p>}
+
+      <Button disabled={!answered && !selected} onClick={check}>
+        {answered ? (last ? 'Continue' : 'Next question') : 'Check Answer'}
+      </Button>
+      <PendingBadge />
     </section>
   );
 }

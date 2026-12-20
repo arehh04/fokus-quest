@@ -1115,129 +1115,21 @@ button {
   }
 }
 
-/* ---------- Photo scenes (illustrated art in /public/scenes) ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .app.intro { padding: 0; }
-.photo-scene { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; background: #cfeaf2; }
-.photo-backdrop { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(22px) saturate(1.1); opacity: 0.75; }
-.photo-frame { position: relative; container-type: inline-size; width: min(100vw, calc(100svh * 0.5625)); aspect-ratio: 720 / 1280; box-shadow: 0 18px 50px rgba(42, 31, 67, 0.3); }
-.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
-.photo-scene.inline { position: relative; inset: auto; z-index: 1; display: block; background: none; overflow: visible; }
-.photo-scene.inline .photo-frame { width: min(100%, 460px); margin: 4px auto 96px; overflow: hidden; border: 3px solid var(--outline, #3b2d5e); border-radius: 30px; }
-.hotspot { position: absolute; padding: 0; border: 0; border-radius: 4cqw; background: transparent; cursor: pointer; transition: background 140ms ease, box-shadow 140ms ease; }
-.hotspot:hover { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.75); }
-.hotspot:active { background: rgba(59, 45, 94, 0.14); }
-.hotspot:focus-visible { outline: 4px solid #1b6fd1; outline-offset: 3px; }
-.scene-patch { position: absolute; display: grid; place-items: center; padding: 0 2cqw; border: 2px solid #7bbf8e; border-radius: 99px; background: #f3fbef; color: #3e5b45; font-size: 3.4cqw; font-weight: 800; line-height: 1; text-align: center; pointer-events: none; }
-.world-scene.has-photo { background-size: cover; }
-.world-scene.has-photo > * { display: none; }
-.celebrate-banner { width: min(100%, 420px); aspect-ratio: 420 / 200; border: 3px solid var(--outline, #3b2d5e); border-radius: 24px; background-size: 100% auto; background-position: center 45%; box-shadow: var(--shadow-md, 0 6px 16px rgba(0, 0, 0, 0.15)); }
-/* ---------- Faith Village photo map ---------- */
 @keyframes stone-glow { 0%, 100% { box-shadow: 0 1.2cqw 0 #c98a12, 0 0 0 1.4cqw rgba(255, 214, 92, 0.55), 0 2cqw 3cqw rgba(201, 138, 18, 0.45); } 50% { box-shadow: 0 1.2cqw 0 #c98a12, 0 0 0 2.6cqw rgba(255, 214, 92, 0.25), 0 2cqw 3cqw rgba(201, 138, 18, 0.45); } }
-/* ---------- Quick Tap quiz stage (positions are percent of the 720x1280 quiz artwork) ---------- */
-.quiz-stage { z-index: 70; }
-.quiz-stage .photo-frame { overflow: hidden; }
-.q-pause { left: 3.9%; top: 2.2%; width: 11.4%; height: 6.4%; border-radius: 3cqw; }
-.q-exit { position: absolute; left: 4.6%; top: 9.6%; z-index: 2; padding: 0.8cqw 2.6cqw; border: 0.6cqw solid #3a8f92; border-radius: 99px; background: #e9fbf9; color: #24676a; font: inherit; font-size: 3.1cqw; font-weight: 800; cursor: pointer; }
-.q-progress { position: absolute; left: 22.6%; top: 3.45%; width: 54.8%; height: 3.95%; overflow: hidden; border-radius: 99px; background: #efe6d4; box-shadow: inset 0 0.5cqw 0 rgba(122, 74, 30, 0.12); }
-.q-progress-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #ffd65c, #f0b43c 60%, #5fbfc0); transition: width 320ms ease; }
-.q-progress .step-count { position: relative; display: grid; height: 100%; place-items: center; padding: 0; background: none; color: #fff; font-size: 3.5cqw; font-weight: 800; text-shadow: 0 0.35cqw 0 rgba(122, 74, 30, 0.55), 0 0 0.6cqw rgba(122, 74, 30, 0.45); }
-.q-xp { position: absolute; left: 83.6%; top: 9.3%; display: grid; min-width: 13.6%; height: 3.1%; place-items: center; border: 0.5cqw solid #c98a12; border-radius: 99px; background: #fff3c4; color: #7a4a1e; font-size: 3.2cqw; }
-.q-speak { left: 76.6%; top: 17.9%; width: 8.6%; height: 4.3%; border-radius: 2.4cqw; }
-.q-speak:disabled { cursor: default; opacity: 0.5; }
-.q-cover { position: absolute; background: #f9f1e1; box-shadow: 0 0 1.6cqw 1.2cqw #f9f1e1; pointer-events: none; }
-.q-cover-top { left: 33.6%; top: 17.6%; width: 41.6%; height: 5.6%; }
-.q-card { position: absolute; left: 36.8%; top: 23.2%; width: 50.2%; height: 18.6%; display: flex; flex-direction: column; justify-content: center; gap: 1.4cqw; overflow: hidden auto; background: #f9f1e1; box-shadow: 0 0 1.6cqw 1.2cqw #f9f1e1; text-align: center; }
-.q-prompt { margin: 0; color: #6b3f1d; font-size: 5.3cqw; font-weight: 800; line-height: 1.12; }
-.q-prompt.mid { font-size: 4.5cqw; }
-.q-prompt.long { font-size: 3.85cqw; }
-.q-card.answered .q-prompt { font-size: 3.4cqw; opacity: 0.7; }
-.q-bubble { display: grid; gap: 0.8cqw; }
-.q-bubble p { margin: 0; padding: 0.9cqw 1.6cqw; border-radius: 2cqw; font-size: 3.15cqw; font-weight: 700; line-height: 1.2; }
-.q-bubble .feedback { min-height: 0; max-width: none; border: 0; background: #e3f6e9; color: #2a6a47; }
-.q-bubble .hint { border: 0.4cqw solid #d5aa36; background: #fff3bd; color: #6b4d00; }
-.q-coach { background: #ece7ff; color: #4b3a8a; }
-.q-hint-btn { align-self: center; padding: 0.8cqw 2.8cqw; border: 0.5cqw solid #3a8f92; border-radius: 99px; background: #e9fbf9; color: #24676a; font: inherit; font-size: 3.1cqw; font-weight: 800; cursor: pointer; }
-.q-options { position: absolute; inset: 0; pointer-events: none; }
-.q-option, .q-gentle { position: absolute; left: 15.1%; width: 70.2%; height: 6.5%; display: grid; place-items: center; padding: 0 3cqw; border: 0 !important; border-radius: 2.6cqw; background: linear-gradient(180deg, #fffaf0, #f6ecd8) !important; box-shadow: inset 0 -0.9cqw 0 rgba(122, 74, 30, 0.08) !important; color: #7a4a1e !important; font: inherit; font-size: 6.2cqw; font-weight: 800; line-height: 1.02; text-align: center; pointer-events: auto; cursor: pointer; transition: transform 140ms ease, filter 140ms ease, background 140ms ease; }
-.q-option.s1, .q-gentle.s1 { top: 49.35%; }
-.q-option.s2, .q-gentle.s2 { top: 61.85%; }
-.q-option.s3, .q-gentle.s3 { top: 74.35%; }
-.q-option:hover:not(:disabled) { transform: translateY(-0.4cqw); }
-.q-option.selected { background: linear-gradient(180deg, #fff3a8, #f7cd4f) !important; box-shadow: inset 0 -0.9cqw 0 rgba(201, 138, 18, 0.25), 0 0 0 1cqw rgba(255, 255, 255, 0.85) !important; }
-.q-option.right { background: linear-gradient(180deg, #e8fbef, #a9e2c0) !important; color: #1f5d45 !important; }
-.q-option.tried { opacity: 1 !important; filter: grayscale(0.6); color: #b3a28c !important; text-decoration: line-through; text-decoration-thickness: 0.4cqw; cursor: default; }
-.q-gentle { color: #5a7d5f !important; font-size: 3.6cqw; background: linear-gradient(180deg, #f2fbf2, #e2f1df) !important; pointer-events: none; cursor: default; }
-.q-option[style], .q-option { min-height: 0; }
-.q-check { position: absolute; left: 28.4%; top: 88.35%; width: 43.2%; height: 5.1%; padding: 0; border: 0; border-radius: 99px; background: linear-gradient(180deg, #ffe58a, #f7b928); box-shadow: inset 0 -1cqw 0 rgba(201, 120, 18, 0.35); color: #fff; font: inherit; font-size: 5.8cqw; font-weight: 800; text-shadow: 0 0.4cqw 0 #b9741a, 0.3cqw 0 0 #b9741a, -0.3cqw 0 0 #b9741a, 0 -0.3cqw 0 #b9741a; cursor: pointer; transition: transform 140ms ease, filter 140ms ease; }
-.q-check:hover:not(:disabled) { transform: translateY(-0.4cqw); }
-.q-check:disabled { filter: saturate(0.4) brightness(1.05); opacity: 0.72; cursor: not-allowed; }
-.q-check:focus-visible, .q-option:focus-visible, .q-exit:focus-visible, .q-hint-btn:focus-visible { outline: 4px solid #1b6fd1; outline-offset: 3px; }
-.q-pending { position: absolute; left: 50%; top: 95.4%; transform: translateX(-50%); white-space: nowrap; }
-.q-pending .pending-badge { font-size: 2.7cqw; padding: 0.6cqw 2.2cqw; }
 
 .ai-note { display: block; margin-top: 4px; color: #6b5e7e; font-size: 0.72rem; font-weight: 700; }
 
-/* ---------- Photo journey map (band 18%..66% of the 720x1280 adventure artwork) ---------- */
 
-/* ---------- Inline photo destinations (Journeys, Rewards, Profile) ---------- */
-.photo-destination { padding-bottom: 8px; }
-.photo-scene.inline .photo-frame { width: min(100%, 520px); margin: 4px auto 18px; }
-.pg-tile, .pg-track, .pg-badge { position: absolute; z-index: 2; background: #f8eedb; box-shadow: 0 0 0 0.5cqw #f8eedb; color: #6b3f1d; pointer-events: none; }
-.pg-tile { display: grid; place-items: center; align-content: center; gap: 0.4cqw; border-radius: 2.2cqw; }
-.pg-tile-value { display: inline-flex; align-items: center; gap: 1.2cqw; font-size: 5.6cqw; font-weight: 900; line-height: 1; }
-.pg-tile-label { font-size: 2.6cqw; font-weight: 700; color: #7a5a3a; }
-.pg-ico { display: inline-block; width: 4.6cqw; height: 4.6cqw; }
-.pg-ico.star { background: #ffc934; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); }
-.pg-ico.check { border-radius: 50%; background: #4fb286 radial-gradient(circle, transparent 0 0); clip-path: polygon(14% 52%, 40% 76%, 88% 24%, 98% 36%, 40% 98%, 2% 64%); }
-.pg-track { display: grid; grid-template-rows: auto auto auto; align-content: center; gap: 0.5cqw; padding: 0 1.6cqw; border-radius: 1.8cqw; background: #fbf4e6; box-shadow: 0 0 0 0.5cqw #fbf4e6; }
-.pg-track-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2cqw; }
-.pg-track-head b { font-size: 3.7cqw; font-weight: 900; }
-.pg-track.teal .pg-track-head b { color: #2f8486; }
-.pg-track.gold .pg-track-head b { color: #c4861a; }
-.pg-track-head small { font-size: 2.5cqw; font-weight: 700; color: #6b5642; }
-.pg-track-note { font-size: 2.6cqw; font-weight: 700; color: #6b5642; }
-.pg-bar { display: block; height: 2.2cqw; overflow: hidden; border-radius: 99px; background: #e9e0cf; }
-.pg-bar i { display: block; height: 100%; border-radius: inherit; }
-.pg-track.teal .pg-bar i { background: linear-gradient(90deg, #4fb3b5, #2f8486); }
-.pg-track.gold .pg-bar i { background: linear-gradient(90deg, #ffd65c, #f0b43c); }
-.pg-badge { display: grid; place-items: center; align-content: center; gap: 0.4cqw; border-radius: 2.2cqw; background: #fbf4e6; box-shadow: 0 0 0 0.5cqw #fbf4e6; }
-.pg-badge-icon { font-size: 6cqw; line-height: 1; color: #cfc6b6; }
-.pg-badge.earned .pg-badge-icon { color: #ffc934; text-shadow: 0 0.3cqw 0 #c98a12; }
-.pg-badge-label { font-size: 2.7cqw; font-weight: 800; }
-.pg-badge:not(.earned) .pg-badge-label { color: #a8998a; }
 .profile-card { width: min(100%, 520px); margin: 0 auto; padding: 16px; border: 3px solid var(--outline, #3b2d5e); border-radius: 26px; background: var(--cream, #fffaf0); box-shadow: var(--shadow-md, 0 6px 16px rgba(0, 0, 0, 0.15)); }
 .profile-id { display: flex; align-items: center; gap: 14px; }
 .profile-id h1 { margin: 0; font-size: 1.6rem; }
 .profile-id p { margin: 2px 0 0; color: var(--soft-ink, #6b5e7e); font-size: 0.88rem; }
 
-/* Faith Village: give the photo map a wide column on larger screens */
-@media (min-width: 880px) {
-  .world-screen:has(> .world-photo-map) { grid-template-columns: minmax(380px, 1fr) minmax(420px, 1fr); align-items: start; }
-  .world-screen > .world-photo-map { width: 100%; max-width: 620px; justify-self: center; }
-}
 @media (max-width: 520px) {
   .profile-id h1 { font-size: 1.35rem; }
 }
-/* ---------- Mobile scrolling for full-screen scenes ---------- */
-/* Fit the picture to the screen height when there is room; on short or landscape screens keep it
-   readable (at least 340px wide) and let the player scroll instead of shrinking it. */
-.photo-scene:not(.inline) { display: flex; flex-direction: column; align-items: center; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
-.photo-scene:not(.inline) .photo-frame { flex: none; width: min(100vw, max(340px, calc(100svh * 0.5625)), 600px); margin: auto 0; overflow: hidden; }
-.photo-backdrop { position: fixed; }
-.photo-scene.inline .photo-frame { margin-bottom: 18px; }
-@media (max-width: 560px) {
-  .photo-scene:not(.inline) .photo-frame { width: 100vw; box-shadow: none; }
-  .photo-scene.inline .photo-frame { width: 100%; border-radius: 22px; }
-}
-@media (orientation: landscape) and (max-height: 560px) {
-  .photo-scene:not(.inline) .photo-frame { width: min(100vw, 420px); }
-}
-.hotspot,
-.q-option,
-.q-check,
-.q-exit,
-.q-hint-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Animations (all switched off by reduced motion, see below) ---------- */
 @keyframes fq-scene-in { from { opacity: 0; scale: 0.985; } to { opacity: 1; scale: 1; } }
@@ -1249,38 +1141,16 @@ button {
 @keyframes fq-fill { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes fq-sparkle { 0%, 100% { opacity: 0; scale: 0.5; rotate: 0deg; } 50% { opacity: 1; scale: 1; rotate: 45deg; } }
 
-/* Scenes fade in. The artwork itself never moves, so overlays stay exactly on the drawn elements. */
-.photo-frame { animation: fq-scene-in 420ms ease-out both; }
 /* Only screens with no full-screen (position: fixed) children animate their position. */
 .destination-screen, .map-screen { animation: fq-rise 360ms ease-out both; }
 
 /* Map labels and level stones appear one after another, then float gently. */
 
 /* Quiz feedback: a gentle wobble for "try again", a pop for the right answer, a soft glow when you can check. */
-.q-option { animation: fq-rise 320ms ease-out both; }
-.q-option.s2 { animation-delay: 70ms; }
-.q-option.s3 { animation-delay: 140ms; }
-.q-option.tried { animation: fq-shake 380ms ease-in-out; }
-.q-option.right { animation: fq-pop 380ms ease-out; }
-.q-option.selected { transform: translateY(-0.4cqw) scale(1.01); }
-.q-check:not(:disabled) { animation: fq-glow 1.8s ease-in-out infinite; }
 /* Press feedback uses filter, so it never fights the pop-in 'scale' animation or the centring transform. */
-.q-option:active:not(:disabled),
-.q-check:active:not(:disabled) { filter: brightness(0.93) saturate(1.1); }
-.q-progress-fill { transition: width 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.q-bubble p { animation: fq-rise 260ms ease-out both; }
 
-/* Hotspots give visible feedback on tap even though the button art is in the picture. */
-.hotspot { transition: background 140ms ease, box-shadow 140ms ease, transform 120ms ease; }
-.hotspot:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.28); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.9); }
 
 /* Rewards: tiles and badges rise in, bars fill, earned badges sparkle. */
-.pg-tile, .pg-track, .pg-badge { animation: fq-rise 380ms ease-out both; }
-.pg-tile:nth-of-type(2) { animation-delay: 60ms; }
-.pg-tile:nth-of-type(3) { animation-delay: 120ms; }
-.pg-bar i { transform-origin: left center; animation: fq-fill 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both; }
-.pg-badge.earned .pg-badge-icon { display: inline-block; animation: fq-pop 520ms ease-out 300ms both, fq-float 3.6s ease-in-out 900ms infinite; }
-.celebrate-banner { animation: fq-pop 520ms ease-out both; }
 .progress-view .stars .star.on { animation: fq-pop 420ms ease-out both; }
 .progress-view .stars .star.on:nth-child(2) { animation-delay: 140ms; }
 .progress-view .stars .star.on:nth-child(3) { animation-delay: 280ms; }
@@ -1288,17 +1158,13 @@ button {
 
 /* Device setting: no motion at all for the new animations. */
 @media (prefers-reduced-motion: reduce) {
-  .photo-frame, .destination-screen, .map-screen,
-  .photo-map .photo-node, .stone-token, .q-option, .q-check, .q-bubble p, .card-ring, .pg-tile, .pg-track, .pg-badge, .pg-bar i,
-  .pg-badge-icon, .journey-chip, .celebrate-banner, .progress-view .stars .star, .unlocked, .photo-mist i { animation: none !important; transition: none !important; }
+  .destination-screen, .map-screen, .journey-chip, .progress-view .stars .star, .unlocked { animation: none !important; transition: none !important; }
 }
 /* ---------- Mobile hardening ---------- */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { overscroll-behavior-y: none; }
 .level-scene { min-height: 100dvh; overscroll-behavior: contain; }
 button { -webkit-tap-highlight-color: transparent; }
-/* Small controls drawn by us still get a comfortable touch target. */
-.q-exit, .q-hint-btn { min-height: 32px; min-width: 56px; }
 /* Short landscape phones: free up vertical space for the game. */
 @media (orientation: landscape) and (max-height: 520px) {
   .hud { position: static; }
@@ -1306,7 +1172,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .bottom-nav button > span:last-child { display: none; }
   .bottom-nav .nav-icon { width: 30px; height: 28px; }
   .app { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
-  .world-photo-map { width: min(100%, 420px); }
 }
 /* Very narrow phones (for example 320px wide). */
 @media (max-width: 360px) {
@@ -1315,8 +1180,8 @@ button { -webkit-tap-highlight-color: transparent; }
   .session-card { grid-template-columns: 1fr; }
 }
 /* ---------- Background scroll lock while a full-screen scene or dialog is open ---------- */
-html:has(.photo-scene:not(.inline)), html:has(.level-scene), html:has(.modal-backdrop), html:has(.reveal),
-body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-backdrop), body:has(.reveal) { overflow: hidden; }
+html:has(.level-scene), html:has(.modal-backdrop), html:has(.reveal),
+body:has(.level-scene), body:has(.modal-backdrop), body:has(.reveal) { overflow: hidden; }
 
 /* ---------- Ambient SVG layer: clouds, birds, butterflies, sparkles ---------- */
 .ambient { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
@@ -1337,9 +1202,9 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 .amb-butterfly .wings { transform-box: fill-box; transform-origin: center; animation: amb-wings 0.38s ease-in-out infinite; }
 .amb-sparkle { animation: fq-sparkle 3.2s ease-in-out infinite; }
 /* Smooth momentum scrolling everywhere content scrolls. */
-.level-scene, .photo-scene:not(.inline), .modal { -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.level-scene, .modal { -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
-  .ambient > span, .ambient svg *, .level-scene, .photo-scene { animation: none !important; scroll-behavior: auto !important; }
+  .ambient > span, .ambient svg *, .level-scene { animation: none !important; scroll-behavior: auto !important; }
 }
 /* Reduced motion: honour the setting and the device preference */
 .app[data-reduced='true'] *,
@@ -1370,7 +1235,6 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 .app h1, .app h2, .app h3, .app .prompt, .app .screen-title { color: var(--ink-brown); font-weight: 700; letter-spacing: 0.005em; }
 
 /* Soft placeholder while a picture loads, so no screen ever flashes blank. */
-.photo-frame { background: linear-gradient(180deg, #cfeaf2 0%, #f6ecd0 58%, #cfe7b9 100%); }
 
 /* ---------- Buttons: gold primary, teal secondary, parchment ghost (like the drawn buttons) ---------- */
 .app .btn {
@@ -1443,8 +1307,6 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 .app .bar i, .app .item-progress i { background: linear-gradient(90deg, var(--gold-1), var(--gold-2)); }
 
 /* Level scenes sit over a soft, blurred copy of the world's picture. */
-.level-backdrop { position: fixed; inset: 0; z-index: -1; background: var(--scene-bg) center 42% / cover no-repeat; filter: blur(6px) saturate(1.05); opacity: 0.55; scale: 1.05; }
-.level-backdrop::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 240, 0.35), rgba(255, 250, 240, 0.75)); content: ''; }
 .level-scene { background: #f6efe0; }
 .level-hills { display: none; }
 
@@ -1496,21 +1358,6 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 /* ---------- Bottom navigation: a wooden tray with big game tiles ---------- */
 
 /* ---------- Level complete scene ---------- */
-.lc-stars { position: absolute; z-index: 2; }
-.lc-star-dim { position: absolute; z-index: 2; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 78%, 20% 100%, 30% 60%, 0 38%, 38% 35%); -webkit-backdrop-filter: grayscale(1) brightness(1.18) contrast(0.85); backdrop-filter: grayscale(1) brightness(1.18) contrast(0.85); background: rgba(235, 232, 225, 0.35); pointer-events: none; }
-.lc-star-shine { position: absolute; z-index: 2; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 194, 0.8) 0 20%, rgba(255, 246, 194, 0) 62%); animation: fq-pop 520ms ease-out both, fq-sparkle 2.6s ease-in-out 700ms infinite; mix-blend-mode: screen; }
-.lc-star-shine:nth-of-type(2) { animation-delay: 160ms, 900ms; }
-.lc-banner { position: absolute; z-index: 2; display: grid; place-items: center; padding: 0 1cqw; border-radius: 1cqw; background: #f3ddb0; box-shadow: 0 0 0 0.6cqw #f3ddb0; color: #6b3f1d; font-size: 3.6cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lc-card { position: absolute; z-index: 2; display: grid; align-content: center; gap: 1cqw; padding: 1cqw 2cqw; overflow: hidden auto; background: #fdf6e8; box-shadow: 0 0 0 1cqw #fdf6e8; color: #5a3b22; text-align: left; }
-.lc-card p { margin: 0; line-height: 1.2; }
-.lc-line { font-size: 3cqw; font-weight: 600; }
-.lc-xp { display: inline-block; margin-right: 1cqw; color: #c4861a; font-size: 5.4cqw; font-weight: 700; animation: fq-pop 520ms ease-out 250ms both; }
-.lc-note { font-size: 2.7cqw; color: #7a5a3a; }
-.lc-status { padding: 0.8cqw 1.6cqw; border-radius: 1.6cqw; background: #e8f7ee; color: #1f5d45; font-size: 2.9cqw; font-weight: 700; animation: fq-rise 420ms ease-out 400ms both; }
-.lc-coach { padding: 0.8cqw 1.6cqw; border-radius: 1.6cqw; background: #f3eee2; color: #6b5642; font-size: 2.8cqw; font-weight: 600; }
-.lc-main { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 99px; background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); box-shadow: inset 0 -1cqw 0 rgba(201, 120, 18, 0.35); color: #fff; font: inherit; font-size: 5.8cqw; font-weight: 700; text-shadow: 0 0.4cqw 0 #b9741a, 0.3cqw 0 0 #b9741a, -0.3cqw 0 0 #b9741a, 0 -0.3cqw 0 #b9741a; cursor: pointer; animation: fq-glow 1.8s ease-in-out 900ms infinite; }
-.lc-world { position: absolute; top: 2.6%; left: 4%; z-index: 3; min-height: 34px; padding: 1cqw 3cqw; border: 0.6cqw solid var(--wood); border-radius: 99px; background: linear-gradient(180deg, #fffaf0, var(--parchment-2)); box-shadow: 0 0.6cqw 0 var(--wood-dark); color: var(--ink-brown); font: inherit; font-size: 3.2cqw; font-weight: 700; cursor: pointer; }
-.lc-main:focus-visible, .lc-world:focus-visible { outline: 4px solid #1b6fd1; outline-offset: 3px; }
 
 /* ---------- Confetti ---------- */
 @keyframes fq-confetti {
@@ -1539,7 +1386,6 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lc-star-shine, .lc-xp, .lc-status, .lc-main, .confetti-burst i, .app .world-screen, .app .game { animation: none !important; }
   .confetti-host { display: none; }
 }
 .app[data-reduced='true'] .confetti-host { display: none; }
@@ -1583,16 +1429,5 @@ body:has(.photo-scene:not(.inline)), body:has(.level-scene), body:has(.modal-bac
 @keyframes pipit-flap { from { rotate: -6deg; } to { rotate: 6deg; } }
 @keyframes bubble-in { from { opacity: 0; transform: translateX(-50%) scale(0.8); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
 
-/* Learning report page (read-only). */
-.report-page { max-width: 720px; margin: 0 auto; padding: 16px 14px 40px; color: var(--ink-brown, #3b2d5e); }
-.report h1 { margin: 0 0 8px; }
-.report h2 { margin: 18px 0 6px; font-size: 1.05rem; }
-.report-intro { font-size: 1.05rem; line-height: 1.5; margin: 0 0 4px; }
-.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
-.report-stat { padding: 10px 12px; border: 3px solid var(--outline, #3b2d5e); border-radius: 16px; background: #fffaf0; }
-.report-stat dt { font-size: 0.78rem; color: var(--soft-ink, #6b5e8a); }
-.report-stat dd { margin: 4px 0 0; font-size: 1.15rem; font-weight: 700; }
-.report-list ul { margin: 0; padding-left: 20px; }
-.report-disclaimer { margin-top: 22px; padding: 10px 12px; border-radius: 12px; background: #fff8e1; font-size: 0.85rem; }
 
 /* Touch targets (Req 18.2): never smaller than 32 px, whatever the container width. */

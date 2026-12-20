@@ -2,7 +2,7 @@ import type { JourneyId, Progress, SessionStats } from '@fokus-quest/shared/type
 import { LEVELS } from '@fokus-quest/shared/data/content';
 import { journeyTotals } from '@fokus-quest/shared/worldState';
 import { Avatar, AVATARS } from './art/Art';
-import { ProgressScene } from './SceneScreens';
+import { ProgressScreen } from '../screens/Progress';
 import AvatarPicker from '../screens/AvatarPicker';
 import JourneyChoice from '../screens/JourneyChoice';
 import { Button, Card, Screen, Stat, StatList } from '../ui';
@@ -24,20 +24,18 @@ export function RewardsScreen({
   const stars = Object.values(progress.stars).reduce((sum, value) => sum + value, 0);
   const faith = LEVELS.filter((l) => l.worldId === 'faith-village');
   return (
-    <main className="destination-screen photo-destination">
-      <ProgressScene
-        figures={{
-          xp: progress.xp,
-          levelsDone: totals.done,
-          levelsTotal: totals.total,
-          stars,
-          maxStars: totals.maxStars,
-          faithVillageDone: faith.length > 0 && faith.every((l) => progress.completed.includes(l.id)),
-        }}
-        onContinue={onContinue}
-        onHome={onHome}
-      />
-    </main>
+    <ProgressScreen
+      figures={{
+        xp: progress.xp,
+        levelsDone: totals.done,
+        levelsTotal: totals.total,
+        stars,
+        maxStars: totals.maxStars,
+        faithVillageDone: faith.length > 0 && faith.every((l) => progress.completed.includes(l.id)),
+      }}
+      onContinue={onContinue}
+      onHome={onHome}
+    />
   );
 }
 

@@ -1,0 +1,18 @@
+/* Learning report page (read-only, shared with a grown-up). Tokens only; prints cleanly. */
+.report-page { max-width: 720px; margin: 0 auto; padding: var(--space-4) var(--space-4) var(--space-7); color: var(--ink-brown); }
+.report { display: grid; gap: var(--space-4); }
+.report h1 { margin: 0; font-size: var(--text-2xl); line-height: var(--leading-tight); }
+.report h2 { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
+.report-intro { margin: 0; font-size: var(--text-lg); line-height: var(--leading-body); }
+.report .note { margin: 0; color: var(--soft-ink); font-size: var(--text-sm); }
+.report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin: 0; }
+.report-stat { padding: var(--space-3); border: 2px solid var(--wood); border-radius: var(--radius-sm); background: var(--parchment); }
+.report-stat dt { font-size: var(--text-sm); color: var(--soft-ink); }
+.report-stat dd { margin: var(--space-1) 0 0; font-size: var(--text-lg); font-weight: 700; }
+.report-list ul { margin: 0; padding-left: var(--space-5); }
+.report-disclaimer { margin: 0; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--parchment-2); font-size: var(--text-sm); }
+@media print {
+  body, .report-page { background: #fff; }
+  .report-page { max-width: none; padding: 0; }
+  .fq-card, .report-stat, .report-disclaimer { box-shadow: none; break-inside: avoid; border: 1px solid #999; background: #fff; }
+}

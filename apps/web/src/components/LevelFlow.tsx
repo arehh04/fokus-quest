@@ -24,7 +24,8 @@ import SortGroups from './games/SortGroups';
 import { PendingBadge } from './Bits';
 import { Icon } from './art/Art';
 import Pipit from './Pipit';
-import { BreakOfferScene, LevelCompleteScene, RestScene, sceneUrl } from './SceneScreens';
+import { BreakOffer, Rest } from '../screens/Break';
+import { LevelComplete } from '../screens/LevelComplete';
 import { celebrate, feelAnswer } from '../lib/feedback';
 import { sessionIdentity, fetchQuestPlan, rewordCompanion } from '../lib/aiApi';
 import { answerDraft } from '../lib/events';
@@ -237,7 +238,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
   const useMatchInReview = reviewUsesMatch(state);
   const quizStage =
     (stage === 'play' && state.plan.activityType === 'quick-tap') || (stage === 'review' && !useMatchInReview);
-  /** Full-screen picture scenes replace the level header, steps and goal. */
+  /** Quiz and result screens replace the level header, steps and goal. */
   const fullScene = quizStage || stage === 'progress';
   const stageProps: StageProps = {
     onPause: openBreak,
@@ -261,10 +262,8 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
         ['--ground' as string]: world?.palette.ground,
         ['--sky' as string]: world?.palette.sky,
         ['--world-ink' as string]: world?.palette.ink,
-        ['--scene-bg' as string]: `url(${sceneUrl(level.worldId === 'faith-village' ? 'scenes/title.jpg' : 'scenes/journeys.jpg')})`,
       }}
     >
-      <div className="level-backdrop" aria-hidden="true" />
       <div className="level-hills" aria-hidden="true"><i /><i /><i /></div>
       {!fullScene && (
         <>
@@ -402,7 +401,7 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
 
       {stage === 'progress' &&
         (outcome ? (
-          <LevelCompleteScene
+          <LevelComplete
             info={{
               worldName: world?.name ?? '',
               levelOrder: level.order,
@@ -433,10 +432,10 @@ export default function LevelFlow({ level, progress, session, onSessionUpdate, o
       </div>
 
       {breakView === 'offer' && (
-        <BreakOfferScene onRest={openBreak} onKeepPlaying={() => dispatch({ type: 'KEEP_PLAYING', now: Date.now() })} />
+        <BreakOffer onRest={openBreak} onKeepPlaying={() => dispatch({ type: 'KEEP_PLAYING', now: Date.now() })} />
       )}
       {breakView === 'rest' && (
-        <RestScene
+        <Rest
           resting={state.restingLonger}
           onReady={() => {
             recorder.record({ sessionId: sessionId(), type: 'break_ended', payload: {} });

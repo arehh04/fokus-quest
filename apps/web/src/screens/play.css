@@ -1,0 +1,68 @@
+/* Level play, break, level complete and progress screens. Tokens only; no pictures. */
+
+/* ---------- Break and rest ---------- */
+.br-visual { display: block; width: 160px; height: 160px; margin: var(--space-3) auto; }
+.br-ring { fill: none; stroke: var(--teal-2); stroke-width: 3; opacity: 0.45; transform-origin: 80px 80px; animation: br-breathe 8s ease-in-out infinite; }
+.br-ring-2 { animation-delay: 0.4s; opacity: 0.65; }
+.br-ring-3 { animation-delay: 0.8s; opacity: 0.3; }
+.br-core { fill: var(--teal-1); stroke: var(--teal-edge); stroke-width: 3; transform-origin: 80px 80px; animation: br-breathe 8s ease-in-out infinite; }
+@keyframes br-breathe { 0%, 100% { transform: scale(0.8); } 50% { transform: scale(1.08); } }
+.br-note { margin: 0 0 var(--space-3); text-align: center; color: var(--soft-ink); }
+.br-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+
+/* ---------- Level complete ---------- */
+.lc { display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
+.lc h2 { margin: 0; font-size: var(--text-2xl); line-height: var(--leading-tight); }
+.lc-world, .lc-note, .lc-status, .lc-coach { margin: 0; }
+.lc-world { color: var(--soft-ink); font-weight: 600; }
+.lc-stars { display: flex; gap: var(--space-3); }
+.lc-star { width: 64px; height: 64px; fill: #e4d9bd; stroke: var(--wood); stroke-width: 1.2; stroke-linejoin: round; }
+.lc-star.on { fill: var(--gold-2); stroke: var(--gold-edge); }
+.lc-status { font-weight: 700; }
+.lc-coach { max-width: 36ch; color: var(--soft-ink); }
+.lc-coach .ai-note { display: block; }
+.lc-actions, .pg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+
+/* ---------- Progress ---------- */
+.pg { display: grid; gap: var(--space-4); }
+.pg-tiles, .pg-badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.pg-tile, .pg-badge { display: grid; justify-items: center; gap: var(--space-1); padding: var(--space-3); border: 2px solid var(--wood); border-radius: var(--radius-sm); background: var(--parchment-2); text-align: center; }
+.pg-tile b { font-size: var(--text-xl); }
+.pg-tile span, .pg-badge span:last-child { font-size: var(--text-sm); }
+.pg-badge { opacity: 0.7; }
+.pg-badge[data-earned='true'] { opacity: 1; background: var(--gold-1); border-color: var(--gold-edge); }
+.pg-badge-icon { font-size: var(--text-xl); }
+.pg-track { display: grid; gap: var(--space-1); }
+.pg-track + .pg-track { margin-top: var(--space-4); }
+.pg-track p { margin: 0; color: var(--soft-ink); font-size: var(--text-sm); }
+.pg-track-head { display: flex; justify-content: space-between; gap: var(--space-3); }
+
+/* ---------- Quick Tap ---------- */
+.qt { display: grid; gap: var(--space-3); }
+.qt-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.qt-count { margin: 0; font-weight: 700; }
+.qt-xp { font-weight: 700; }
+.qt-card { display: grid; gap: var(--space-3); }
+.qt-prompt { margin: 0; font-size: var(--text-xl); line-height: var(--leading-tight); }
+.qt-options { display: grid; gap: var(--space-3); }
+.qt-option {
+  display: flex; align-items: center; min-height: 56px; padding: var(--space-3) var(--space-4); text-align: left;
+  border: 3px solid var(--wood); border-radius: var(--radius-sm); background: var(--parchment); color: var(--ink-brown);
+  font-size: var(--text-lg); font-weight: 700; box-shadow: var(--shadow-sm);
+}
+.qt-option:hover:not(:disabled) { border-color: var(--gold-edge); }
+.qt-option[aria-pressed='true'] { background: var(--gold-1); border-color: var(--gold-edge); }
+.qt-option.right { background: #d9f6e4; border-color: #2c8a5b; }
+.qt-option.tried { opacity: 0.5; text-decoration: line-through; }
+.qt-feedback { display: grid; gap: var(--space-1); }
+.qt-feedback p { margin: 0; }
+.qt-gentle { margin: 0; color: var(--soft-ink); font-size: var(--text-sm); }
+.qt-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* ---------- Match and sort: keyboard-operable tiles ---------- */
+.mp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.mp-col { display: grid; align-content: start; gap: var(--space-3); }
+.sg-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 480px) { .mp-cols { gap: var(--space-2); } .qt-option { font-size: var(--text-md); } }
+@media (prefers-reduced-motion: reduce) { .br-ring, .br-core { animation: none; } }
+.br-visual.still .br-ring, .br-visual.still .br-core { animation: none; }
