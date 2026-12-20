@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { LEVELS } from './data/content';
 import { WORLDS } from './data/worlds';
-import type { Progress } from './types';
+import type { LevelDef, Progress } from './types';
 
 /** Pure rules shared by the sync engine, the API and their tests. */
 
@@ -192,8 +192,8 @@ export function snapshotMatchesLegacy(snapshot: ServerSnapshot, payload: LegacyP
  * therefore cannot take anything away, and the game stays playable from local data when offline.
  * Returns the same object when nothing changes.
  */
-export function mergeServerSnapshot(local: Progress, snap: ServerSnapshot): Progress {
-  const levelIds = new Set(LEVELS.map((l) => l.id));
+export function mergeServerSnapshot(local: Progress, snap: ServerSnapshot, levels: LevelDef[] = LEVELS): Progress {
+  const levelIds = new Set(levels.map((l) => l.id));
   const stars = { ...local.stars };
   const completed = new Set(local.completed);
   let changed = false;
@@ -226,7 +226,7 @@ export function mergeServerSnapshot(local: Progress, snap: ServerSnapshot): Prog
     ...local,
     xp,
     stars,
-    completed: LEVELS.map((l) => l.id).filter((id) => completed.has(id)),
+    completed: levels.map((l) => l.id).filter((id) => completed.has(id)),
     revealed: [...revealed],
   };
 }

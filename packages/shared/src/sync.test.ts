@@ -13,7 +13,7 @@ import {
   SYNC_STATUS_TEXT,
   type ServerSnapshot,
 } from './sync';
-import { LEVELS } from './data/content';
+import { ALL_LEVELS, LEVELS } from './data/content';
 import { WORLDS } from './data/worlds';
 
 describe('Property 13: backoff stays within bounds', () => {
@@ -160,5 +160,37 @@ describe('mergeServerSnapshot (Req 11.1, 12.3)', () => {
     const behind = snap({ xpTotal: 5, levels: [{ levelId: lv, unlocked: true, bestStars: 1, completions: 0 }, { levelId: 'ghost', unlocked: true, bestStars: 3, completions: 1 }] });
     expect(mergeServerSnapshot(base, behind)).toBe(base);
     expect(mergeServerSnapshot(base, snap())).toBe(base);
+  });
+});
+
+describe('mergeServerSnapshot with a level list', () => {
+  const lv = (id: string) => ({ levelId: id, unlocked: true, bestStars: 2, completions: 1 });
+  const snap: ServerSnapshot = {
+    playerId: 'p',
+    asOfSeq: 1,
+    xpTotal: 100,
+    levels: [lv('faith-village-1'), lv('faith-village-6'), lv('faith-village-10')],
+    worlds: [],
+  };
+  const local = {
+    version: 1 as const,
+    xp: 0,
+    stars: {},
+    completed: [],
+    revealed: [],
+    pendingReveal: null,
+    settings: { reducedMotion: null, sound: false, avatar: 0 },
+  };
+
+  it('drops levels 6 to 10 with the default list', () => {
+    const out = mergeServerSnapshot(local, snap);
+    expect(out.completed).toEqual(['faith-village-1']);
+    expect(Object.keys(out.stars)).toEqual(['faith-village-1']);
+  });
+
+  it('keeps levels 6 to 10 with ALL_LEVELS', () => {
+    const out = mergeServerSnapshot(local, snap, ALL_LEVELS);
+    expect(out.completed).toEqual(['faith-village-1', 'faith-village-6', 'faith-village-10']);
+    expect(out.stars['faith-village-6']).toBe(2);
   });
 });

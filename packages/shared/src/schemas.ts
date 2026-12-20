@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { objectiveRuleSchema } from './rules/objectives';
 
-export const activityTypeSchema = z.enum(['quick-tap', 'match-pair', 'sort']);
+export const activityTypeSchema = z.enum(['quick-tap', 'match-pair', 'sort', 'match-board']);
 export const groupIdSchema = z.enum(['rukun-islam', 'rukun-iman']);
 
 export const sourceMetaSchema = z
@@ -33,6 +33,37 @@ export const groupSchema = z
   })
   .strict();
 
+/** True when the layout holds four swappable cells (playable, not cloud) in a straight line. */
+export function hasFourCellWindow(layout: string[]): boolean {
+  const open = (r: number, c: number) => layout[r]?.[c] === '#';
+  for (let r = 0; r < layout.length; r++) {
+    for (let c = 0; c < (layout[r]?.length ?? 0); c++) {
+      if ([0, 1, 2, 3].every((k) => open(r, c + k))) return true;
+      if ([0, 1, 2, 3].every((k) => open(r + k, c))) return true;
+    }
+  }
+  return false;
+}
+
+export const boardConfigSchema = z
+  .object({
+    layout: z
+      .array(z.string().regex(/^[#.c]{5,7}$/))
+      .min(5)
+      .max(9),
+    maxConceptKinds: z.union([z.literal(2), z.literal(3)]),
+    fillerKinds: z.literal(2),
+    specials: z.boolean(),
+    seed: z.number().int().min(0).max(2 ** 31 - 1),
+  })
+  .strict()
+  .refine((b) => b.layout.every((row) => row.length === b.layout[0]!.length), {
+    message: 'layout rows must have the same length',
+  })
+  .refine((b) => hasFourCellWindow(b.layout), {
+    message: 'layout needs a straight run of four swappable cells',
+  });
+
 export const levelSchema = z
   .object({
     id: z.string().min(1),
@@ -51,6 +82,7 @@ export const levelSchema = z
     noReviewStar: z.boolean().optional(),
     minItems: z.number().int().positive().optional(),
     maxItems: z.number().int().positive().optional(),
+    board: boardConfigSchema.optional(),
   })
   .strict();
 

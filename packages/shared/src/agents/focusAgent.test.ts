@@ -114,3 +114,28 @@ describe('decide wording', () => {
     }
   });
 });
+
+describe('match-board signals (mechanics 7.3.3)', () => {
+  it('switches a struggling board level to quick-tap', () => {
+    const r = decide(sig({ consecutiveIncorrect: 3, currentActivity: 'match-board' }), fresh());
+    expect(r.constraints.nextActivityType).toBe('quick-tap');
+  });
+
+  it('keeps the other switch targets', () => {
+    expect(decide(sig({ consecutiveIncorrect: 3, currentActivity: 'match-pair' }), fresh()).constraints.nextActivityType).toBe('quick-tap');
+    expect(decide(sig({ consecutiveIncorrect: 3, currentActivity: 'quick-tap' }), fresh()).constraints.nextActivityType).toBe('match-pair');
+  });
+
+  it('skips the slow-average rule on a board only', () => {
+    const slow = [13000, 14000, 15000];
+    const onBoard = decide(sig({ responseTimesMs: slow, currentActivity: 'match-board' }), fresh());
+    expect(onBoard.adaptations).toEqual([]);
+    const onTap = decide(sig({ responseTimesMs: slow }), fresh());
+    expect(onTap.adaptations.map((a) => a.kind)).toEqual(['offer-hint']);
+  });
+
+  it('still reacts to wrong answers and idle time on a board', () => {
+    const r = decide(sig({ consecutiveIncorrect: 2, currentActivity: 'match-board', msSinceLastInteraction: 21000 }), fresh());
+    expect(r.adaptations.map((a) => a.kind)).toEqual(['simplify-choices', 'offer-hint', 'gentle-nudge']);
+  });
+});

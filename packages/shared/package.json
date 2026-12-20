@@ -19,10 +19,12 @@
     "./agents/contentAgent": "./src/agents/contentAgent.ts",
     "./agents/focusAgent": "./src/agents/focusAgent.ts",
     "./agents/questDirector": "./src/agents/questDirector.ts",
-    "./agents/report": "./src/agents/report.ts"
+    "./agents/report": "./src/agents/report.ts",
+    "./agents/safetyWords": "./src/agents/safetyWords.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",
+    "export:godot": "tsx scripts/export-godot.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

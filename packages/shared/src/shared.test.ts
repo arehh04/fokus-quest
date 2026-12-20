@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CONCEPTS, LEVELS } from './data/content';
+import { ALL_LEVELS, CONCEPTS, LEVELS, MATCH_LEVELS } from './data/content';
+import { BANNED_PREFIXES } from './agents/safetyWords';
+import { initLevel, levelReducer } from './levelMachine';
+import { evaluateObjective } from './rules/objectives';
+import { journeyTotals, nextQuest, worldInfo } from './worldState';
 import { WORLDS } from './data/worlds';
 import { coachMessage } from './agents/coachAgent';
 import { orderedOptions, selectReview, validateContentPack, levelsForWorld } from './agents/contentAgent';
-import { evaluate, THRESHOLDS } from './agents/focusAgent';
+import { evaluate, initialFocusState, THRESHOLDS } from './agents/focusAgent';
 import { objectiveRuleSchema } from './rules/objectives';
 import {
   STORAGE_KEY,
@@ -236,5 +240,60 @@ describe('Coach Agent', () => {
       for (let i = 0; i < 4; i++)
         expect(coachMessage(e, i).toLowerCase()).not.toMatch(/wrong|fail|bad|stupid|lazy|adhd/);
     }
+  });
+});
+
+describe('level lists and world state with board levels', () => {
+  const doneIds = (n: number) => LEVELS.concat(MATCH_LEVELS).slice(0, n).map((l) => l.id);
+  const prog = (n: number) => ({ ...defaultProgress(), completed: doneIds(n) });
+  const village = WORLDS.find((w) => w.id === 'faith-village')!;
+
+  it('has five legacy levels and ten in ALL_LEVELS, orders linear', () => {
+    expect(LEVELS).toHaveLength(5);
+    expect(ALL_LEVELS).toHaveLength(10);
+    expect(ALL_LEVELS.map((l) => l.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    for (const l of MATCH_LEVELS) {
+      expect(l.worldId).toBe('faith-village');
+      expect(l.board).toBeDefined();
+      expect(l.playConceptIds.every((id) => CONCEPTS.some((c) => c.id === id))).toBe(true);
+    }
+    expect(validateContentPack(CONCEPTS)).toEqual([]);
+  });
+
+  it('keeps default worldInfo, nextQuest and journeyTotals on the five legacy levels', () => {
+    expect(worldInfo(village, prog(5)).state).toBe('completed');
+    expect(worldInfo(village, prog(5)).levels).toHaveLength(5);
+    expect(nextQuest(prog(5), 'A')).toBeUndefined();
+    expect(journeyTotals(prog(5), 'A').total).toBe(5);
+  });
+
+  it('sees all ten levels when given ALL_LEVELS', () => {
+    expect(worldInfo(village, prog(5), ALL_LEVELS)).toMatchObject({ state: 'in-progress', done: 5 });
+    expect(journeyTotals(prog(5), 'A', ALL_LEVELS)).toMatchObject({ total: 10, maxStars: 30 });
+    expect(nextQuest(prog(5), 'A', ALL_LEVELS)?.id).toBe('faith-village-6');
+  });
+
+  it('levels 1 to 6 done gives faith-village-7 with ALL_LEVELS', () => {
+    expect(nextQuest(prog(6), 'A', ALL_LEVELS)?.id).toBe('faith-village-7');
+    expect(nextQuest(prog(10), 'A', ALL_LEVELS)).toBeUndefined();
+  });
+
+  it('counts tries as every Play answer: 2 incorrect + 1 correct is triesInPlay 3 (AC-2)', () => {
+    const level = ALL_LEVELS.find((l) => l.id === 'faith-village-8')!;
+    let s = initLevel(level, initialFocusState(), {}, 0);
+    s = levelReducer(s, { type: 'START_PLAY', now: 0 });
+    s = levelReducer(s, { type: 'ANSWER', itemId: 'solat', correct: false, at: 1000 });
+    s = levelReducer(s, { type: 'ANSWER', itemId: 'solat', correct: false, at: 2000 });
+    s = levelReducer(s, { type: 'ANSWER', itemId: 'solat', correct: true, at: 3000 });
+    expect(s.evidence.solat?.triesInPlay).toBe(3);
+    const ev = { items: [s.evidence.solat!] };
+    expect(evaluateObjective({ type: 'max_tries_per_item', max: 3 }, ev).met).toBe(true);
+    expect(evaluateObjective({ type: 'max_tries_per_item', max: 2 }, ev).met).toBe(false);
+  });
+
+  it('exports the banned prefixes that the API filter uses', () => {
+    expect(BANNED_PREFIXES).toContain('faith');
+    expect(BANNED_PREFIXES).toContain('slow');
+    expect(new Set(BANNED_PREFIXES).size).toBe(BANNED_PREFIXES.length);
   });
 });

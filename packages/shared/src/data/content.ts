@@ -1,4 +1,4 @@
-import type { Concept, LevelDef, GroupDef } from '../types';
+import type { BoardConfig, Concept, LevelDef, GroupDef } from '../types';
 import type { ObjectiveRule } from '../rules/objectives';
 
 /**
@@ -224,3 +224,119 @@ export const LEVELS: LevelDef[] = [
     maxItems: 6,
   },
 ];
+
+/**
+ * Match-board levels. New text in titles and objectives is pending owner sign-off (OD-14, OD-15).
+ * Board layouts: '#' playable, '.' void, 'c' cloud. Every layout holds a straight run of four swappable cells.
+ */
+const board = (layout: string[], maxConceptKinds: 2 | 3, specials: boolean, seed: number): BoardConfig => ({
+  layout,
+  maxConceptKinds,
+  fillerKinds: 2,
+  specials,
+  seed,
+});
+
+const matchLevel = (
+  order: number,
+  title: string,
+  objective: string,
+  discoverTitle: string,
+  discoverConceptIds: string[],
+  playConceptIds: string[],
+  objectiveRule: ObjectiveRule,
+  noReviewStar: boolean,
+  minItems: number,
+  maxItems: number,
+  boardConfig: BoardConfig,
+): LevelDef => ({
+  id: `faith-village-${order}`,
+  worldId: 'faith-village',
+  order,
+  title,
+  objective,
+  discoverTitle,
+  discoverStyle: 'recap',
+  discoverConceptIds,
+  playType: 'match-board',
+  playConceptIds,
+  objectiveRule,
+  objectiveProvisional: true,
+  noReviewStar,
+  minItems,
+  maxItems,
+  board: boardConfig,
+});
+
+const LEVEL_5 = LEVELS[4]!;
+
+export const MATCH_LEVELS: LevelDef[] = [
+  matchLevel(
+    6,
+    'Match the Pillars of Islam on the Board',
+    'Find each pillar of Islam on the board.',
+    'Remember the five pillars',
+    ISLAM_IDS,
+    ISLAM_IDS,
+    withRatio(0.5),
+    false,
+    3,
+    5,
+    board(['#####', '#####', '#####', '#####', '#####'], 2, false, 1006),
+  ),
+  matchLevel(
+    7,
+    'Match the Pillars of Faith on the Board',
+    'Find each pillar of faith on the board.',
+    'Remember the six pillars of faith',
+    IMAN_IDS,
+    IMAN_IDS,
+    withRatio(0.5),
+    false,
+    3,
+    6,
+    board(['######', '######', '######', '######', '######', '######'], 2, false, 1007),
+  ),
+  matchLevel(
+    8,
+    'Pillars of Islam Board Challenge',
+    'Find each pillar of Islam on a board with clouds.',
+    'Remember the five pillars',
+    ISLAM_IDS,
+    ISLAM_IDS,
+    withMaxTries(3),
+    true,
+    3,
+    5,
+    board(['######', '#c##c#', '######', '######', '#c##c#', '######'], 3, true, 1008),
+  ),
+  matchLevel(
+    9,
+    'Pillars of Faith Board Challenge',
+    'Find each pillar of faith on a shaped board.',
+    'Remember the six pillars of faith',
+    IMAN_IDS,
+    IMAN_IDS,
+    withMaxTries(3),
+    true,
+    3,
+    6,
+    board(['.####.', '######', '######', '######', '######', '######', '.####.'], 3, true, 1009),
+  ),
+  matchLevel(
+    10,
+    'Faith Knowledge Board',
+    'Find the pillars on the biggest board.',
+    'Two groups of pillars',
+    [...ISLAM_IDS, ...IMAN_IDS],
+    LEVEL_5.playConceptIds,
+    withRatio(4 / 6),
+    true,
+    4,
+    6,
+    board(['.#####.', '#######', '##c#c##', '#######', '##c#c##', '#######', '.#####.'], 3, true, 1010),
+  ),
+];
+
+/** The five legacy levels plus the match-board levels. `LEVELS` alone stays the web app's list. */
+export const ALL_LEVELS: LevelDef[] = [...LEVELS, ...MATCH_LEVELS];

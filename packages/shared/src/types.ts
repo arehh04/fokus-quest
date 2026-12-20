@@ -1,6 +1,6 @@
 import type { ObjectiveRule } from './rules/objectives';
 
-export type ActivityType = 'quick-tap' | 'match-pair' | 'sort';
+export type ActivityType = 'quick-tap' | 'match-pair' | 'sort' | 'match-board';
 export type GroupId = 'rukun-islam' | 'rukun-iman';
 
 /** Every card carries its source and review status. Nothing here is marked as reviewed. */
@@ -27,6 +27,15 @@ export interface GroupDef {
   label: string;
 }
 
+/** Match-3 board settings for a `match-board` level. Layout: '#' playable, '.' void, 'c' cloud (locked tile). */
+export interface BoardConfig {
+  layout: string[];
+  maxConceptKinds: 2 | 3;
+  fillerKinds: 2;
+  specials: boolean;
+  seed: number;
+}
+
 export interface LevelDef {
   id: string;
   worldId: string;
@@ -47,6 +56,8 @@ export interface LevelDef {
   noReviewStar?: boolean;
   minItems?: number;
   maxItems?: number;
+  /** Present on `match-board` levels only. */
+  board?: BoardConfig;
 }
 
 export type JourneyId = 'A' | 'B';

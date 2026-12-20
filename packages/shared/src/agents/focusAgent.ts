@@ -47,7 +47,8 @@ export function evaluate(s: FocusSignals): Adaptation[] {
   }
 
   if (s.consecutiveIncorrect >= THRESHOLDS.switchAfterIncorrect) {
-    const to: ActivityType = s.currentActivity === 'match-pair' ? 'quick-tap' : 'match-pair';
+    const to: ActivityType =
+      s.currentActivity === 'match-pair' || s.currentActivity === 'match-board' ? 'quick-tap' : 'match-pair';
     out.push({
       kind: 'switch-activity',
       switchTo: to,
@@ -60,7 +61,8 @@ export function evaluate(s: FocusSignals): Adaptation[] {
   }
 
   const recent = s.responseTimesMs.slice(-THRESHOLDS.slowWindow);
-  if (recent.length >= THRESHOLDS.slowWindow) {
+  // A board needs time to read and plan, so slow answers say nothing about understanding there.
+  if (s.currentActivity !== 'match-board' && recent.length >= THRESHOLDS.slowWindow) {
     const avg = recent.reduce((a, b) => a + b, 0) / recent.length;
     if (avg >= THRESHOLDS.slowResponseMs) {
       out.push({

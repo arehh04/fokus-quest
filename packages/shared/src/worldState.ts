@@ -14,9 +14,9 @@ export interface WorldInfo {
   stars: number;
 }
 
-export function worldInfo(world: World, p: Progress): WorldInfo {
+export function worldInfo(world: World, p: Progress, allLevels: LevelDef[] = LEVELS): WorldInfo {
   const display = worldDisplay(world, p);
-  const levels = levelsForWorld(world.id);
+  const levels = levelsForWorld(world.id, allLevels);
   const done = levels.filter((l) => p.completed.includes(l.id)).length;
   const stars = levels.reduce((n, l) => n + (p.stars[l.id] ?? 0), 0);
   let state: WorldState;
@@ -28,17 +28,19 @@ export function worldInfo(world: World, p: Progress): WorldInfo {
 }
 
 /** The next level to play in a journey: the first unlocked, unfinished level of a playable world. */
-export function nextQuest(p: Progress, journey: JourneyId): LevelDef | undefined {
+export function nextQuest(p: Progress, journey: JourneyId, allLevels: LevelDef[] = LEVELS): LevelDef | undefined {
   for (const w of WORLDS.filter((x) => x.journey === journey && worldDisplay(x, p) === 'playable')) {
-    const lvl = levelsForWorld(w.id).find((l) => !p.completed.includes(l.id) && isLevelUnlocked(p, l, LEVELS));
+    const lvl = levelsForWorld(w.id, allLevels).find(
+      (l) => !p.completed.includes(l.id) && isLevelUnlocked(p, l, allLevels),
+    );
     if (lvl) return lvl;
   }
   return undefined;
 }
 
-export function journeyTotals(p: Progress, journey?: JourneyId) {
+export function journeyTotals(p: Progress, journey?: JourneyId, allLevels: LevelDef[] = LEVELS) {
   const worldIds = new Set(WORLDS.filter((w) => !journey || w.journey === journey).map((w) => w.id));
-  const levels = LEVELS.filter((l) => worldIds.has(l.worldId));
+  const levels = allLevels.filter((l) => worldIds.has(l.worldId));
   return {
     done: levels.filter((l) => p.completed.includes(l.id)).length,
     total: levels.length,

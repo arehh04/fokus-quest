@@ -1,4 +1,4 @@
-import { CONCEPTS, LEVELS } from '../data/content';
+import { ALL_LEVELS, CONCEPTS, LEVELS } from '../data/content';
 import type { ActivityType, Concept, LevelDef } from '../types';
 
 export const PENDING_LABEL = 'Demo content — pending review';
@@ -58,7 +58,7 @@ export function allowedItemIds(levelId: string, policy: ContentPolicy, stage: Co
   return allowedItems(levelId, policy, stage).map((c) => c.id);
 }
 
-const IMPLEMENTED_ACTIVITIES: ActivityType[] = ['quick-tap', 'match-pair', 'sort'];
+const IMPLEMENTED_ACTIVITIES: ActivityType[] = ['quick-tap', 'match-pair', 'sort', 'match-board'];
 
 /**
  * Activity types that are implemented and permitted for the level. The level's own type comes first,
@@ -76,18 +76,19 @@ export function allowedActivities(levelId: string): ActivityType[] {
 
   const permitted = IMPLEMENTED_ACTIVITIES.filter((t) => {
     if (t === level.playType) return true;
+    if (t === 'match-board') return false; // only as the level's own playType
     if (t === 'sort') return sortable;
     return hasMeanings;
   });
   return [level.playType, ...permitted.filter((t) => t !== level.playType)];
 }
 
-export function levelsForWorld(worldId: string): LevelDef[] {
-  return LEVELS.filter((l) => l.worldId === worldId).sort((a, b) => a.order - b.order);
+export function levelsForWorld(worldId: string, levels: LevelDef[] = LEVELS): LevelDef[] {
+  return levels.filter((l) => l.worldId === worldId).sort((a, b) => a.order - b.order);
 }
 
 export function levelById(id: string): LevelDef | undefined {
-  return LEVELS.find((l) => l.id === id);
+  return ALL_LEVELS.find((l) => l.id === id);
 }
 
 /** Stable pseudo-order so options do not change between renders and tests stay repeatable. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEVELS } from '../data/content';
+import { ALL_LEVELS, LEVELS } from '../data/content';
 import type { FocusConstraints } from './focusAgent';
 import { directorInputFor, planDeterministic, validatePlan, type DirectorInput, type QuestPlan } from './questDirector';
 
@@ -111,5 +111,33 @@ describe('validatePlan', () => {
   it('rejects counts above maxItemsNextRound', () => {
     const capped = input({ constraints: { ...base, maxItemsNextRound: 3 } });
     expect(validatePlan({ ...good, itemIds: ['a', 'b', 'c', 'd'] }, capped)).toBeNull();
+  });
+});
+
+describe('match-board plans', () => {
+  const plan = (activityType: string) => ({
+    activityType,
+    itemIds: ['syahadah', 'solat', 'zakat'],
+    optionCount: 3,
+    reasonKey: 'all_items',
+  });
+
+  it('accepts a match-board plan for a board level and rejects it for a legacy level', () => {
+    const board = directorInputFor('faith-village-6', 'play', {}, base, 'demo');
+    const legacy = directorInputFor('faith-village-1', 'play', {}, base, 'demo');
+    expect(validatePlan(plan('match-board'), board)?.activityType).toBe('match-board');
+    expect(validatePlan(plan('match-board'), legacy)).toBeNull();
+  });
+
+  it('plans match-board by default for board levels, with a valid plan for every level', () => {
+    for (const level of ALL_LEVELS) {
+      for (const stage of ['play', 'review'] as const) {
+        const inp = directorInputFor(level.id, stage, {}, base, 'demo');
+        expect(validatePlan(planDeterministic(inp), inp)).not.toBeNull();
+      }
+    }
+    const p = planDeterministic(directorInputFor('faith-village-9', 'play', {}, base, 'demo'));
+    expect(p.activityType).toBe('match-board');
+    expect(p.itemIds.length).toBeGreaterThanOrEqual(3);
   });
 });

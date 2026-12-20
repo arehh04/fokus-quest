@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { ActivityType } from '../types';
-import { LEVELS } from '../data/content';
+import { ALL_LEVELS } from '../data/content';
 import { allowedActivities, allowedItems, stableHash, type ContentPolicy } from './contentAgent';
 import type { FocusConstraints } from './focusAgent';
 
@@ -18,7 +18,7 @@ export const DIRECTOR_REASONS = [
 ] as const;
 export type DirectorReason = (typeof DIRECTOR_REASONS)[number];
 
-export const ACTIVITY_TYPES = ['quick-tap', 'match-pair', 'sort'] as const;
+export const ACTIVITY_TYPES = ['quick-tap', 'match-pair', 'sort', 'match-board'] as const;
 
 export interface DirectorItem {
   itemId: string;
@@ -171,7 +171,7 @@ export function directorInputFor(
   constraints: FocusConstraints,
   policy: ContentPolicy,
 ): DirectorInput {
-  const level = LEVELS.find((l) => l.id === levelId);
+  const level = ALL_LEVELS.find((l) => l.id === levelId);
   const concepts = allowedItems(levelId, policy, 'play');
   const items: DirectorItem[] = concepts.map((c) => {
     const s = stats[c.id];
